@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf2ea"/>
+      <stop offset="100%" stop-color="#edd8c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Subtle cartoon dot pattern -->
+  <g fill="#ffffff" opacity="0.32">
+    <circle cx="90" cy="80" r="10"/><circle cx="210" cy="65" r="7"/><circle cx="595" cy="75" r="9"/><circle cx="715" cy="95" r="11"/>
+    <circle cx="75" cy="240" r="8"/><circle cx="730" cy="255" r="8"/>
+  </g>
+  <!-- Cozy table horizon -->
+  <path d="M0 432 Q400 412 800 432 L800 600 L0 600 Z" fill="#dfc3a8"/>
+  <path d="M0 432 Q400 412 800 432" fill="none" stroke="#4b3528" stroke-width="4" opacity="0.14"/>
+  <!-- Soft dish ground shadow -->
+  <ellipse cx="400" cy="486" rx="228" ry="38" fill="#4b3528" opacity="0.12"/>
+  
+  <g fill="#ffffff" opacity="0.88">
+    <path d="M128 112 Q132 128 148 132 Q132 136 128 152 Q124 136 108 132 Q124 128 128 112 Z"/>
+    <path d="M674 126 Q677 137 688 140 Q677 143 674 154 Q671 143 660 140 Q671 137 674 126 Z"/>
+    <circle cx="164" cy="170" r="5" fill="#9c502b" opacity="0.55"/>
+    <circle cx="642" cy="182" r="6" fill="#9c502b" opacity="0.5"/>
+  </g>
+  
+  <ellipse cx="400" cy="448" rx="228" ry="64" fill="#f0e4d2" stroke="#4b3528" stroke-width="5.5"/>
+  <ellipse cx="400" cy="438" rx="220" ry="56" fill="#fffdf8" stroke="#4b3528" stroke-width="5"/>
+  <ellipse cx="400" cy="440" rx="180" ry="42" fill="none" stroke="#f0e4d2" stroke-width="4"/>
+
+  <!-- Rich Brown Red-Date Walnut Cake Squares -->
+  <g stroke="#4b3528" stroke-width="5.5">
+    <rect x="218" y="264" width="214" height="156" rx="20" fill="#9c502b"/>
+    <path d="M218 286 C218 248, 432 248, 432 286 Z" fill="#7a391b"/>
+    <rect x="372" y="286" width="214" height="148" rx="20" fill="#ad5c34"/>
+    <path d="M372 308 C372 270, 586 270, 586 308 Z" fill="#874220"/>
+  </g>
+  <!-- Crunchy Walnut Halves on top -->
+  <g fill="#d9a166" stroke="#4b3528" stroke-width="4.5">
+    <ellipse cx="292" cy="262" rx="24" ry="15" transform="rotate(-12 292 262)"/>
+    <ellipse cx="362" cy="264" rx="24" ry="15" transform="rotate(14 362 264)"/>
+    <ellipse cx="452" cy="284" rx="24" ry="15" transform="rotate(-10 452 284)"/>
+    <ellipse cx="524" cy="286" rx="24" ry="15" transform="rotate(15 524 286)"/>
+  </g>
+  <!-- White Sesame Seeds -->
+  <g fill="#fff8e0">
+    <ellipse cx="256" cy="274" rx="6" ry="3"/><ellipse cx="328" cy="276" rx="6" ry="3"/>
+    <ellipse cx="412" cy="296" rx="6" ry="3"/><ellipse cx="490" cy="298" rx="6" ry="3"/>
+    <ellipse cx="556" cy="296" rx="6" ry="3"/>
+  </g>
+
+  
+</svg>

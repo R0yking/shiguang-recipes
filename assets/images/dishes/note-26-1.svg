@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff7ea"/>
+      <stop offset="100%" stop-color="#f5e3c6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Subtle cartoon dot pattern -->
+  <g fill="#ffffff" opacity="0.32">
+    <circle cx="90" cy="80" r="10"/><circle cx="210" cy="65" r="7"/><circle cx="595" cy="75" r="9"/><circle cx="715" cy="95" r="11"/>
+    <circle cx="75" cy="240" r="8"/><circle cx="730" cy="255" r="8"/>
+  </g>
+  <!-- Cozy table horizon -->
+  <path d="M0 432 Q400 412 800 432 L800 600 L0 600 Z" fill="#e8cfa8"/>
+  <path d="M0 432 Q400 412 800 432" fill="none" stroke="#4b3528" stroke-width="4" opacity="0.14"/>
+  <!-- Soft dish ground shadow -->
+  <ellipse cx="400" cy="486" rx="228" ry="38" fill="#4b3528" opacity="0.12"/>
+  
+  <g fill="#ffffff" opacity="0.88">
+    <path d="M128 112 Q132 128 148 132 Q132 136 128 152 Q124 136 108 132 Q124 128 128 112 Z"/>
+    <path d="M674 126 Q677 137 688 140 Q677 143 674 154 Q671 143 660 140 Q671 137 674 126 Z"/>
+    <circle cx="164" cy="170" r="5" fill="#d68b42" opacity="0.55"/>
+    <circle cx="642" cy="182" r="6" fill="#d68b42" opacity="0.5"/>
+  </g>
+  
+  <ellipse cx="400" cy="448" rx="228" ry="64" fill="#f0e4d2" stroke="#4b3528" stroke-width="5.5"/>
+  <ellipse cx="400" cy="438" rx="220" ry="56" fill="#fffdf8" stroke="#4b3528" stroke-width="5"/>
+  <ellipse cx="400" cy="440" rx="180" ry="42" fill="none" stroke="#f0e4d2" stroke-width="4"/>
+
+  <!-- Layered Honey Tiramisu Mille-Feuille Cake -->
+  <rect x="230" y="228" width="340" height="198" rx="18" fill="#fffaf0" stroke="#4b3528" stroke-width="5.5"/>
+  <!-- 5 Golden Honey Biscuit Layers -->
+  <g fill="#d68b42" stroke="#4b3528" stroke-width="4">
+    <rect x="230" y="228" width="340" height="24" rx="8"/>
+    <rect x="230" y="274" width="340" height="20"/>
+    <rect x="230" y="318" width="340" height="20"/>
+    <rect x="230" y="362" width="340" height="20"/>
+    <rect x="230" y="406" width="340" height="20" rx="6"/>
+  </g>
+  <!-- Honey drizzle & cute bee-gold dollop -->
+  <path d="M276 228 Q314 258 352 228 T432 228 T512 228" fill="none" stroke="#f2b238" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="400" cy="204" r="24" fill="#ffffff" stroke="#4b3528" stroke-width="5"/>
+  <circle cx="400" cy="192" r="10" fill="#e84b5c" stroke="#4b3528" stroke-width="4"/>
+
+  
+</svg>

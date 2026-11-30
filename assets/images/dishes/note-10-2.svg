@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff9e8"/>
+      <stop offset="100%" stop-color="#fae7be"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Subtle cartoon dot pattern -->
+  <g fill="#ffffff" opacity="0.32">
+    <circle cx="90" cy="80" r="10"/><circle cx="210" cy="65" r="7"/><circle cx="595" cy="75" r="9"/><circle cx="715" cy="95" r="11"/>
+    <circle cx="75" cy="240" r="8"/><circle cx="730" cy="255" r="8"/>
+  </g>
+  <!-- Cozy table horizon -->
+  <path d="M0 432 Q400 412 800 432 L800 600 L0 600 Z" fill="#eed49c"/>
+  <path d="M0 432 Q400 412 800 432" fill="none" stroke="#4b3528" stroke-width="4" opacity="0.14"/>
+  <!-- Soft dish ground shadow -->
+  <ellipse cx="400" cy="486" rx="228" ry="38" fill="#4b3528" opacity="0.12"/>
+  
+  <g fill="#ffffff" opacity="0.88">
+    <path d="M128 112 Q132 128 148 132 Q132 136 128 152 Q124 136 108 132 Q124 128 128 112 Z"/>
+    <path d="M674 126 Q677 137 688 140 Q677 143 674 154 Q671 143 660 140 Q671 137 674 126 Z"/>
+    <circle cx="164" cy="170" r="5" fill="#f0a830" opacity="0.55"/>
+    <circle cx="642" cy="182" r="6" fill="#f0a830" opacity="0.5"/>
+  </g>
+  
+  <ellipse cx="400" cy="446" rx="228" ry="64" fill="#f0e4d2" stroke="#4b3528" stroke-width="5.5"/>
+  <ellipse cx="400" cy="436" rx="220" ry="56" fill="#fffdf8" stroke="#4b3528" stroke-width="5"/>
+  <ellipse cx="400" cy="438" rx="180" ry="42" fill="none" stroke="#f0e4d2" stroke-width="4"/>
+
+  <!-- 3 Golden Portuguese Egg Tarts (蛋挞) -->
+  <g stroke="#4b3528" stroke-width="5.5">
+    <!-- Left Tart -->
+    <polygon points="214,358 358,358 338,422 234,422" fill="#e09e48"/>
+    <ellipse cx="286" cy="358" rx="72" ry="30" fill="#f0b65b"/>
+    <ellipse cx="286" cy="358" rx="54" ry="20" fill="#ffd954"/>
+    <!-- Right Tart -->
+    <polygon points="442,358 586,358 566,422 462,422" fill="#e09e48"/>
+    <ellipse cx="514" cy="358" rx="72" ry="30" fill="#f0b65b"/>
+    <ellipse cx="514" cy="358" rx="54" ry="20" fill="#ffd954"/>
+    <!-- Center Hero Tart -->
+    <polygon points="312,286 488,286 462,366 338,366" fill="#e6a650"/>
+    <ellipse cx="400" cy="286" rx="88" ry="36" fill="#f5c068"/>
+    <ellipse cx="400" cy="286" rx="66" ry="24" fill="#ffe066"/>
+  </g>
+  <!-- Caramelized Custard Spots -->
+  <g fill="#7a3e16" opacity="0.72">
+    <ellipse cx="384" cy="282" rx="16" ry="7" transform="rotate(-12 384 282)"/>
+    <ellipse cx="424" cy="292" rx="13" ry="6" transform="rotate(14 424 292)"/>
+    <ellipse cx="282" cy="356" rx="12" ry="5"/>
+    <ellipse cx="518" cy="358" rx="12" ry="5"/>
+  </g>
+
+  
+  <g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.78">
+    <path d="M326 146 C312 116, 344 96, 330 66"/>
+    <path d="M402 132 C388 102, 420 82, 406 52"/>
+    <path d="M478 148 C464 118, 496 98, 482 68"/>
+  </g>
+</svg>

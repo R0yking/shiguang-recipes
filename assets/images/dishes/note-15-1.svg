@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8ef"/>
+      <stop offset="100%" stop-color="#f4e4d0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Subtle cartoon dot pattern -->
+  <g fill="#ffffff" opacity="0.32">
+    <circle cx="90" cy="80" r="10"/><circle cx="210" cy="65" r="7"/><circle cx="595" cy="75" r="9"/><circle cx="715" cy="95" r="11"/>
+    <circle cx="75" cy="240" r="8"/><circle cx="730" cy="255" r="8"/>
+  </g>
+  <!-- Cozy table horizon -->
+  <path d="M0 432 Q400 412 800 432 L800 600 L0 600 Z" fill="#e8d1b5"/>
+  <path d="M0 432 Q400 412 800 432" fill="none" stroke="#4b3528" stroke-width="4" opacity="0.14"/>
+  <!-- Soft dish ground shadow -->
+  <ellipse cx="400" cy="486" rx="228" ry="38" fill="#4b3528" opacity="0.12"/>
+  
+  <g fill="#ffffff" opacity="0.88">
+    <path d="M128 112 Q132 128 148 132 Q132 136 128 152 Q124 136 108 132 Q124 128 128 112 Z"/>
+    <path d="M674 126 Q677 137 688 140 Q677 143 674 154 Q671 143 660 140 Q671 137 674 126 Z"/>
+    <circle cx="164" cy="170" r="5" fill="#d9a05b" opacity="0.55"/>
+    <circle cx="642" cy="182" r="6" fill="#d9a05b" opacity="0.5"/>
+  </g>
+  
+  <ellipse cx="400" cy="448" rx="248" ry="58" fill="#f0e4d2" stroke="#4b3528" stroke-width="5.5"/>
+  <ellipse cx="400" cy="438" rx="240" ry="50" fill="#fffdf8" stroke="#4b3528" stroke-width="5"/>
+  <ellipse cx="400" cy="440" rx="200" ry="36" fill="none" stroke="#f0e4d2" stroke-width="4"/>
+
+  <!-- Left: Coffee Roll -->
+  <g transform="translate(262 346)">
+    <circle cx="0" cy="0" r="82" fill="#8f5c3e" stroke="#4b3528" stroke-width="5.5"/>
+    <circle cx="0" cy="0" r="66" fill="#d9b296"/>
+    <path d="M0 0 m-46 0 a46 46 0 1 1 84 22 a30 30 0 1 1 -56 -14 a16 16 0 1 1 26 6" fill="none" stroke="#fff7ec" stroke-width="15" stroke-linecap="round"/>
+    <path d="M0 0 m-46 0 a46 46 0 1 1 84 22 a30 30 0 1 1 -56 -14" fill="none" stroke="#4b3528" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <!-- Right: Earl Grey Roll -->
+  <g transform="translate(538 346)">
+    <circle cx="0" cy="0" r="82" fill="#c79e6b" stroke="#4b3528" stroke-width="5.5"/>
+    <circle cx="0" cy="0" r="66" fill="#e6cfa8"/>
+    <path d="M0 0 m-46 0 a46 46 0 1 1 84 22 a30 30 0 1 1 -56 -14 a16 16 0 1 1 26 6" fill="none" stroke="#fffdf7" stroke-width="15" stroke-linecap="round"/>
+    <path d="M0 0 m-46 0 a46 46 0 1 1 84 22 a30 30 0 1 1 -56 -14" fill="none" stroke="#4b3528" stroke-width="3.5" stroke-linecap="round"/>
+    <g fill="#5c4632" opacity="0.7"><circle cx="-54" cy="-22" r="3"/><circle cx="48" cy="-34" r="3"/><circle cx="32" cy="52" r="3"/></g>
+  </g>
+  <!-- Center Front: Classic Original Roll -->
+  <g transform="translate(400 306)">
+    <circle cx="0" cy="0" r="94" fill="#f5c66c" stroke="#4b3528" stroke-width="5.5"/>
+    <circle cx="0" cy="0" r="76" fill="#ffebb0"/>
+    <path d="M0 0 m-54 0 a54 54 0 1 1 98 26 a36 36 0 1 1 -66 -16 a18 18 0 1 1 30 8" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
+    <path d="M0 0 m-54 0 a54 54 0 1 1 98 26 a36 36 0 1 1 -66 -16" fill="none" stroke="#4b3528" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  
+</svg>
