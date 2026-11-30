@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4f2f8"/>
+      <stop offset="100%" stop-color="#e4dff0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Subtle cartoon dot pattern -->
+  <g fill="#ffffff" opacity="0.32">
+    <circle cx="90" cy="80" r="10"/><circle cx="210" cy="65" r="7"/><circle cx="595" cy="75" r="9"/><circle cx="715" cy="95" r="11"/>
+    <circle cx="75" cy="240" r="8"/><circle cx="730" cy="255" r="8"/>
+  </g>
+  <!-- Cozy table horizon -->
+  <path d="M0 432 Q400 412 800 432 L800 600 L0 600 Z" fill="#d8d1e6"/>
+  <path d="M0 432 Q400 412 800 432" fill="none" stroke="#4b3528" stroke-width="4" opacity="0.14"/>
+  <!-- Soft dish ground shadow -->
+  <ellipse cx="400" cy="486" rx="228" ry="38" fill="#4b3528" opacity="0.12"/>
+  
+  <g fill="#ffffff" opacity="0.88">
+    <path d="M128 112 Q132 128 148 132 Q132 136 128 152 Q124 136 108 132 Q124 128 128 112 Z"/>
+    <path d="M674 126 Q677 137 688 140 Q677 143 674 154 Q671 143 660 140 Q671 137 674 126 Z"/>
+    <circle cx="164" cy="170" r="5" fill="#5a4a7a" opacity="0.55"/>
+    <circle cx="642" cy="182" r="6" fill="#5a4a7a" opacity="0.5"/>
+  </g>
+  
+  <ellipse cx="400" cy="446" rx="228" ry="64" fill="#f0e4d2" stroke="#4b3528" stroke-width="5.5"/>
+  <ellipse cx="400" cy="436" rx="220" ry="56" fill="#fffdf8" stroke="#4b3528" stroke-width="5"/>
+  <ellipse cx="400" cy="438" rx="180" ry="42" fill="none" stroke="#f0e4d2" stroke-width="4"/>
+
+  <!-- Chocolate sponge + cream layers -->
+  <rect x="234" y="232" width="332" height="196" rx="28" fill="#fff9f0" stroke="#4b3528" stroke-width="5.5"/>
+  <!-- Oreo crumbs band -->
+  <rect x="236" y="346" width="328" height="36" fill="#5c463c" opacity="0.22"/>
+  <path d="M234 270 Q276 304 318 270 T402 270 T486 270 T566 270 L566 248 Q566 232 548 232 L252 232 Q234 232 234 248 Z" fill="#e8dfd4" stroke="#4b3528" stroke-width="4.5"/>
+  <!-- Oreo cookies on top -->
+  <g stroke="#4b3528" stroke-width="5">
+    <circle cx="310" cy="212" r="38" fill="#3b2c26"/>
+    <circle cx="310" cy="212" r="24" fill="none" stroke="#6c564c" stroke-width="3" stroke-dasharray="6 5"/>
+    <circle cx="400" cy="200" r="42" fill="#3b2c26"/>
+    <circle cx="400" cy="200" r="26" fill="none" stroke="#6c564c" stroke-width="3" stroke-dasharray="6 5"/>
+    <circle cx="490" cy="212" r="38" fill="#3b2c26"/>
+    <circle cx="490" cy="212" r="24" fill="none" stroke="#6c564c" stroke-width="3" stroke-dasharray="6 5"/>
+  </g>
+  <!-- Blueberries & oreo speckles -->
+  <g fill="#455694" stroke="#4b3528" stroke-width="4">
+    <circle cx="356" cy="236" r="15"/><circle cx="446" cy="236" r="15"/><circle cx="272" cy="242" r="13"/>
+  </g>
+  <g fill="#3b2c26">
+    <circle cx="280" cy="364" r="5"/><circle cx="322" cy="356" r="6"/><circle cx="370" cy="370" r="5"/>
+    <circle cx="426" cy="358" r="6"/><circle cx="472" cy="368" r="5"/><circle cx="520" cy="360" r="6"/>
+  </g>
+
+  
+</svg>

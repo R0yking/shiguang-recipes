@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff6eb"/>
+      <stop offset="100%" stop-color="#f7e2c6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Subtle cartoon dot pattern -->
+  <g fill="#ffffff" opacity="0.32">
+    <circle cx="90" cy="80" r="10"/><circle cx="210" cy="65" r="7"/><circle cx="595" cy="75" r="9"/><circle cx="715" cy="95" r="11"/>
+    <circle cx="75" cy="240" r="8"/><circle cx="730" cy="255" r="8"/>
+  </g>
+  <!-- Cozy table horizon -->
+  <path d="M0 432 Q400 412 800 432 L800 600 L0 600 Z" fill="#e8caa2"/>
+  <path d="M0 432 Q400 412 800 432" fill="none" stroke="#4b3528" stroke-width="4" opacity="0.14"/>
+  <!-- Soft dish ground shadow -->
+  <ellipse cx="400" cy="486" rx="228" ry="38" fill="#4b3528" opacity="0.12"/>
+  
+  <g fill="#ffffff" opacity="0.88">
+    <path d="M128 112 Q132 128 148 132 Q132 136 128 152 Q124 136 108 132 Q124 128 128 112 Z"/>
+    <path d="M674 126 Q677 137 688 140 Q677 143 674 154 Q671 143 660 140 Q671 137 674 126 Z"/>
+    <circle cx="164" cy="170" r="5" fill="#e38229" opacity="0.55"/>
+    <circle cx="642" cy="182" r="6" fill="#e38229" opacity="0.5"/>
+  </g>
+  
+  <ellipse cx="400" cy="444" rx="228" ry="64" fill="#f0e4d2" stroke="#4b3528" stroke-width="5.5"/>
+  <ellipse cx="400" cy="434" rx="220" ry="56" fill="#fffdf8" stroke="#4b3528" stroke-width="5"/>
+  <ellipse cx="400" cy="436" rx="180" ry="42" fill="none" stroke="#f0e4d2" stroke-width="4"/>
+
+  <!-- Glossy Amber Sweet-and-Sour Crispy Pork Slices (锅包肉) -->
+  <g stroke="#4b3528" stroke-width="5.5">
+    <ellipse cx="312" cy="358" rx="88" ry="52" transform="rotate(-18 312 358)" fill="#e38229"/>
+    <ellipse cx="488" cy="358" rx="88" ry="52" transform="rotate(18 488 358)" fill="#d6731e"/>
+    <ellipse cx="400" cy="316" rx="96" ry="56" transform="rotate(-6 400 316)" fill="#f29938"/>
+    <ellipse cx="382" cy="374" rx="86" ry="48" transform="rotate(10 382 374)" fill="#eb8b2d"/>
+  </g>
+  <!-- Glossy Sauce Sheen + Carrot/Scallion Slivers -->
+  <ellipse cx="372" cy="296" rx="34" ry="10" transform="rotate(-10 372 296)" fill="#ffe9b3" opacity="0.65"/>
+  <g stroke-width="6" stroke-linecap="round">
+    <line x1="350" y1="292" x2="412" y2="324" stroke="#4f9e46"/>
+    <line x1="424" y1="288" x2="378" y2="334" stroke="#f05a28"/>
+    <line x1="448" y1="322" x2="496" y2="348" stroke="#4f9e46"/>
+  </g>
+
+  
+  <g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.78">
+    <path d="M326 146 C312 116, 344 96, 330 66"/>
+    <path d="M402 132 C388 102, 420 82, 406 52"/>
+    <path d="M478 148 C464 118, 496 98, 482 68"/>
+  </g>
+</svg>

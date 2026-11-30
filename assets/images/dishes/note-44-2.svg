@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2f8fa"/>
+      <stop offset="100%" stop-color="#dcebf0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Subtle cartoon dot pattern -->
+  <g fill="#ffffff" opacity="0.32">
+    <circle cx="90" cy="80" r="10"/><circle cx="210" cy="65" r="7"/><circle cx="595" cy="75" r="9"/><circle cx="715" cy="95" r="11"/>
+    <circle cx="75" cy="240" r="8"/><circle cx="730" cy="255" r="8"/>
+  </g>
+  <!-- Cozy table horizon -->
+  <path d="M0 432 Q400 412 800 432 L800 600 L0 600 Z" fill="#cadde4"/>
+  <path d="M0 432 Q400 412 800 432" fill="none" stroke="#4b3528" stroke-width="4" opacity="0.14"/>
+  <!-- Soft dish ground shadow -->
+  <ellipse cx="400" cy="486" rx="228" ry="38" fill="#4b3528" opacity="0.12"/>
+  
+  <g fill="#ffffff" opacity="0.88">
+    <path d="M128 112 Q132 128 148 132 Q132 136 128 152 Q124 136 108 132 Q124 128 128 112 Z"/>
+    <path d="M674 126 Q677 137 688 140 Q677 143 674 154 Q671 143 660 140 Q671 137 674 126 Z"/>
+    <circle cx="164" cy="170" r="5" fill="#d94524" opacity="0.55"/>
+    <circle cx="642" cy="182" r="6" fill="#d94524" opacity="0.5"/>
+  </g>
+  
+  <path d="M204 362 C222 510, 578 510, 596 362 Z" fill="#4c6b78" stroke="#4b3528" stroke-width="5.5"/>
+  <ellipse cx="400" cy="486" rx="92" ry="20" fill="#4c6b78" stroke="#4b3528" stroke-width="5"/>
+  <ellipse cx="400" cy="362" rx="196" ry="56" fill="#fffdf8" stroke="#4b3528" stroke-width="5.5"/>
+  <ellipse cx="400" cy="366" rx="178" ry="45" fill="#d94524" stroke="#4b3528" stroke-width="4"/>
+
+  <!-- Translucent Silky Cold Noodles (凉皮) -->
+  <g fill="none" stroke="#fff9eb" stroke-width="16" stroke-linecap="round">
+    <path d="M266 350 Q332 320 400 352 T532 346"/>
+    <path d="M286 374 Q354 344 422 376 T518 370"/>
+  </g>
+  <g fill="none" stroke="#4b3528" stroke-width="3.5" stroke-linecap="round" opacity="0.55">
+    <path d="M266 350 Q332 320 400 352 T532 346"/>
+  </g>
+  <!-- Green Cucumber Julienne & Sesame Sauce Swirl -->
+  <g stroke="#4f9c46" stroke-width="8" stroke-linecap="round">
+    <line x1="322" y1="322" x2="386" y2="346"/>
+    <line x1="340" y1="316" x2="404" y2="340"/>
+    <line x1="424" y1="320" x2="482" y2="344"/>
+  </g>
+  <path d="M352 356 Q400 332 454 358" fill="none" stroke="#d9a462" stroke-width="12" stroke-linecap="round"/>
+
+  
+</svg>

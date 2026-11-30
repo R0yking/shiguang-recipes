@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4f9f4"/>
+      <stop offset="100%" stop-color="#dfeedf"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Subtle cartoon dot pattern -->
+  <g fill="#ffffff" opacity="0.32">
+    <circle cx="90" cy="80" r="10"/><circle cx="210" cy="65" r="7"/><circle cx="595" cy="75" r="9"/><circle cx="715" cy="95" r="11"/>
+    <circle cx="75" cy="240" r="8"/><circle cx="730" cy="255" r="8"/>
+  </g>
+  <!-- Cozy table horizon -->
+  <path d="M0 432 Q400 412 800 432 L800 600 L0 600 Z" fill="#cde2ce"/>
+  <path d="M0 432 Q400 412 800 432" fill="none" stroke="#4b3528" stroke-width="4" opacity="0.14"/>
+  <!-- Soft dish ground shadow -->
+  <ellipse cx="400" cy="486" rx="228" ry="38" fill="#4b3528" opacity="0.12"/>
+  
+  <g fill="#ffffff" opacity="0.88">
+    <path d="M128 112 Q132 128 148 132 Q132 136 128 152 Q124 136 108 132 Q124 128 128 112 Z"/>
+    <path d="M674 126 Q677 137 688 140 Q677 143 674 154 Q671 143 660 140 Q671 137 674 126 Z"/>
+    <circle cx="164" cy="170" r="5" fill="#6b8e78" opacity="0.55"/>
+    <circle cx="642" cy="182" r="6" fill="#6b8e78" opacity="0.5"/>
+  </g>
+  
+  <path d="M204 356 C222 504, 578 504, 596 356 Z" fill="#6b8e78" stroke="#4b3528" stroke-width="5.5"/>
+  <ellipse cx="400" cy="480" rx="92" ry="20" fill="#6b8e78" stroke="#4b3528" stroke-width="5"/>
+  <ellipse cx="400" cy="356" rx="196" ry="56" fill="#fffdf8" stroke="#4b3528" stroke-width="5.5"/>
+  <ellipse cx="400" cy="360" rx="178" ry="45" fill="#fff7ea" stroke="#4b3528" stroke-width="4"/>
+
+  <!-- Dark Grass Jelly Cubes -->
+  <g fill="#2d2422" stroke="#4b3528" stroke-width="4">
+    <rect x="274" y="330" width="44" height="36" rx="8" transform="rotate(-12 296 348)"/>
+    <rect x="330" y="318" width="46" height="38" rx="8" transform="rotate(8 353 337)"/>
+    <rect x="306" y="362" width="44" height="34" rx="8" transform="rotate(14 328 379)"/>
+  </g>
+  <!-- Colorful Taro Balls (芋圆) -->
+  <g stroke="#4b3528" stroke-width="4">
+    <ellipse cx="418" cy="336" rx="22" ry="16" fill="#f7c844"/>
+    <ellipse cx="462" cy="328" rx="22" ry="16" fill="#9e62a8"/>
+    <ellipse cx="446" cy="364" rx="22" ry="16" fill="#fff4d6"/>
+  </g>
+  <!-- Mango Cubes & Red Beans -->
+  <g stroke="#4b3528" stroke-width="4">
+    <rect x="492" y="344" width="32" height="28" rx="8" fill="#ffa824"/>
+    <circle cx="386" cy="376" r="12" fill="#8c2e38"/>
+    <circle cx="412" cy="382" r="11" fill="#8c2e38"/>
+    <circle cx="366" cy="384" r="11" fill="#8c2e38"/>
+  </g>
+
+  
+</svg>

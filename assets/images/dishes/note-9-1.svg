@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9f5eb"/>
+      <stop offset="100%" stop-color="#eee3ce"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Subtle cartoon dot pattern -->
+  <g fill="#ffffff" opacity="0.32">
+    <circle cx="90" cy="80" r="10"/><circle cx="210" cy="65" r="7"/><circle cx="595" cy="75" r="9"/><circle cx="715" cy="95" r="11"/>
+    <circle cx="75" cy="240" r="8"/><circle cx="730" cy="255" r="8"/>
+  </g>
+  <!-- Cozy table horizon -->
+  <path d="M0 432 Q400 412 800 432 L800 600 L0 600 Z" fill="#e2d1b3"/>
+  <path d="M0 432 Q400 412 800 432" fill="none" stroke="#4b3528" stroke-width="4" opacity="0.14"/>
+  <!-- Soft dish ground shadow -->
+  <ellipse cx="400" cy="486" rx="228" ry="38" fill="#4b3528" opacity="0.12"/>
+  
+  <g fill="#ffffff" opacity="0.88">
+    <path d="M128 112 Q132 128 148 132 Q132 136 128 152 Q124 136 108 132 Q124 128 128 112 Z"/>
+    <path d="M674 126 Q677 137 688 140 Q677 143 674 154 Q671 143 660 140 Q671 137 674 126 Z"/>
+    <circle cx="164" cy="170" r="5" fill="#c99557" opacity="0.55"/>
+    <circle cx="642" cy="182" r="6" fill="#c99557" opacity="0.5"/>
+  </g>
+  
+  <ellipse cx="400" cy="442" rx="226" ry="58" fill="#c99557" stroke="#4b3528" stroke-width="5.5"/>
+  <rect x="174" y="346" width="452" height="96" fill="#ddb075" stroke="#4b3528" stroke-width="5.5"/>
+  <ellipse cx="400" cy="346" rx="226" ry="64" fill="#ebc58e" stroke="#4b3528" stroke-width="5.5"/>
+  <ellipse cx="400" cy="346" rx="196" ry="50" fill="#f6ecdc" stroke="#4b3528" stroke-width="4.5"/>
+  <line x1="176" y1="395" x2="624" y2="395" stroke="#4b3528" stroke-width="4" opacity="0.35"/>
+
+  <!-- Cute Twisted Scallion Pepper Flower Rolls (花卷) -->
+  <g stroke="#4b3528" stroke-width="5.5">
+    <path d="M242 354 C228 286, 366 286, 356 354 Q300 378 242 354 Z" fill="#fffdf6"/>
+    <path d="M444 354 C430 286, 568 286, 558 354 Q500 378 444 354 Z" fill="#fffdf6"/>
+    <path d="M336 312 C322 232, 478 232, 464 312 Q400 338 336 312 Z" fill="#ffffff"/>
+  </g>
+  <!-- Swirl Layers + Green Scallion Specks -->
+  <g fill="none" stroke="#4b3528" stroke-width="4" stroke-linecap="round">
+    <path d="M366 266 Q400 248 434 266 M358 290 Q400 272 442 290"/>
+    <path d="M268 318 Q300 302 332 318 M470 318 Q502 302 534 318"/>
+  </g>
+  <g fill="#539c49">
+    <circle cx="386" cy="274" r="5"/><circle cx="418" cy="280" r="5"/><circle cx="294" cy="332" r="5"/><circle cx="504" cy="332" r="5"/>
+  </g>
+
+  
+  <g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.78">
+    <path d="M326 146 C312 116, 344 96, 330 66"/>
+    <path d="M402 132 C388 102, 420 82, 406 52"/>
+    <path d="M478 148 C464 118, 496 98, 482 68"/>
+  </g>
+</svg>

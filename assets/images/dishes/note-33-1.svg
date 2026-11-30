@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff6f4"/>
+      <stop offset="100%" stop-color="#f8e3df"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Subtle cartoon dot pattern -->
+  <g fill="#ffffff" opacity="0.32">
+    <circle cx="90" cy="80" r="10"/><circle cx="210" cy="65" r="7"/><circle cx="595" cy="75" r="9"/><circle cx="715" cy="95" r="11"/>
+    <circle cx="75" cy="240" r="8"/><circle cx="730" cy="255" r="8"/>
+  </g>
+  <!-- Cozy table horizon -->
+  <path d="M0 432 Q400 412 800 432 L800 600 L0 600 Z" fill="#ebd0c9"/>
+  <path d="M0 432 Q400 412 800 432" fill="none" stroke="#4b3528" stroke-width="4" opacity="0.14"/>
+  <!-- Soft dish ground shadow -->
+  <ellipse cx="400" cy="486" rx="228" ry="38" fill="#4b3528" opacity="0.12"/>
+  
+  <g fill="#ffffff" opacity="0.88">
+    <path d="M128 112 Q132 128 148 132 Q132 136 128 152 Q124 136 108 132 Q124 128 128 112 Z"/>
+    <path d="M674 126 Q677 137 688 140 Q677 143 674 154 Q671 143 660 140 Q671 137 674 126 Z"/>
+    <circle cx="164" cy="170" r="5" fill="#c9364e" opacity="0.55"/>
+    <circle cx="642" cy="182" r="6" fill="#c9364e" opacity="0.5"/>
+  </g>
+  
+  <rect x="135" y="404" width="500" height="92" rx="34" fill="#d9a973" stroke="#4b3528" stroke-width="5.5"/>
+  <rect x="622" y="430" width="72" height="40" rx="18" fill="#d9a973" stroke="#4b3528" stroke-width="5.5"/>
+  <circle cx="662" cy="450" r="10" fill="#f7e8d4" stroke="#4b3528" stroke-width="4"/>
+  <line x1="168" y1="426" x2="596" y2="426" stroke="#edd0a8" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Braided Fruit Jam Pull-Apart Rolls (果酱排包) -->
+  <g stroke="#4b3528" stroke-width="5.5">
+    <rect x="204" y="246" width="114" height="176" rx="46" fill="#e8a64d"/>
+    <rect x="302" y="238" width="114" height="184" rx="46" fill="#efb058"/>
+    <rect x="400" y="238" width="114" height="184" rx="46" fill="#e8a64d"/>
+    <rect x="498" y="246" width="114" height="176" rx="46" fill="#dfa045"/>
+  </g>
+  <!-- Ruby Fruit Jam Swirl Ribbons -->
+  <g fill="none" stroke="#c9364e" stroke-width="11" stroke-linecap="round">
+    <path d="M226 294 Q260 278 292 298 M226 344 Q260 328 292 348"/>
+    <path d="M324 288 Q358 272 390 292 M324 338 Q358 322 390 342"/>
+    <path d="M422 288 Q456 272 488 292 M422 338 Q456 322 488 342"/>
+    <path d="M520 294 Q554 278 586 298 M520 344 Q554 328 586 348"/>
+  </g>
+
+  
+</svg>
