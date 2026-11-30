@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bgMoon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7efe3"/>
+      <stop offset="100%" stop-color="#e7d4ba"/>
+    </linearGradient>
+    <radialGradient id="moonCrust" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#e39d4b"/>
+      <stop offset="65%" stop-color="#be6f26"/>
+      <stop offset="100%" stop-color="#8b4812"/>
+    </radialGradient>
+    <radialGradient id="yolkGrad" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffd559"/>
+      <stop offset="100%" stop-color="#e88a1a"/>
+    </radialGradient>
+    <filter id="shadowMoon" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="10" dy="18" stdDeviation="16" flood-color="#5a3b1e" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgMoon)"/>
+  <!-- Artisanal Ceramic Plate -->
+  <g filter="url(#shadowMoon)">
+    <circle cx="395" cy="306" r="210" fill="#fcfaf5" stroke="#dfd2bf" stroke-width="4"/>
+    <circle cx="395" cy="306" r="168" fill="#f5ede1" stroke="#e8dccb" stroke-width="2"/>
+  </g>
+  <!-- Whole Cantonese Mooncake -->
+  <g filter="url(#shadowMoon)" transform="translate(335 288)">
+    <!-- Scalloped edges -->
+    <g fill="#9e5518">
+      <circle cx="0" cy="-94" r="22"/><circle cx="47" cy="-81" r="22"/><circle cx="81" cy="-47" r="22"/>
+      <circle cx="94" cy="0" r="22"/><circle cx="81" cy="47" r="22"/><circle cx="47" cy="81" r="22"/>
+      <circle cx="0" cy="94" r="22"/><circle cx="-47" cy="81" r="22"/><circle cx="-81" cy="47" r="22"/>
+      <circle cx="-94" cy="0" r="22"/><circle cx="-81" cy="-47" r="22"/><circle cx="-47" cy="-81" r="22"/>
+    </g>
+    <circle cx="0" cy="0" r="96" fill="url(#moonCrust)"/>
+    <!-- Traditional embossed geometric pattern -->
+    <circle cx="0" cy="0" r="76" fill="none" stroke="#f6c786" stroke-width="3.5" opacity="0.72"/>
+    <circle cx="0" cy="0" r="56" fill="none" stroke="#f6c786" stroke-width="2.5" opacity="0.65"/>
+    <g stroke="#f6c786" stroke-width="3" fill="none" opacity="0.7">
+      <ellipse cx="0" cy="-36" rx="12" ry="18"/>
+      <ellipse cx="0" cy="36" rx="12" ry="18"/>
+      <ellipse cx="-36" cy="0" rx="18" ry="12"/>
+      <ellipse cx="36" cy="0" rx="18" ry="12"/>
+      <circle cx="0" cy="0" r="14"/>
+    </g>
+  </g>
+  <!-- Golden Flaky Yolk Pastry (蛋黄酥) cut open beside -->
+  <g filter="url(#shadowMoon)" transform="translate(495 362)">
+    <circle cx="0" cy="0" r="74" fill="#d99748" stroke="#b67227" stroke-width="4"/>
+    <!-- Flaky swirl layers -->
+    <circle cx="0" cy="0" r="62" fill="#f2cf94" stroke="#d59c52" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="50" fill="#6b3426"/>
+    <!-- Salted egg yolk center -->
+    <circle cx="0" cy="0" r="27" fill="url(#yolkGrad)"/>
+    <ellipse cx="-7" cy="-8" rx="8" ry="5" transform="rotate(-30 -7 -8)" fill="#fff5cc" opacity="0.65"/>
+  </g>
+  <!-- Black sesame accents -->
+  <g fill="#2e241d">
+    <ellipse cx="475" cy="245" rx="4.5" ry="2.5" transform="rotate(20 475 245)"/>
+    <ellipse cx="496" cy="236" rx="4.5" ry="2.5" transform="rotate(-15 496 236)"/>
+    <ellipse cx="512" cy="252" rx="4.5" ry="2.5" transform="rotate(35 512 252)"/>
+    <ellipse cx="488" cy="260" rx="4.5" ry="2.5" transform="rotate(-30 488 260)"/>
+  </g>
+  <!-- Osmanthus flower petals -->
+  <g fill="#e8a629" opacity="0.85">
+    <circle cx="242" cy="408" r="6"/><circle cx="256" cy="416" r="5"/><circle cx="248" cy="426" r="5.5"/>
+    <circle cx="536" cy="212" r="5.5"/><circle cx="548" cy="222" r="4.5"/>
+  </g>
+</svg>

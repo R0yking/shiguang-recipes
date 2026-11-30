@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9f1e8"/>
+      <stop offset="100%" stop-color="#ead9c7"/>
+    </linearGradient>
+    <radialGradient id="chiliOil" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#cf2f19"/>
+      <stop offset="75%" stop-color="#a61c0c"/>
+      <stop offset="100%" stop-color="#7c1207"/>
+    </radialGradient>
+    <filter id="shadow5" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="10" dy="18" stdDeviation="16" flood-color="#5d3826" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg5)"/>
+  <!-- Artisanal Oval Platter -->
+  <g filter="url(#shadow5)">
+    <ellipse cx="400" cy="306" rx="268" ry="188" fill="#fbf7f0" stroke="#dfd1bf" stroke-width="4"/>
+    <ellipse cx="400" cy="306" rx="236" ry="158" fill="#f4ece0"/>
+    <!-- Crimson Sichuan Chili Oil Pool -->
+    <ellipse cx="400" cy="308" rx="205" ry="132" fill="url(#chiliOil)"/>
+  </g>
+  <!-- Poached Chicken Slices neatly arranged -->
+  <g>
+    <g transform="translate(232 238) rotate(-8)">
+      <rect width="62" height="128" rx="22" fill="#f7ebd7" stroke="#d9a15b" stroke-width="5"/>
+      <rect x="6" y="10" width="12" height="108" rx="6" fill="#e5b869" opacity="0.75"/>
+    </g>
+    <g transform="translate(298 228) rotate(-4)">
+      <rect width="64" height="144" rx="22" fill="#faf0df" stroke="#d9a15b" stroke-width="5"/>
+      <rect x="6" y="10" width="12" height="124" rx="6" fill="#e5b869" opacity="0.75"/>
+    </g>
+    <g transform="translate(366 224)">
+      <rect width="66" height="152" rx="22" fill="#f7ebd7" stroke="#d9a15b" stroke-width="5"/>
+      <rect x="6" y="10" width="12" height="132" rx="6" fill="#e5b869" opacity="0.75"/>
+    </g>
+    <g transform="translate(436 228) rotate(4)">
+      <rect width="64" height="144" rx="22" fill="#faf0df" stroke="#d9a15b" stroke-width="5"/>
+      <rect x="6" y="10" width="12" height="124" rx="6" fill="#e5b869" opacity="0.75"/>
+    </g>
+    <g transform="translate(502 238) rotate(8)">
+      <rect width="60" height="128" rx="22" fill="#f7ebd7" stroke="#d9a15b" stroke-width="5"/>
+      <rect x="6" y="10" width="12" height="108" rx="6" fill="#e5b869" opacity="0.75"/>
+    </g>
+  </g>
+  <!-- Drizzled glistening chili oil over chicken -->
+  <g fill="#c72814" opacity="0.78">
+    <path d="M250 282 Q330 264 410 294 T548 286 Q552 316 516 322 Q435 338 358 318 T248 316 Z"/>
+    <ellipse cx="326" cy="340" rx="32" ry="12"/>
+    <ellipse cx="468" cy="336" rx="34" ry="11"/>
+  </g>
+  <!-- Crushed Roasted Peanuts -->
+  <g fill="#e3b673" stroke="#b5803c" stroke-width="1.2">
+    <circle cx="315" cy="296" r="7"/><circle cx="348" cy="312" r="6"/><circle cx="390" cy="288" r="7.5"/>
+    <circle cx="424" cy="310" r="6.5"/><circle cx="466" cy="296" r="7"/><circle cx="372" cy="326" r="6"/>
+    <circle cx="496" cy="316" r="5.5"/><circle cx="288" cy="314" r="6"/>
+  </g>
+  <!-- Toasted White Sesame Seeds -->
+  <g fill="#fff8e8">
+    <ellipse cx="332" cy="282" rx="4" ry="2" transform="rotate(30 332 282)"/>
+    <ellipse cx="364" cy="298" rx="4" ry="2" transform="rotate(-20 364 298)"/>
+    <ellipse cx="408" cy="296" rx="4" ry="2" transform="rotate(15 408 296)"/>
+    <ellipse cx="446" cy="286" rx="4" ry="2" transform="rotate(-35 446 286)"/>
+    <ellipse cx="480" cy="306" rx="4" ry="2" transform="rotate(20 480 306)"/>
+    <ellipse cx="395" cy="322" rx="4" ry="2" transform="rotate(-15 395 322)"/>
+    <ellipse cx="304" cy="306" rx="4" ry="2" transform="rotate(40 304 306)"/>
+  </g>
+  <!-- Fresh Cilantro Garnish -->
+  <g fill="#458543">
+    <circle cx="392" cy="274" r="12"/>
+    <circle cx="408" cy="280" r="10"/>
+    <circle cx="380" cy="284" r="9"/>
+    <circle cx="402" cy="264" r="8.5"/>
+    <circle cx="452" cy="322" r="9"/>
+    <circle cx="462" cy="328" r="7.5"/>
+  </g>
+</svg>

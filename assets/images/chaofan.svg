@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bgRice" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9f3e7"/>
+      <stop offset="100%" stop-color="#eadac2"/>
+    </linearGradient>
+    <radialGradient id="riceBase" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ffe799"/>
+      <stop offset="70%" stop-color="#f2ca63"/>
+      <stop offset="100%" stop-color="#d8a83e"/>
+    </radialGradient>
+    <filter id="shadowRice" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="8" dy="18" stdDeviation="16" flood-color="#5d4b34" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgRice)"/>
+  <!-- Bowl -->
+  <g filter="url(#shadowRice)">
+    <circle cx="385" cy="306" r="204" fill="#3a5248"/>
+    <circle cx="385" cy="306" r="184" fill="#fcfaf5" stroke="#d8cfc0" stroke-width="3"/>
+    <circle cx="385" cy="306" r="160" fill="url(#riceBase)"/>
+  </g>
+  <!-- Textured Rice Grains -->
+  <g fill="#fff8de" opacity="0.82">
+    <ellipse cx="320" cy="242" rx="10" ry="5" transform="rotate(25 320 242)"/>
+    <ellipse cx="362" cy="218" rx="10" ry="5" transform="rotate(-15 362 218)"/>
+    <ellipse cx="422" cy="230" rx="10" ry="5" transform="rotate(40 422 230)"/>
+    <ellipse cx="465" cy="268" rx="10" ry="5" transform="rotate(-30 465 268)"/>
+    <ellipse cx="290" cy="302" rx="10" ry="5" transform="rotate(15 290 302)"/>
+    <ellipse cx="348" cy="296" rx="10" ry="5" transform="rotate(-40 348 296)"/>
+    <ellipse cx="404" cy="282" rx="10" ry="5" transform="rotate(20 404 282)"/>
+    <ellipse cx="458" cy="328" rx="10" ry="5" transform="rotate(10 458 328)"/>
+    <ellipse cx="318" cy="364" rx="10" ry="5" transform="rotate(-20 318 364)"/>
+    <ellipse cx="382" cy="356" rx="10" ry="5" transform="rotate(35 382 356)"/>
+    <ellipse cx="436" cy="384" rx="10" ry="5" transform="rotate(-10 436 384)"/>
+    <ellipse cx="352" cy="406" rx="10" ry="5" transform="rotate(15 352 406)"/>
+    <ellipse cx="280" cy="342" rx="9" ry="4.5" transform="rotate(-25 280 342)"/>
+    <ellipse cx="488" cy="306" rx="9" ry="4.5" transform="rotate(30 488 306)"/>
+  </g>
+  <!-- Golden Egg Bits -->
+  <g fill="#f9b924">
+    <circle cx="344" cy="264" r="14"/>
+    <circle cx="434" cy="272" r="15"/>
+    <circle cx="388" cy="322" r="16"/>
+    <circle cx="322" cy="336" r="13"/>
+    <circle cx="452" cy="356" r="14"/>
+    <circle cx="390" cy="246" r="12"/>
+  </g>
+  <!-- Diced Ham / Carrot Cubes -->
+  <g fill="#e06652">
+    <rect x="364" y="274" width="16" height="16" rx="4" transform="rotate(18 372 282)"/>
+    <rect x="424" y="314" width="16" height="16" rx="4" transform="rotate(-14 432 322)"/>
+    <rect x="336" y="370" width="15" height="15" rx="4" transform="rotate(28 344 378)"/>
+    <rect x="304" y="276" width="15" height="15" rx="4" transform="rotate(-22 312 284)"/>
+    <rect x="464" y="290" width="15" height="15" rx="4" transform="rotate(12 472 298)"/>
+    <rect x="404" y="374" width="15" height="15" rx="4" transform="rotate(-18 412 382)"/>
+  </g>
+  <!-- Green Peas & Scallions -->
+  <g fill="#5b9c49">
+    <circle cx="332" cy="236" r="9"/>
+    <circle cx="418" cy="252" r="9"/>
+    <circle cx="362" cy="328" r="9"/>
+    <circle cx="446" cy="338" r="8.5"/>
+    <circle cx="304" cy="324" r="8.5"/>
+    <circle cx="394" cy="396" r="8.5"/>
+    <circle cx="476" cy="340" r="8"/>
+    <rect x="378" y="294" width="13" height="6" rx="3" transform="rotate(30 378 294)"/>
+    <rect x="408" y="336" width="13" height="6" rx="3" transform="rotate(-25 408 336)"/>
+    <rect x="346" y="306" width="12" height="6" rx="3" transform="rotate(14 346 306)"/>
+  </g>
+  <!-- Ceramic Spoon on Right -->
+  <g transform="rotate(18 640 330)" filter="url(#shadowRice)">
+    <rect x="630" y="230" width="18" height="210" rx="9" fill="#fdfaf3" stroke="#dfd4c4" stroke-width="2"/>
+    <ellipse cx="639" cy="192" rx="32" ry="48" fill="#fdfaf3" stroke="#dfd4c4" stroke-width="2"/>
+    <ellipse cx="639" cy="192" rx="22" ry="34" fill="#f3eadb"/>
+  </g>
+</svg>
