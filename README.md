@@ -1,7 +1,7 @@
 # 食光手札 · 美食做法配方库
 
-> 在线访问（GitHub Pages 永久公开地址）：**https://r0yking.github.io/shiguang-recipes/**
-> 安卓手机免网络单文件直开版：仓库根目录 [`食光手札-手机单文件直开版.html`](./食光手札-手机单文件直开版.html)（下载或微信发送至手机，用任意浏览器打开即可，无需联网/无需 VPN）
+> 在线访问（GitHub Pages 永久地址，已启用安全码 AES-256-GCM 加密保护）：**https://r0yking.github.io/shiguang-recipes/**
+> 安卓手机免安全码离线单文件版：仅保留在本地使用，不公开上传至仓库。
 
 一个**纯静态、零外部依赖、专门适配安卓手机移动端阅读**的开源美食做法与私房烘焙配方网站。
 
@@ -37,11 +37,13 @@
 
 ```text
 .
-├── index.html              # 网站主页面与弹窗结构
+├── index.html              # 网站主页面、安全码门禁层与弹窗结构
 ├── styles.css              # 暖食手札视觉样式（含移动端响应式适配）
+├── auth.js                 # AES-256-GCM 前端安全码解密与本机记住/锁定模块
 ├── app.js                  # 搜索、分类分组、倒计时器、本地编辑与 JSON 导出
+├── jielong.js              # 微信群接龙统计、反推和面与打包收款台
 ├── data/
-│   └── recipes.js          # 全部分类与 66 道完整美食配方数据
+│   └── recipes.enc.js      # AES-256-GCM 加密的 66 道美食配方数据包
 ├── assets/
 │   └── images/
 │       ├── dishes/         # 66 张单品专属卡通 SVG 插画（note-*.svg）

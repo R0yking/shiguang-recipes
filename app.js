@@ -2464,11 +2464,20 @@
     });
   }
 
+  let appInitialized = false;
   function init() {
+    if (appInitialized) return;
+    appInitialized = true;
     loadStorage();
     bindEvents();
     renderAll();
   }
 
-  init();
+  window.__SHIGUANG_START_APP__ = init;
+  if (
+    window.__SHIGUANG_OFFLINE_DIRECT__ === true ||
+    (!window.ENCRYPTED_RECIPES_PAYLOAD && Array.isArray(window.INITIAL_RECIPES))
+  ) {
+    init();
+  }
 })();

@@ -3212,3 +3212,226 @@ button {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ==================== 安全码加密门禁页 ==================== */
+body.auth-locked {
+  overflow: hidden;
+  background: var(--bg-page);
+}
+
+body.auth-locked > .site-header,
+body.auth-locked > .main-content,
+body.auth-locked > .site-footer,
+body.auth-locked > .modal-backdrop,
+body.auth-locked > .floating-timer {
+  display: none !important;
+}
+
+.auth-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(232, 165, 114, 0.22), transparent 46%),
+    radial-gradient(circle at 82% 84%, rgba(200, 90, 50, 0.14), transparent 48%),
+    var(--bg-page);
+}
+
+.auth-gate-overlay[hidden] {
+  display: none !important;
+}
+
+.auth-gate-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  padding: 28px 26px 24px;
+  box-shadow: 0 22px 54px rgba(45, 31, 21, 0.12);
+}
+
+.auth-gate-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.auth-brand-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.auth-gate-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.auth-gate-badge {
+  display: inline-block;
+  margin: 5px 0 0;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--herb-soft);
+  color: #2f5a3d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.auth-gate-desc {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.auth-gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: -4px;
+}
+
+.auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-passcode-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 64px 0 14px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  font-size: 15.5px;
+  letter-spacing: 0.03em;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.auth-passcode-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.16);
+}
+
+.auth-toggle-btn {
+  position: absolute;
+  right: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-toggle-btn:hover {
+  background: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.auth-remember-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.auth-remember-row input[type="checkbox"] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.auth-error-msg {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #fff1ee;
+  border: 1px solid #f4c3b6;
+  color: #b43918;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  height: 46px;
+  margin-top: 2px;
+  border-radius: 12px;
+  font-size: 15.5px;
+  font-weight: 700;
+  justify-content: center;
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.auth-gate-footnote {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.btn-lock[hidden] {
+  display: none !important;
+}
+
+@keyframes authShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.auth-shake {
+  animation: authShake 0.36s ease;
+}
+
+@media (max-width: 480px) {
+  .auth-gate-card {
+    padding: 24px 18px 20px;
+    border-radius: 18px;
+  }
+
+  .auth-gate-title {
+    font-size: 18.5px;
+  }
+}

@@ -7,7 +7,43 @@
   <link rel="icon" href="assets/images/dishes/note-1-1.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="auth-locked">
+  <!-- 安全码加密门禁层（线上网页版启用，手机单文件直开版自动跳过） -->
+  <div class="auth-gate-overlay" id="authGateOverlay" role="dialog" aria-modal="true" aria-labelledby="authGateTitle" hidden>
+    <div class="auth-gate-card" id="authGateCard">
+      <div class="auth-gate-brand">
+        <span class="brand-mark auth-brand-mark" aria-hidden="true">食</span>
+        <div>
+          <h1 class="auth-gate-title" id="authGateTitle">食光手札 · 私房配方库</h1>
+          <p class="auth-gate-badge">🔐 AES-256-GCM 加密保护中</p>
+        </div>
+      </div>
+      <p class="auth-gate-desc">本网站配方数据已加密保护，请输入安全码解锁查看全部 66 道美食配方与接龙工具。</p>
+      <form class="auth-gate-form" id="authGateForm" autocomplete="off">
+        <label class="auth-field-label" for="authPasscodeInput">访问安全码</label>
+        <div class="auth-input-wrap">
+          <input
+            type="password"
+            id="authPasscodeInput"
+            class="auth-passcode-input"
+            placeholder="请输入安全码（区分大小写）"
+            autocomplete="current-password"
+            spellcheck="false"
+            required
+          />
+          <button type="button" class="auth-toggle-btn" id="authToggleVisibility" aria-label="显示安全码">显示</button>
+        </div>
+        <label class="auth-remember-row">
+          <input type="checkbox" id="authRememberCheckbox" checked />
+          <span>记住本机（下次打开免重复输入，可随时在右上角一键锁定）</span>
+        </label>
+        <p class="auth-error-msg" id="authErrorMsg" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary auth-submit-btn" id="authSubmitBtn">解锁进入配方库</button>
+      </form>
+      <p class="auth-gate-footnote">提示：安全码仅在当前浏览器本地参与解密，不会上传至任何服务器。</p>
+    </div>
+  </div>
+
   <!-- 顶部导航栏 -->
   <header class="site-header">
     <div class="container header-inner">
@@ -88,6 +124,14 @@
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
           <span>添加</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost btn-lock" id="lockSiteBtn" title="锁定配方库（下次访问需重新输入安全码）" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+          <span class="btn-label">锁定</span>
         </button>
       </div>
     </div>
@@ -438,8 +482,9 @@
   <!-- 轻量消息提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data/recipes.js"></script>
+  <script src="data/recipes.enc.js"></script>
   <script src="app.js"></script>
   <script src="jielong.js"></script>
+  <script src="auth.js"></script>
 </body>
 </html>
