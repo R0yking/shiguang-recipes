@@ -106,8 +106,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 247, 242, 0.9);
-  backdrop-filter: blur(12px);
+  background: rgba(250, 247, 242, 0.97);
   border-bottom: 1px solid var(--border);
 }
 
@@ -405,11 +404,10 @@ button {
   left: 16px;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(35, 31, 28, 0.78);
+  background: rgba(35, 31, 28, 0.84);
   color: #fff;
   font-size: 12px;
   font-weight: 500;
-  backdrop-filter: blur(6px);
 }
 
 .hero-body {
@@ -776,8 +774,10 @@ button {
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-size: 320px 390px;
 }
 
 .recipe-card:hover {
@@ -817,16 +817,15 @@ button {
   border-radius: var(--radius-pill);
   font-size: 11.5px;
   font-weight: 500;
-  backdrop-filter: blur(8px);
 }
 
 .card-badge.category {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.94);
   color: var(--ink-primary);
 }
 
 .card-badge.sample {
-  background: rgba(35, 31, 28, 0.68);
+  background: rgba(35, 31, 28, 0.78);
   color: #fff;
 }
 
@@ -969,17 +968,17 @@ button {
   gap: 12px;
 }
 
-/* ==================== 弹窗基础 ==================== */
+/* ==================== 弹窗基础（无全屏模糊，确保手机与高分屏流畅滚动） ==================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(24, 20, 17, 0.56);
-  backdrop-filter: blur(4px);
+  background: rgba(24, 20, 17, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  overscroll-behavior: contain;
 }
 
 .modal-backdrop[hidden] {
@@ -992,21 +991,22 @@ button {
   max-height: 90vh;
   background: var(--bg-surface);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 14px 36px rgba(24, 19, 15, 0.22);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: modalRise 0.22s ease;
+  animation: modalRise 0.16s ease-out;
+  contain: layout style;
 }
 
 @keyframes modalRise {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
@@ -1051,6 +1051,9 @@ button {
 .detail-scroll {
   overflow-y: auto;
   max-height: 90vh;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  transform: translateZ(0);
 }
 
 .detail-hero {
@@ -1394,6 +1397,1168 @@ button {
   background: var(--bg-subtle);
   color: var(--ink-secondary);
   font-size: 12px;
+}
+
+/* ==================== 按手头食材反查面板 ==================== */
+.ingredient-toggle-chip {
+  border-color: #e4c4a8;
+  background: #fff9f2;
+  color: #9e481e;
+  font-weight: 500;
+}
+
+.ingredient-toggle-chip[aria-expanded="true"],
+.ingredient-toggle-chip.has-selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.mini-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.28);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ingredient-finder-panel {
+  margin-top: 14px;
+  padding: 16px 18px;
+  background: var(--bg-surface);
+  border: 1px solid #ecd5c3;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.finder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.finder-header strong {
+  font-size: 14px;
+  margin-right: 8px;
+}
+
+.finder-hint {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.finder-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.finder-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  transition: all 0.15s ease;
+}
+
+.finder-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.finder-chip.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.finder-chip .fc-count {
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+/* ==================== 卡片备料篮快捷按钮 ==================== */
+.card-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-basket-btn {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.card-basket-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.card-basket-btn.in-basket {
+  background: var(--herb-soft);
+  border-color: var(--herb);
+  color: var(--herb);
+  font-weight: 600;
+}
+
+/* ==================== 详情页：烤温速查、倍量换算、厨房模式 ==================== */
+.oven-temp-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 16px;
+  background: linear-gradient(135deg, #fff5ec 0%, #fdf0e2 100%);
+  border: 1px solid #f0cfb4;
+  border-radius: var(--radius-md);
+}
+
+.oven-bar-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #a6431e;
+}
+
+.oven-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oven-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  border: 1px solid #edd0b7;
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.multiplier-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.multiplier-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.multiplier-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mult-btn {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.mult-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mult-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.scaled-notice {
+  font-size: 12.5px;
+  color: #9e481e;
+  background: #fff4ea;
+  border: 1px solid #f0cfb4;
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+}
+
+.scaled-num {
+  background: #fde2d2;
+  color: #9c3410;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* 厨房常亮大字打卡模式 */
+.btn-kitchen-active {
+  background: #231f1c !important;
+  border-color: #231f1c !important;
+  color: #fff !important;
+}
+
+.detail-panel.kitchen-mode .detail-hero {
+  height: 120px;
+}
+
+.detail-panel.kitchen-mode .raw-note-box {
+  background: #fffdf7;
+  border-color: #d9b89c;
+  padding: 18px 20px;
+  font-size: 18.5px;
+  line-height: 2.05;
+}
+
+.kitchen-mode-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: #231f1c;
+  color: #fff;
+  font-size: 13px;
+}
+
+.kitchen-lines-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kitchen-line-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+  width: 100%;
+  font-size: 18px;
+  line-height: 1.85;
+}
+
+.kitchen-line-item:hover {
+  border-color: var(--accent);
+}
+
+.kitchen-line-item.done {
+  background: #f2f7f3;
+  border-color: #bdd4c2;
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+
+.kitchen-check-dot {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 4px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: transparent;
+}
+
+.kitchen-line-item.done .kitchen-check-dot {
+  background: var(--herb);
+  border-color: var(--herb);
+  color: #fff;
+}
+
+/* ==================== 制作心得与实拍相册 ==================== */
+.journal-section {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.journal-form {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.journal-form-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.star-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.star-btn {
+  border: none;
+  background: none;
+  font-size: 20px;
+  padding: 2px;
+  color: #d6c8b6;
+  transition: transform 0.12s ease, color 0.12s ease;
+}
+
+.star-btn.active {
+  color: #e89b24;
+}
+
+.star-btn:hover {
+  transform: scale(1.15);
+}
+
+.journal-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.journal-form-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.journal-photo-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--border-strong);
+  background: #fff;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.journal-photo-label:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.journal-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.journal-entry-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.journal-entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.journal-stars {
+  color: #e89b24;
+  letter-spacing: 1px;
+  font-size: 14px;
+}
+
+.journal-entry-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-primary);
+  white-space: pre-wrap;
+}
+
+.journal-entry-photo {
+  max-height: 220px;
+  width: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  object-fit: cover;
+  align-self: flex-start;
+}
+
+/* ==================== 备料篮弹窗 ==================== */
+.basket-panel {
+  max-width: 780px;
+}
+
+.basket-scroll,
+.menu-scroll {
+  overflow-y: auto;
+  padding: 20px 26px 26px;
+  max-height: calc(90vh - 86px);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  transform: translateZ(0);
+}
+
+.basket-selected-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.basket-recipe-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.basket-recipe-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.basket-recipe-thumb {
+  width: 44px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.basket-recipe-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.basket-merged-box {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.merged-ing-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.merged-ing-row label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  cursor: pointer;
+  font-size: 13.5px;
+}
+
+.merged-ing-row.checked label {
+  opacity: 0.52;
+  text-decoration: line-through;
+}
+
+.merged-ing-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.merged-ing-left input {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+}
+
+.merged-ing-amt {
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.basket-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ==================== 私房价目表 / 菜单模式 ==================== */
+.menu-panel {
+  max-width: 920px;
+}
+
+.menu-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.menu-edit-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+}
+
+.menu-edit-inputs input {
+  flex: 1;
+  min-width: 160px;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-size: 13.5px;
+}
+
+.menu-poster-surface {
+  background: linear-gradient(180deg, #fffaf2 0%, #faf2e6 100%);
+  border: 2px solid #e6d2b8;
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+}
+
+.menu-poster-head {
+  text-align: center;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px dashed #d8be9e;
+}
+
+.menu-poster-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  margin: 0 0 6px;
+  color: var(--ink-primary);
+}
+
+.menu-poster-tagline {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.menu-cat-block {
+  margin-bottom: 22px;
+}
+
+.menu-cat-block:last-child {
+  margin-bottom: 0;
+}
+
+.menu-cat-heading {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  margin: 0 0 12px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.menu-item-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #eadbc8;
+  border-radius: var(--radius-md);
+}
+
+.menu-item-img {
+  width: 68px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.menu-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-item-name {
+  font-weight: 700;
+  font-size: 14.5px;
+  margin: 0 0 2px;
+  color: var(--ink-primary);
+}
+
+.menu-item-price {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.menu-poster-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px dashed #d8be9e;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* ==================== 微信接龙统计 & 打包收款台 ==================== */
+.btn-jielong {
+  background: var(--herb-soft);
+  border: 1px solid #bfd7c6;
+  color: #2f573c;
+  font-weight: 600;
+  padding: 0 13px;
+}
+
+.btn-jielong:hover {
+  background: var(--herb);
+  border-color: var(--herb);
+  color: #fff;
+}
+
+.btn-jielong .count-pill {
+  background: var(--herb);
+  color: #fff;
+}
+
+.jielong-panel {
+  max-width: 920px;
+}
+
+.jielong-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 22px;
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border);
+}
+
+.jl-tab {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink-secondary);
+  padding: 9px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.jl-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.jl-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.jielong-scroll {
+  overflow-y: auto;
+  padding: 18px 24px 28px;
+  max-height: calc(90vh - 142px);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  transform: translateZ(0);
+}
+
+.jl-section {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.jl-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.jl-section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--ink-primary);
+}
+
+.jl-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.jl-sku-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+}
+
+.jl-sku-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jl-sku-name {
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.jl-sku-price {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.jl-sku-aliases {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.jl-sku-form {
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 1.6fr auto;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.jl-sku-form input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  background: #fff;
+}
+
+.jl-paste-area {
+  width: 100%;
+  min-height: 180px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  font-size: 14.5px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.jl-paste-area:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.14);
+}
+
+.jl-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.jl-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.jl-kpi-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.jl-kpi-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.jl-kpi-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.jl-kpi-val.accent {
+  color: var(--accent);
+}
+
+.jl-kpi-val.herb {
+  color: var(--herb);
+}
+
+.jl-prod-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.jl-prod-card {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-warm-tint);
+  border: 1px solid #f0cfb4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jl-prod-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.jl-prod-qty {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.jl-prod-sub {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.jl-dough-box {
+  background: var(--herb-soft);
+  border: 1px solid #c3dccb;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jl-dough-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.jl-dough-controls input[type="number"] {
+  width: 68px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid #9ec2aa;
+  background: #fff;
+  text-align: center;
+  font-weight: 700;
+}
+
+.jl-dough-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jl-dough-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  border: 1px solid #c8dfd0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #264731;
+}
+
+/* 打包收款卡片 */
+.jl-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.jl-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jl-order-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jl-order-card.all-done {
+  background: #f4faf5;
+  border-color: #b7d6bf;
+}
+
+.jl-order-card.needs-review {
+  border-color: #e6a23c;
+  background: #fffbf2;
+}
+
+.jl-order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jl-order-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.jl-seq-badge {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+
+.jl-order-amount {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.jl-order-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jl-item-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.jl-mini-step {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: var(--ink-primary);
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-grid;
+  place-items: center;
+}
+
+.jl-mini-step:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.jl-order-raw {
+  font-size: 12px;
+  color: var(--ink-muted);
+  background: var(--bg-page);
+  padding: 5px 9px;
+  border-radius: 6px;
+}
+
+.jl-review-warn {
+  font-size: 12.5px;
+  color: #b36b00;
+  font-weight: 600;
+}
+
+.jl-order-checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.jl-check-btn {
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: #fff;
+  color: var(--ink-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.14s ease;
+}
+
+.jl-check-btn.packed {
+  background: var(--herb);
+  border-color: var(--herb);
+  color: #fff;
+}
+
+.jl-check-btn.paid {
+  background: #d98218;
+  border-color: #d98218;
+  color: #fff;
+}
+
+.jl-ledger-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.jl-ledger-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.jl-open-preview {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  margin-top: 10px;
 }
 
 /* ==================== 菜谱录入表单 ==================== */
@@ -2002,6 +3167,58 @@ button {
   .site-footer {
     padding: 20px 0 28px;
   }
+
+  .basket-scroll,
+  .menu-scroll {
+    padding: 16px;
+    max-height: calc(93dvh - 76px);
+  }
+
+  .merged-ing-list,
+  .menu-items-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-poster-surface {
+    padding: 18px 14px;
+  }
+
+  .menu-poster-title {
+    font-size: 21px;
+  }
+
+  .kitchen-line-item {
+    font-size: 17px;
+    padding: 11px 12px;
+  }
+
+  .jielong-tabs {
+    padding: 8px 12px;
+    gap: 4px;
+  }
+
+  .jl-tab {
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+
+  .jielong-scroll {
+    padding: 14px;
+    max-height: calc(93dvh - 132px);
+  }
+
+  .jl-catalog-grid,
+  .jl-prod-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jl-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jl-sku-form {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 </style>
@@ -2033,6 +3250,16 @@ button {
       </div>
 
       <div class="header-actions">
+        <button type="button" class="btn btn-jielong" id="openJielongModalBtn" title="微信群接龙一键统计与打包收款">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+            <path d="M9 12h6M9 16h4"></path>
+          </svg>
+          <span class="btn-label">接龙统计</span>
+          <span class="count-pill" id="jielongOrderCount" hidden>0</span>
+        </button>
+
         <button type="button" class="btn btn-ghost" id="randomDishBtn" title="随机推荐一道菜">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="4"></rect>
@@ -2045,11 +3272,29 @@ button {
           <span class="btn-label">今天吃什么</span>
         </button>
 
-        <button type="button" class="btn btn-ghost" id="favoritesToggleBtn" aria-pressed="false">
+        <button type="button" class="btn btn-ghost" id="openMenuModalBtn" title="私房价目表 / 菜单模式">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10"></path>
+            <circle cx="19" cy="18" r="2.2"></circle>
+          </svg>
+          <span class="btn-label">价目表</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="openBasketModalBtn" title="今日烘焙备料篮">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="btn-label">备料篮</span>
+          <span class="count-pill" id="basketCount">0</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="favoritesToggleBtn" aria-pressed="false" title="收藏夹">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
-          <span class="btn-label">收藏夹</span>
+          <span class="btn-label">收藏</span>
           <span class="count-pill" id="favoritesCount">0</span>
         </button>
 
@@ -2058,25 +3303,26 @@ button {
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
-          <span>添加菜谱</span>
+          <span>添加</span>
         </button>
       </div>
     </div>
   </header>
 
   <main class="main-content">
-    <!-- 顶部原型说明条 + 今日精选横幅 -->
+    <!-- 顶部说明条 + 今日精选横幅 -->
     <section class="hero-section">
       <div class="container">
         <div class="prototype-banner" id="prototypeBanner">
           <div class="prototype-banner-left">
             <span class="status-dot" aria-hidden="true"></span>
             <p>
-              <strong>已完整导入 50 份笔记（共 66 道美食配方）：</strong>所有文字、食材克数、烤温与定价均<strong>一字未删完整保留</strong>，并已按蛋糕、面包、月饼、甜品、糖果、包子面点等品类自动归类。
+              <strong>已完整导入 50 份笔记（共 66 道美食配方）：</strong>一字未删保留原文、克数、烤温与定价，支持<strong>烤温速查、倍量换算、厨房常亮模式、食材反查、备料篮、价目表与心得记录</strong>。
             </p>
           </div>
           <div class="prototype-banner-actions">
-            <button type="button" class="text-action-btn" id="exportJsonBtn">导出数据 JSON</button>
+            <button type="button" class="text-action-btn" id="importJsonBtn">导入备份</button>
+            <button type="button" class="text-action-btn" id="exportJsonBtn">导出 JSON</button>
           </div>
         </div>
 
@@ -2100,8 +3346,12 @@ button {
 
         <div class="sub-filters">
           <div class="quick-chips" role="group" aria-label="快捷筛选">
+            <button type="button" class="chip-btn ingredient-toggle-chip" id="toggleIngredientFinderBtn" aria-expanded="false">
+              🧈 按手头食材反查 <span class="mini-badge" id="selectedIngBadge" hidden>0</span>
+            </button>
             <button type="button" class="chip-btn" data-quick-filter="priced" aria-pressed="false">含定价/份量标注</button>
             <button type="button" class="chip-btn" data-quick-filter="fast" aria-pressed="false">30分钟内快手</button>
+            <button type="button" class="chip-btn" data-quick-filter="logged" aria-pressed="false">有制作心得</button>
             <button type="button" class="chip-btn" data-quick-filter="custom" aria-pressed="false">我新增的菜谱</button>
           </div>
 
@@ -2122,6 +3372,20 @@ button {
             </label>
           </div>
         </div>
+
+        <!-- 按手头食材反查展开面板 -->
+        <div class="ingredient-finder-panel" id="ingredientFinderPanel" hidden>
+          <div class="finder-header">
+            <div>
+              <strong>🧈 冰箱 / 橱柜里有什么？</strong>
+              <span class="finder-hint">点选 1~3 种手头剩余食材，立刻筛选出能消耗掉它们的配方</span>
+            </div>
+            <button type="button" class="text-action-btn" id="clearIngredientsBtn">清空所选</button>
+          </div>
+          <div class="finder-chips" id="ingredientFinderChips">
+            <!-- 动态渲染高频食材标签 -->
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2134,7 +3398,7 @@ button {
 
         <div class="empty-state" id="emptyState" hidden>
           <div class="empty-illustration" id="emptyIllustration" aria-hidden="true">🍲</div>
-          <h3 id="emptyTitle">没有找到符合条件的菜谱</h3>
+          <h3 id="emptyTitle">没有找到符合条件的美食</h3>
           <p id="emptyDesc">试试更换关键词、重置筛选条件，或者直接录入一道新菜谱吧。</p>
           <div class="empty-actions">
             <button type="button" class="btn btn-outline" id="resetFiltersBtn">查看全部美食</button>
@@ -2149,18 +3413,22 @@ button {
     <div class="container footer-inner">
       <div>
         <p class="footer-brand">食光手札 · 完整美食配方库</p>
-        <p class="footer-sub">已收录 50 份笔记（66 道美食），完整原文存于 <code>data/recipes.js</code>，在线新增/编辑自动保存于浏览器本地。</p>
+        <p class="footer-sub">已收录 50 份笔记（66 道美食），完整原文存于 <code>data/recipes.js</code>，在线编辑、制作心得与备料篮自动保存于本地。</p>
       </div>
       <div class="footer-links">
-        <button type="button" class="text-action-btn" id="footerExportBtn">导出菜谱 JSON</button>
+        <button type="button" class="text-action-btn" id="footerImportBtn">导入 JSON 恢复</button>
+        <button type="button" class="text-action-btn" id="footerExportBtn">导出完整备份</button>
         <button type="button" class="text-action-btn" id="resetSampleBtn">恢复初始导入数据</button>
       </div>
     </div>
   </footer>
 
-  <!-- 菜谱详情弹窗 -->
+  <!-- 隐藏的 JSON 导入选择器 -->
+  <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+
+  <!-- 菜谱详情弹窗（含烤温速查、倍量换算、厨房常亮模式、制作心得） -->
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
-    <div class="modal-panel detail-panel">
+    <div class="modal-panel detail-panel" id="detailPanel">
       <button type="button" class="modal-close-btn" id="closeDetailBtn" aria-label="关闭菜谱详情">&times;</button>
       <div class="detail-scroll" id="detailContent">
         <!-- 动态渲染菜谱详情 -->
@@ -2168,13 +3436,45 @@ button {
     </div>
   </div>
 
-  <!-- 添加 / 编辑菜谱草稿弹窗 -->
+  <!-- 今日烘焙备料篮弹窗 -->
+  <div class="modal-backdrop" id="basketModal" role="dialog" aria-modal="true" aria-labelledby="basketModalTitle" hidden>
+    <div class="modal-panel basket-panel">
+      <div class="editor-header">
+        <div>
+          <h2 id="basketModalTitle">🛒 今日烘焙备料篮</h2>
+          <p class="editor-subtitle">自动合并多道配方的原料克数，方便一次性称重或采购勾选</p>
+        </div>
+        <button type="button" class="modal-close-btn static-close" id="closeBasketBtn" aria-label="关闭备料篮">&times;</button>
+      </div>
+      <div class="basket-scroll" id="basketContent">
+        <!-- 动态渲染备料篮 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 私房价目表 / 菜单模式弹窗 -->
+  <div class="modal-backdrop" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle" hidden>
+    <div class="modal-panel menu-panel">
+      <div class="editor-header">
+        <div>
+          <h2 id="menuModalTitle">🏷️ 私房价目表 / 客户菜单模式</h2>
+          <p class="editor-subtitle">仅展示卡通图、菜名与售价，自动隐藏秘方与克数，适合截图发朋友圈或接单</p>
+        </div>
+        <button type="button" class="modal-close-btn static-close" id="closeMenuBtn" aria-label="关闭价目表">&times;</button>
+      </div>
+      <div class="menu-scroll" id="menuContent">
+        <!-- 动态渲染价目表 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 添加 / 编辑菜谱弹窗 -->
   <div class="modal-backdrop" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle" hidden>
     <div class="modal-panel editor-panel">
       <div class="editor-header">
         <div>
-          <h2 id="editorModalTitle">录入新菜谱草稿</h2>
-          <p class="editor-subtitle">先快速记录框架，后续随时可以回来补充细节与实拍图</p>
+          <h2 id="editorModalTitle">录入新菜谱</h2>
+          <p class="editor-subtitle">支持直接粘贴完整原文笔记，或上传成品封面图</p>
         </div>
         <button type="button" class="modal-close-btn static-close" id="closeEditorBtn" aria-label="关闭编辑窗口">&times;</button>
       </div>
@@ -2185,12 +3485,12 @@ button {
         <div class="form-grid">
           <div class="form-field span-2">
             <label for="recipeTitle">美食名称 <span class="required">*</span></label>
-            <input type="text" id="recipeTitle" required placeholder="例如：家常麻婆豆腐、清蒸鲈鱼..." />
+            <input type="text" id="recipeTitle" required placeholder="例如：家常麻婆豆腐、草莓奶油蛋糕..." />
           </div>
 
           <div class="form-field span-2">
             <label for="recipeSubtitle">一句话简介</label>
-            <input type="text" id="recipeSubtitle" placeholder="描述风味特点或适用场景，如：麻辣鲜香，一碗米饭根本不够" />
+            <input type="text" id="recipeSubtitle" placeholder="描述风味特点或适用场景" />
           </div>
 
           <div class="form-field">
@@ -2201,39 +3501,44 @@ button {
           </div>
 
           <div class="form-field">
+            <label for="recipePriceTag">定价 / 出品份量标注（可选）</label>
+            <input type="text" id="recipePriceTag" placeholder="例如：15元一盒、10元4个、可做8个" />
+          </div>
+
+          <div class="form-field">
             <label for="recipeDifficulty">制作难度</label>
             <select id="recipeDifficulty">
-              <option value="easy">新手友好</option>
-              <option value="medium">进阶家常</option>
-              <option value="hard">功夫好菜</option>
+              <option value="easy">快捷制作</option>
+              <option value="medium">常规烘焙/制作</option>
+              <option value="hard">耗时精做</option>
             </select>
           </div>
 
           <div class="form-field">
+            <label for="recipeCook">参考总用时（分钟）</label>
+            <input type="number" id="recipeCook" min="1" max="600" value="25" />
+          </div>
+
+          <div class="form-field">
             <label for="recipePrep">准备时间（分钟）</label>
-            <input type="number" id="recipePrep" min="0" max="600" value="10" />
+            <input type="number" id="recipePrep" min="0" max="600" value="0" />
           </div>
 
           <div class="form-field">
-            <label for="recipeCook">烹饪时间（分钟）</label>
-            <input type="number" id="recipeCook" min="1" max="600" value="15" />
-          </div>
-
-          <div class="form-field">
-            <label for="recipeServings">默认份量（人份）</label>
-            <input type="number" id="recipeServings" min="1" max="20" value="2" />
-          </div>
-
-          <div class="form-field">
-            <label for="recipeTags">标签（用空格或逗号分隔）</label>
-            <input type="text" id="recipeTags" placeholder="例如：下饭菜 快手 微辣" />
+            <label for="recipeServings">默认份量</label>
+            <input type="number" id="recipeServings" min="1" max="50" value="1" />
           </div>
 
           <div class="form-field span-2">
-            <label for="recipeImageInput">封面图片（可选，支持本地上传）</label>
+            <label for="recipeTags">标签（用空格或逗号分隔）</label>
+            <input type="text" id="recipeTags" placeholder="例如：黄油 淡奶油 下午茶" />
+          </div>
+
+          <div class="form-field span-2">
+            <label for="recipeImageInput">封面图片（可选，支持本地上传实拍图）</label>
             <div class="image-upload-row">
               <input type="file" id="recipeImageInput" accept="image/*" />
-              <span class="upload-hint" id="uploadHint">未上传时将使用分类默认封面插画</span>
+              <span class="upload-hint" id="uploadHint">未上传时将使用分类默认卡通插画</span>
             </div>
           </div>
 
@@ -2244,12 +3549,12 @@ button {
 
           <div class="form-field span-2">
             <label for="recipeIngredients">结构化食材清单（可选，每行一项：食材名 数量 单位）</label>
-            <textarea id="recipeIngredients" rows="4" placeholder="高筋面粉 250 克&#10;牛奶 120 克&#10;黄油 30 克"></textarea>
+            <textarea id="recipeIngredients" rows="3" placeholder="高筋面粉 250 克&#10;牛奶 120 克&#10;黄油 30 克"></textarea>
           </div>
 
           <div class="form-field span-2">
             <label for="recipeSteps">结构化制作步骤（可选，每行一步）</label>
-            <textarea id="recipeSteps" rows="4" placeholder="揉面发酵：所有材料混合揉匀发酵至两倍大。&#10;烘烤出炉：烤箱 160 度烤 25 分钟。"></textarea>
+            <textarea id="recipeSteps" rows="3" placeholder="揉面发酵：所有材料混合揉匀发酵至两倍大。&#10;烘烤出炉：烤箱 160 度烤 25 分钟。"></textarea>
           </div>
 
           <div class="form-field span-2">
@@ -2321,6 +3626,28 @@ button {
     <div class="timer-actions">
       <button type="button" class="timer-btn" id="timerPauseBtn">暂停</button>
       <button type="button" class="timer-btn danger" id="timerStopBtn">结束</button>
+    </div>
+  </div>
+
+  <!-- 微信群接龙统计 & 打包收款台弹窗 -->
+  <div class="modal-backdrop" id="jielongModal" role="dialog" aria-modal="true" aria-labelledby="jielongModalTitle" hidden>
+    <div class="modal-panel jielong-panel">
+      <div class="editor-header">
+        <div>
+          <h2 id="jielongModalTitle">📋 微信接龙统计 &amp; 打包收款台</h2>
+          <p class="editor-subtitle">复制微信群 #接龙 粘贴进来，1秒汇总总数、反推和面备料、逐人打包收款防漏单</p>
+        </div>
+        <button type="button" class="modal-close-btn static-close" id="closeJielongBtn" aria-label="关闭接龙统计">&times;</button>
+      </div>
+      <div class="jielong-tabs" id="jielongTabs" role="tablist">
+        <button type="button" class="jl-tab active" data-jl-tab="parse">① 粘贴接龙</button>
+        <button type="button" class="jl-tab" data-jl-tab="summary">② 生产汇总</button>
+        <button type="button" class="jl-tab" data-jl-tab="packing">③ 打包收款</button>
+        <button type="button" class="jl-tab" data-jl-tab="ledger">④ 开团 &amp; 账本</button>
+      </div>
+      <div class="jielong-scroll" id="jielongContent">
+        <!-- 动态渲染接龙助手内容 -->
+      </div>
     </div>
   </div>
 
@@ -4496,25 +5823,91 @@ window.INITIAL_RECIPES = [
   const STORAGE_RECIPES_KEY = 'shiguang_recipes_v4';
   const STORAGE_CATEGORIES_KEY = 'shiguang_categories_v4';
   const STORAGE_FAVS_KEY = 'shiguang_favorites_v4';
+  const STORAGE_BASKET_KEY = 'shiguang_basket_v4';
+  const STORAGE_LOGS_KEY = 'shiguang_logs_v4';
+  const STORAGE_MENU_KEY = 'shiguang_menu_v4';
 
   const FALLBACK_DEFAULT_IMAGE = 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20800%20600%22%20width=%22800%22%20height=%22600%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22bg6%22%20x1=%220%25%22%20y1=%220%25%22%20x2=%22100%25%22%20y2=%22100%25%22%3E%3Cstop%20offset=%220%25%22%20stop-color=%22%23f7efe5%22/%3E%3Cstop%20offset=%22100%25%22%20stop-color=%22%23e8d8c6%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22burntTop%22%20x1=%220%25%22%20y1=%220%25%22%20x2=%22100%25%22%20y2=%22100%25%22%3E%3Cstop%20offset=%220%25%22%20stop-color=%22%236b3414%22/%3E%3Cstop%20offset=%2255%25%22%20stop-color=%22%239e5420%22/%3E%3Cstop%20offset=%22100%25%22%20stop-color=%22%234e230b%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22creamyCenter%22%20x1=%220%25%22%20y1=%220%25%22%20x2=%220%25%22%20y2=%22100%25%22%3E%3Cstop%20offset=%220%25%22%20stop-color=%22%23fff8e3%22/%3E%3Cstop%20offset=%2270%25%22%20stop-color=%22%23f7e5b7%22/%3E%3Cstop%20offset=%22100%25%22%20stop-color=%22%23ecd294%22/%3E%3C/linearGradient%3E%3Cfilter%20id=%22shadow6%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22140%25%22%3E%3CfeDropShadow%20dx=%2210%22%20dy=%2218%22%20stdDeviation=%2216%22%20flood-color=%22%235d4732%22%20flood-opacity=%220.22%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width=%22800%22%20height=%22600%22%20fill=%22url(%23bg6)%22/%3E%3C!--%20Afternoon%20cafe%20window%20shadow%20--%3E%3Cpolygon%20points=%22500,0%20800,0%20800,600%20620,600%22%20fill=%22%23d9c2aa%22%20opacity=%220.25%22/%3E%3C!--%20Matte%20Dessert%20Plate%20--%3E%3Cg%20filter=%22url(%23shadow6)%22%3E%3Ccircle%20cx=%22385%22%20cy=%22322%22%20r=%22204%22%20fill=%22%23fffdf8%22%20stroke=%22%23e4d8c8%22%20stroke-width=%223%22/%3E%3Ccircle%20cx=%22385%22%20cy=%22322%22%20r=%22154%22%20fill=%22%23faf4ea%22%20stroke=%22%23ece2d4%22%20stroke-width=%222%22/%3E%3C/g%3E%3C!--%20Crinkled%20Parchment%20Accent%20under%20cake%20--%3E%3Cpolygon%20points=%22245,355%20340,210%20532,265%20492,422%20280,418%22%20fill=%22%23f3e6d0%22%20opacity=%220.72%22/%3E%3C!--%20Burnt%20Basque%20Cheesecake%20Slice%20(3D%20editorial%20view)%20--%3E%3Cg%20filter=%22url(%23shadow6)%22%3E%3C!--%20Creamy%20cut%20side%20face%20--%3E%3Cpath%20d=%22M266%20292%20L492%20342%20L488%20418%20C422%20430,%20326%20420,%20266%20372%20Z%22%20fill=%22url(%23creamyCenter)%22/%3E%3C!--%20Gooey%20soft%20center%20highlight%20--%3E%3Cpath%20d=%22M300%20326%20C355%20342,%20412%20352,%20462%20360%20C452%20388,%20385%20404,%20304%20366%20Z%22%20fill=%22%23fffdf2%22%20opacity=%220.65%22/%3E%3C!--%20Caramelized%20right%20crust%20edge%20--%3E%3Cpath%20d=%22M492%20342%20C516%20322,%20524%20275,%20502%20248%20L488%20332%20L488%20418%20C514%20398,%20522%20364,%20514%20334%20Z%22%20fill=%22%238b451a%22/%3E%3C!--%20Deep%20Burnt%20Top%20Crust%20--%3E%3Cpath%20d=%22M266%20292%20L374%20196%20C432%20190,%20488%20212,%20504%20252%20C514%20282,%20508%20320,%20492%20342%20L266%20292%20Z%22%20fill=%22url(%23burntTop)%22/%3E%3C!--%20Darker%20caramelized%20blisters%20on%20top%20--%3E%3Cellipse%20cx=%22388%22%20cy=%22242%22%20rx=%2246%22%20ry=%2220%22%20transform=%22rotate(14%20388%20242)%22%20fill=%22%234c210a%22%20opacity=%220.5%22/%3E%3Cellipse%20cx=%22456%22%20cy=%22272%22%20rx=%2234%22%20ry=%2216%22%20transform=%22rotate(24%20456%20272)%22%20fill=%22%233b1806%22%20opacity=%220.55%22/%3E%3Cellipse%20cx=%22332%22%20cy=%22272%22%20rx=%2228%22%20ry=%2212%22%20transform=%22rotate(-12%20332%20272)%22%20fill=%22%235c2a0f%22%20opacity=%220.45%22/%3E%3C/g%3E%3C!--%20Fresh%20Rosemary%20Sprig%20&%20Berry%20--%3E%3Cg%3E%3Cpath%20d=%22M254%20416%20Q296%20392%20332%20388%22%20fill=%22none%22%20stroke=%22%234f754d%22%20stroke-width=%224%22%20stroke-linecap=%22round%22/%3E%3Cg%20fill=%22%235b8758%22%3E%3Cellipse%20cx=%22274%22%20cy=%22400%22%20rx=%2210%22%20ry=%223.5%22%20transform=%22rotate(-38%20274%20400)%22/%3E%3Cellipse%20cx=%22290%22%20cy=%22404%22%20rx=%2210%22%20ry=%223.5%22%20transform=%22rotate(24%20290%20404)%22/%3E%3Cellipse%20cx=%22298%22%20cy=%22390%22%20rx=%2210%22%20ry=%223.5%22%20transform=%22rotate(-44%20298%20390)%22/%3E%3Cellipse%20cx=%22314%22%20cy=%22396%22%20rx=%229%22%20ry=%223.5%22%20transform=%22rotate(20%20314%20396)%22/%3E%3Cellipse%20cx=%22322%22%20cy=%22384%22%20rx=%229%22%20ry=%223.5%22%20transform=%22rotate(-35%20322%20384)%22/%3E%3C/g%3E%3Ccircle%20cx=%22248%22%20cy=%22414%22%20r=%2211%22%20fill=%22%233b4369%22/%3E%3Ccircle%20cx=%22244%22%20cy=%22410%22%20r=%223%22%20fill=%22%238b96c4%22%20opacity=%220.7%22/%3E%3C/g%3E%3C!--%20Brass%20Dessert%20Fork%20--%3E%3Cg%20transform=%22rotate(16%20632%20330)%22%3E%3Crect%20x=%22626%22%20y=%22218%22%20width=%2212%22%20height=%22225%22%20rx=%226%22%20fill=%22%23c79e54%22/%3E%3Crect%20x=%22615%22%20y=%22160%22%20width=%2234%22%20height=%2262%22%20rx=%2212%22%20fill=%22%23c79e54%22/%3E%3Crect%20x=%22623%22%20y=%22156%22%20width=%224%22%20height=%2244%22%20rx=%222%22%20fill=%22%23f7efe5%22/%3E%3Crect%20x=%22630%22%20y=%22156%22%20width=%224%22%20height=%2244%22%20rx=%222%22%20fill=%22%23f7efe5%22/%3E%3Crect%20x=%22637%22%20y=%22156%22%20width=%224%22%20height=%2244%22%20rx=%222%22%20fill=%22%23f7efe5%22/%3E%3C/g%3E%3C/svg%3E';
+
+  // 高频烘焙与中点食材反查词典（支持同义词智能聚合）
+  const FINDER_INGREDIENTS = [
+    { id: 'cream', label: '淡奶油', patterns: ['淡奶油', '奶油'] },
+    { id: 'butter', label: '黄油', patterns: ['黄油'] },
+    { id: 'cheese', label: '奶油奶酪', patterns: ['奶油奶酪', '奶酪', '马斯卡彭'] },
+    { id: 'high_flour', label: '高筋面粉', patterns: ['高筋面粉', '高筋粉', '高粉'] },
+    { id: 'low_flour', label: '低筋面粉', patterns: ['低筋面粉', '低筋粉', '低粉'] },
+    { id: 'egg', label: '鸡蛋/蛋黄', patterns: ['鸡蛋', '蛋黄', '蛋清', '蛋白'] },
+    { id: 'milk', label: '牛奶', patterns: ['牛奶'] },
+    { id: 'cocoa', label: '可可/巧克力', patterns: ['可可粉', '巧克力'] },
+    { id: 'oreo', label: '奥利奥', patterns: ['奥利奥'] },
+    { id: 'cranberry', label: '蔓越莓', patterns: ['蔓越莓'] },
+    { id: 'glutinous', label: '糯米粉/糯米', patterns: ['糯米粉', '糯米'] },
+    { id: 'pork_floss', label: '肉松', patterns: ['肉松'] },
+    { id: 'ham_sausage', label: '火腿/香肠', patterns: ['火腿', '香肠'] },
+    { id: 'walnut_nut', label: '核桃/坚果', patterns: ['核桃', '坚果', '巴旦木', '腰果', '杏仁', '夏威夷果'] },
+    { id: 'peanut', label: '花生', patterns: ['花生'] },
+    { id: 'bean', label: '豆沙/红豆/绿豆', patterns: ['豆沙', '红豆', '绿豆'] },
+    { id: 'purple', label: '紫薯/紫米/黑米', patterns: ['紫薯', '紫米', '黑米'] },
+    { id: 'fruit', label: '芒果/榴莲/草莓', patterns: ['芒果', '榴莲', '草莓', '火龙果'] },
+    { id: 'gelatin', label: '吉利丁片', patterns: ['吉利丁'] },
+    { id: 'marshmallow', label: '棉花糖', patterns: ['棉花糖'] },
+    { id: 'brown_sugar', label: '红糖/蜂蜜', patterns: ['红糖', '蜂蜜'] },
+    { id: 'lard', label: '猪油', patterns: ['猪油'] },
+    { id: 'yeast', label: '酵母', patterns: ['酵母'] },
+  ];
+
+  // 原料别名归并（用于备料篮自动合并克数）
+  const INGREDIENT_ALIASES = {
+    低粉: '低筋面粉',
+    低筋粉: '低筋面粉',
+    高粉: '高筋面粉',
+    高筋粉: '高筋面粉',
+    白糖: '白砂糖',
+    糖: '白砂糖',
+    细砂糖: '白砂糖',
+    奶油: '淡奶油',
+    盐: '食盐',
+    耗油: '蚝油',
+    全蛋液: '鸡蛋液',
+    蛋液: '鸡蛋液',
+    马斯卡彭奶酪: '马斯卡彭奶酪',
+    奶酪: '奶油奶酪',
+  };
 
   const state = {
     categories: [],
     recipes: [],
     favorites: new Set(),
+    basket: {}, // { [recipeId]: multiplier }
+    basketChecked: new Set(),
+    logs: {}, // { [recipeId]: [{ id, date, rating, note, photo }] }
+    menuSettings: {
+      shopTitle: '食光私房烘焙 · 手作价目表',
+      tagline: '每日新鲜手作 · 精选动物奶油与优质原料 · 欢迎提前预约',
+      footerNote: '私房现做无添加 · 支持定制尺寸与口味，下单请微信联系',
+      onlyPriced: true,
+    },
     category: 'all',
     viewMode: 'grouped', // 'grouped' | 'grid'
     search: '',
     onlyFavorites: false,
     quickFilters: new Set(),
+    selectedIngredients: new Set(),
+    finderOpen: false,
     sortBy: 'default',
     activeRecipeId: null,
-    currentServings: 2,
+    currentMultiplier: 1,
+    kitchenMode: false,
+    kitchenDoneLines: new Set(),
+    currentServings: 1,
     checkedIngredients: new Set(),
     pendingImageDataUrl: '',
+    pendingLogPhotoDataUrl: '',
+    pendingLogRating: 5,
     selectedEmoji: '🥟',
   };
+
+  let wakeLockSentinel = null;
 
   const timerState = {
     intervalId: null,
@@ -4529,15 +5922,26 @@ window.INITIAL_RECIPES = [
     searchInput: document.getElementById('searchInput'),
     clearSearchBtn: document.getElementById('clearSearchBtn'),
     randomDishBtn: document.getElementById('randomDishBtn'),
+    openMenuModalBtn: document.getElementById('openMenuModalBtn'),
+    openBasketModalBtn: document.getElementById('openBasketModalBtn'),
+    basketCount: document.getElementById('basketCount'),
     favoritesToggleBtn: document.getElementById('favoritesToggleBtn'),
     favoritesCount: document.getElementById('favoritesCount'),
     openAddModalBtn: document.getElementById('openAddModalBtn'),
+    importJsonBtn: document.getElementById('importJsonBtn'),
     exportJsonBtn: document.getElementById('exportJsonBtn'),
+    footerImportBtn: document.getElementById('footerImportBtn'),
     footerExportBtn: document.getElementById('footerExportBtn'),
+    importJsonInput: document.getElementById('importJsonInput'),
     resetSampleBtn: document.getElementById('resetSampleBtn'),
     heroCard: document.getElementById('heroCard'),
     categoryTabs: document.getElementById('categoryTabs'),
     openCategoryModalBtn: document.getElementById('openCategoryModalBtn'),
+    toggleIngredientFinderBtn: document.getElementById('toggleIngredientFinderBtn'),
+    selectedIngBadge: document.getElementById('selectedIngBadge'),
+    ingredientFinderPanel: document.getElementById('ingredientFinderPanel'),
+    ingredientFinderChips: document.getElementById('ingredientFinderChips'),
+    clearIngredientsBtn: document.getElementById('clearIngredientsBtn'),
     sortSelect: document.getElementById('sortSelect'),
     resultCount: document.getElementById('resultCount'),
     recipeCatalog: document.getElementById('recipeCatalog'),
@@ -4548,8 +5952,15 @@ window.INITIAL_RECIPES = [
     resetFiltersBtn: document.getElementById('resetFiltersBtn'),
     emptyAddBtn: document.getElementById('emptyAddBtn'),
     detailModal: document.getElementById('detailModal'),
+    detailPanel: document.getElementById('detailPanel'),
     detailContent: document.getElementById('detailContent'),
     closeDetailBtn: document.getElementById('closeDetailBtn'),
+    basketModal: document.getElementById('basketModal'),
+    basketContent: document.getElementById('basketContent'),
+    closeBasketBtn: document.getElementById('closeBasketBtn'),
+    menuModal: document.getElementById('menuModal'),
+    menuContent: document.getElementById('menuContent'),
+    closeMenuBtn: document.getElementById('closeMenuBtn'),
     editorModal: document.getElementById('editorModal'),
     editorModalTitle: document.getElementById('editorModalTitle'),
     closeEditorBtn: document.getElementById('closeEditorBtn'),
@@ -4559,6 +5970,7 @@ window.INITIAL_RECIPES = [
     recipeTitle: document.getElementById('recipeTitle'),
     recipeSubtitle: document.getElementById('recipeSubtitle'),
     recipeCategory: document.getElementById('recipeCategory'),
+    recipePriceTag: document.getElementById('recipePriceTag'),
     recipeDifficulty: document.getElementById('recipeDifficulty'),
     recipePrep: document.getElementById('recipePrep'),
     recipeCook: document.getElementById('recipeCook'),
@@ -4593,7 +6005,7 @@ window.INITIAL_RECIPES = [
     clearTimeout(toastTimeout);
     toastTimeout = setTimeout(() => {
       els.toast.hidden = true;
-    }, 2600);
+    }, 2800);
   }
 
   function escapeHtml(str) {
@@ -4656,17 +6068,202 @@ window.INITIAL_RECIPES = [
     return mins;
   }
 
+  // ==================== 1. 烤温与蒸煮速查提取 ====================
+  function extractOvenHighlights(text) {
+    if (!text) return [];
+    const cleaned = text.replace(/\xa0/g, ' ');
+    const segments = cleaned.split(/[。！？\n]+/);
+    const hits = [];
+    const tempPattern =
+      /((?:小烤箱|大烤箱|烤箱|上火|下火|蒸锅|上锅|水开|提前预热|模式\d+)[^，。,\n；;]{0,36}(?:\d+\s*(?:度|℃)|(?:蒸|烤|煮)\s*\d+\s*分钟)[^，。,\n；;]{0,20}|(?:上火|下火)?\d{2,3}\s*(?:度|℃)[^，。,\n；;]{0,22}|(?:蒸|烤)\s*\d+\s*分钟)/g;
+
+    segments.forEach((seg) => {
+      let m;
+      while ((m = tempPattern.exec(seg)) !== null) {
+        const phrase = m[0].trim().replace(/^[，,、\s]+|[，,、\s]+$/g, '');
+        if (phrase.length >= 4 && !hits.includes(phrase)) {
+          hits.push(phrase);
+        }
+      }
+    });
+    return hits.slice(0, 6);
+  }
+
+  // ==================== 2. 原文一键倍量 / 模具换算 ====================
+  function scaleVerbatimText(text, mult, asHtml = true) {
+    if (!text) return '';
+    if (mult === 1) return asHtml ? escapeHtml(text) : text;
+
+    // 仅匹配食材数量单位，天然避开 度/℃/分钟/小时/寸/元/块/模式
+    const qtyRegex =
+      /(\d+(?:\.\d+)?)\s*(克|g|G|毫升|ml|ML|斤|两|个|颗|片|滴|勺|小勺|盒|包|袋|碗|张)/g;
+
+    let result = '';
+    let lastIndex = 0;
+    let match;
+
+    while ((match = qtyRegex.exec(text)) !== null) {
+      const fullMatch = match[0];
+      const numStr = match[1];
+      const unit = match[2];
+      const start = match.index;
+      const before = text.slice(Math.max(0, start - 6), start);
+      const after = text.slice(start + fullMatch.length, start + fullMatch.length + 4);
+
+      // 智能跳过：定价/出品个数/分剂重量/容器描述（如“10元4个”“能做14个”“分成25克一个”“装200克一袋”）
+      const skipBecauseBefore =
+        /(?:元|能做|可做|可以做|可以分|分成|分|装|切|每|做|一盒|一份|模式|约|大约)$/.test(
+          before.replace(/\s+/g, '')
+        );
+      const skipBecauseAfter = /^(?:一个|一盒|一袋|一份|的面剂|面剂|馅剂|左右)/.test(after) &&
+        /(?:分成|分|装|做)/.test(before);
+      const skipPriceCombo = unit === '个' && /(?:元|块|\d+寸)/.test(before);
+
+      const plainPrefix = text.slice(lastIndex, start);
+      result += asHtml ? escapeHtml(plainPrefix) : plainPrefix;
+
+      if (skipBecauseBefore || skipBecauseAfter || skipPriceCombo) {
+        result += asHtml ? escapeHtml(fullMatch) : fullMatch;
+      } else {
+        const scaled = formatNumber(parseFloat(numStr) * mult);
+        const replacement = `${scaled}${unit}`;
+        result += asHtml
+          ? `<mark class="scaled-num" title="原方：${escapeHtml(fullMatch)}">${escapeHtml(replacement)}</mark>`
+          : replacement;
+      }
+      lastIndex = start + fullMatch.length;
+    }
+
+    const tail = text.slice(lastIndex);
+    result += asHtml ? escapeHtml(tail) : tail;
+    return result;
+  }
+
+  // ==================== 3. 屏幕常亮 Wake Lock (厨房模式) ====================
+  async function requestScreenWakeLock() {
+    if (!('wakeLock' in navigator)) return false;
+    try {
+      wakeLockSentinel = await navigator.wakeLock.request('screen');
+      wakeLockSentinel.addEventListener('release', () => {
+        wakeLockSentinel = null;
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async function releaseScreenWakeLock() {
+    if (wakeLockSentinel) {
+      try {
+        await wakeLockSentinel.release();
+      } catch {
+        // ignore
+      }
+      wakeLockSentinel = null;
+    }
+  }
+
+  // ==================== 4. 备料篮原料解析与合并 ====================
+  function normalizeIngName(rawName) {
+    let name = rawName
+      .replace(/^(?:材料|食材|面团|馅料|内馅|內馅|油皮|油酥|水油皮|水油面|面包体|蛋糕坯|奶油|表面装饰|淋面|酱汁|卡仕达酱|巧克力酱|墨西哥酱|撒面酥粒|麻薯|月饼皮|月饼馅)[A-Za-z]?[:：，,\s]*/g, '')
+      .replace(/^[，,、.。\s]+|[，,、.。\s]+$/g, '');
+    if (!name || name.length > 10) return '';
+    if (/(?:烤箱|温度|上火|下火|分钟|小时|模具|能做|可做|可以做|分成|装|一盒|一个|一份|一袋|元|模式)/.test(name)) {
+      return '';
+    }
+    return INGREDIENT_ALIASES[name] || name;
+  }
+
+  function extractStructuredIngredientsFromRecipe(recipe, mult = 1) {
+    const items = [];
+    if (recipe.ingredients && recipe.ingredients.length > 0) {
+      recipe.ingredients.forEach((i) => {
+        const norm = normalizeIngName(i.name);
+        if (!norm) return;
+        items.push({
+          name: norm,
+          amount: typeof i.amount === 'number' ? i.amount * mult : null,
+          unit: i.unit || '适量',
+        });
+      });
+      return items;
+    }
+
+    const raw = (recipe.rawContent || '').replace(/\xa0/g, ' ');
+    // 匹配 “食材名 + 数字 + 单位” 或 “数字 + 单位 + 食材名”
+    const pattern =
+      /([\u4e00-\u9fa5]{1,8})\s*(\d+(?:\.\d+)?)\s*(克|g|G|毫升|ml|ML|斤|两|个|颗|片|滴|勺|小勺|盒|包|袋|碗|张)/g;
+    let m;
+    while ((m = pattern.exec(raw)) !== null) {
+      const name = normalizeIngName(m[1]);
+      if (!name) continue;
+      const unit = m[3] === 'g' || m[3] === 'G' ? '克' : m[3] === 'ml' || m[3] === 'ML' ? '毫升' : m[3];
+      items.push({
+        name,
+        amount: parseFloat(m[2]) * mult,
+        unit,
+      });
+    }
+
+    // 匹配 “食材名 + 适量”
+    const approxPattern = /([\u4e00-\u9fa5]{2,7})适量/g;
+    while ((m = approxPattern.exec(raw)) !== null) {
+      const name = normalizeIngName(m[1]);
+      if (!name) continue;
+      if (!items.some((x) => x.name === name)) {
+        items.push({ name, amount: null, unit: '适量' });
+      }
+    }
+    return items;
+  }
+
+  function buildMergedBasketList() {
+    const map = new Map();
+    Object.entries(state.basket).forEach(([recipeId, mult]) => {
+      const recipe = state.recipes.find((r) => r.id === recipeId);
+      if (!recipe) return;
+      const list = extractStructuredIngredientsFromRecipe(recipe, Number(mult) || 1);
+      list.forEach((item) => {
+        const key = `${item.name}__${item.unit}`;
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            name: item.name,
+            unit: item.unit,
+            total: item.amount,
+            parts: item.amount !== null ? [item.amount] : [],
+            sources: [recipe.title],
+          });
+        } else {
+          const entry = map.get(key);
+          if (item.amount !== null) {
+            entry.total = (entry.total || 0) + item.amount;
+            entry.parts.push(item.amount);
+          }
+          if (!entry.sources.includes(recipe.title)) {
+            entry.sources.push(recipe.title);
+          }
+        }
+      });
+    });
+
+    return [...map.values()].sort((a, b) => {
+      if (a.total !== null && b.total === null) return -1;
+      if (a.total === null && b.total !== null) return 1;
+      return b.parts.length - a.parts.length;
+    });
+  }
+
+  // ==================== 存储读写 ====================
   function loadStorage() {
     try {
       const savedCats = localStorage.getItem(STORAGE_CATEGORIES_KEY);
-      if (savedCats) {
-        const parsedCats = JSON.parse(savedCats);
-        if (Array.isArray(parsedCats) && parsedCats.length > 0) {
-          state.categories = parsedCats;
-        } else {
-          state.categories = structuredClone(window.RECIPE_CATEGORIES || []);
-        }
-      } else {
+      state.categories = savedCats
+        ? JSON.parse(savedCats)
+        : structuredClone(window.RECIPE_CATEGORIES || []);
+      if (!Array.isArray(state.categories) || state.categories.length === 0) {
         state.categories = structuredClone(window.RECIPE_CATEGORIES || []);
       }
     } catch {
@@ -4675,14 +6272,10 @@ window.INITIAL_RECIPES = [
 
     try {
       const savedRecipes = localStorage.getItem(STORAGE_RECIPES_KEY);
-      if (savedRecipes) {
-        const parsed = JSON.parse(savedRecipes);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          state.recipes = parsed;
-        } else {
-          state.recipes = structuredClone(window.INITIAL_RECIPES || []);
-        }
-      } else {
+      state.recipes = savedRecipes
+        ? JSON.parse(savedRecipes)
+        : structuredClone(window.INITIAL_RECIPES || []);
+      if (!Array.isArray(state.recipes) || state.recipes.length === 0) {
         state.recipes = structuredClone(window.INITIAL_RECIPES || []);
       }
     } catch {
@@ -4693,12 +6286,42 @@ window.INITIAL_RECIPES = [
       const savedFavs = localStorage.getItem(STORAGE_FAVS_KEY);
       if (savedFavs) {
         const arr = JSON.parse(savedFavs);
-        if (Array.isArray(arr)) {
-          state.favorites = new Set(arr);
-        }
+        if (Array.isArray(arr)) state.favorites = new Set(arr);
       }
     } catch {
       state.favorites = new Set();
+    }
+
+    try {
+      const savedBasket = localStorage.getItem(STORAGE_BASKET_KEY);
+      if (savedBasket) {
+        const obj = JSON.parse(savedBasket);
+        if (obj && typeof obj === 'object') state.basket = obj;
+      }
+    } catch {
+      state.basket = {};
+    }
+
+    try {
+      const savedLogs = localStorage.getItem(STORAGE_LOGS_KEY);
+      if (savedLogs) {
+        const obj = JSON.parse(savedLogs);
+        if (obj && typeof obj === 'object') state.logs = obj;
+      }
+    } catch {
+      state.logs = {};
+    }
+
+    try {
+      const savedMenu = localStorage.getItem(STORAGE_MENU_KEY);
+      if (savedMenu) {
+        const obj = JSON.parse(savedMenu);
+        if (obj && typeof obj === 'object') {
+          state.menuSettings = { ...state.menuSettings, ...obj };
+        }
+      }
+    } catch {
+      // ignore
     }
   }
 
@@ -4713,20 +6336,36 @@ window.INITIAL_RECIPES = [
   function saveCategories() {
     try {
       localStorage.setItem(STORAGE_CATEGORIES_KEY, JSON.stringify(state.categories));
-    } catch {
-      // ignore
-    }
+    } catch {}
   }
 
   function saveFavorites() {
     try {
       localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify([...state.favorites]));
+    } catch {}
+  }
+
+  function saveBasket() {
+    try {
+      localStorage.setItem(STORAGE_BASKET_KEY, JSON.stringify(state.basket));
+    } catch {}
+  }
+
+  function saveLogs() {
+    try {
+      localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(state.logs));
     } catch {
-      // ignore
+      showToast('本地存储空间紧张，建议导出 JSON 备份后清理旧照片');
     }
   }
 
-  // ==================== 渲染逻辑 ====================
+  function saveMenuSettings() {
+    try {
+      localStorage.setItem(STORAGE_MENU_KEY, JSON.stringify(state.menuSettings));
+    } catch {}
+  }
+
+  // ==================== 渲染：分类、食材反查、精选、目录 ====================
   function renderCategorySelectOptions() {
     const foodCategories = state.categories.filter((c) => c.id !== 'all');
     els.recipeCategory.innerHTML = foodCategories
@@ -4765,6 +6404,32 @@ window.INITIAL_RECIPES = [
       .join('');
   }
 
+  function recipeMatchesIngredientDef(recipe, ingDef) {
+    const corpus = `${recipe.title || ''} ${recipe.rawContent || ''} ${(recipe.tags || []).join(' ')} ${(recipe.ingredients || []).map((i) => i.name).join(' ')}`;
+    return ingDef.patterns.some((p) => corpus.includes(p));
+  }
+
+  function renderIngredientFinder() {
+    const selectedCount = state.selectedIngredients.size;
+    els.selectedIngBadge.textContent = String(selectedCount);
+    els.selectedIngBadge.hidden = selectedCount === 0;
+    els.toggleIngredientFinderBtn.classList.toggle('has-selected', selectedCount > 0);
+    els.toggleIngredientFinderBtn.setAttribute('aria-expanded', String(state.finderOpen));
+    els.ingredientFinderPanel.hidden = !state.finderOpen;
+
+    els.ingredientFinderChips.innerHTML = FINDER_INGREDIENTS.map((ing) => {
+      const count = state.recipes.filter((r) => recipeMatchesIngredientDef(r, ing)).length;
+      if (count === 0) return '';
+      const selected = state.selectedIngredients.has(ing.id);
+      return `
+        <button type="button" class="finder-chip ${selected ? 'selected' : ''}" data-finder-ing="${escapeHtml(ing.id)}">
+          <span>${escapeHtml(ing.label)}</span>
+          <span class="fc-count">${count}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
   function renderHero() {
     const featured = state.recipes.find((r) => r.featured) || state.recipes[0];
     if (!featured) {
@@ -4774,9 +6439,10 @@ window.INITIAL_RECIPES = [
     els.heroCard.hidden = false;
     const isFav = state.favorites.has(featured.id);
     const cat = getCategoryObj(featured.category);
-    const timers = (featured.timers && featured.timers.length)
-      ? featured.timers
-      : extractTimersFromText(featured.rawContent);
+    const timers =
+      featured.timers && featured.timers.length
+        ? featured.timers
+        : extractTimersFromText(featured.rawContent);
 
     els.heroCard.innerHTML = `
       <div class="hero-media">
@@ -4822,12 +6488,27 @@ window.INITIAL_RECIPES = [
         return false;
       }
 
+      if (state.quickFilters.has('logged')) {
+        const entryList = state.logs[recipe.id];
+        if (!entryList || entryList.length === 0) return false;
+      }
+
       if (state.quickFilters.has('custom') && recipe.isImported) {
         return false;
       }
 
+      if (state.selectedIngredients.size > 0) {
+        for (const ingId of state.selectedIngredients) {
+          const def = FINDER_INGREDIENTS.find((i) => i.id === ingId);
+          if (def && !recipeMatchesIngredientDef(recipe, def)) {
+            return false;
+          }
+        }
+      }
+
       if (keyword) {
         const cat = getCategoryObj(recipe.category);
+        const logText = (state.logs[recipe.id] || []).map((l) => l.note).join(' ');
         const haystack = [
           recipe.title,
           recipe.subtitle,
@@ -4836,6 +6517,7 @@ window.INITIAL_RECIPES = [
           recipe.priceTag,
           cat.label,
           cat.description,
+          logText,
           ...(recipe.tags || []),
           ...(recipe.ingredients || []).map((i) => i.name),
           ...(recipe.steps || []).map((s) => `${s.title || ''} ${s.detail || ''}`),
@@ -4865,10 +6547,11 @@ window.INITIAL_RECIPES = [
 
   function renderRecipeCardHtml(recipe) {
     const isFav = state.favorites.has(recipe.id);
+    const inBasket = Boolean(state.basket[recipe.id]);
+    const logCount = (state.logs[recipe.id] || []).length;
     const cat = getCategoryObj(recipe.category);
     const coverSrc = recipe.image || getCategoryDefaultImage(recipe.category);
 
-    // 预览标签：优先展示食材关键词或标签
     const previewChips =
       (recipe.ingredients || []).length > 0
         ? recipe.ingredients.slice(0, 4).map((i) => i.name)
@@ -4912,6 +6595,7 @@ window.INITIAL_RECIPES = [
               ? `
             <div class="card-ingredients-preview">
               ${previewChips.map((chip) => `<span class="ing-mini-tag">${escapeHtml(chip)}</span>`).join('')}
+              ${logCount > 0 ? `<span class="ing-mini-tag">📝 ${logCount}条心得</span>` : ''}
             </div>
           `
               : ''
@@ -4925,7 +6609,17 @@ window.INITIAL_RECIPES = [
                   : ''
               }
             </div>
-            <span class="card-open-hint">看完整原文 →</span>
+            <div class="card-footer-actions">
+              <button
+                type="button"
+                class="card-basket-btn ${inBasket ? 'in-basket' : ''}"
+                data-toggle-basket="${escapeHtml(recipe.id)}"
+                title="${inBasket ? '移出今日备料篮' : '加入今日备料篮'}"
+              >
+                ${inBasket ? '✓ 已入篮' : '+ 备料篮'}
+              </button>
+              <span class="card-open-hint">看原文 →</span>
+            </div>
           </div>
         </div>
       </article>
@@ -4936,6 +6630,7 @@ window.INITIAL_RECIPES = [
     const filtered = getFilteredRecipes();
     els.resultCount.textContent = `共 ${filtered.length} 道美食`;
     els.favoritesCount.textContent = String(state.favorites.size);
+    els.basketCount.textContent = String(Object.keys(state.basket).length);
     els.favoritesToggleBtn.setAttribute('aria-pressed', String(state.onlyFavorites));
 
     document.querySelectorAll('[data-view-mode]').forEach((btn) => {
@@ -4950,7 +6645,8 @@ window.INITIAL_RECIPES = [
         state.category !== 'all' &&
         !state.search &&
         !state.onlyFavorites &&
-        state.quickFilters.size === 0
+        state.quickFilters.size === 0 &&
+        state.selectedIngredients.size === 0
       ) {
         const cat = getCategoryObj(state.category);
         els.emptyIllustration.textContent = cat.icon || '🍽️';
@@ -4961,7 +6657,10 @@ window.INITIAL_RECIPES = [
       } else {
         els.emptyIllustration.textContent = '🍲';
         els.emptyTitle.textContent = '没有找到符合条件的美食';
-        els.emptyDesc.textContent = '试试更换关键词、重置筛选条件，或者直接录入一道新菜谱吧。';
+        els.emptyDesc.textContent =
+          state.selectedIngredients.size > 0
+            ? '试试减少选中的手头食材，或清空筛选查看全部配方。'
+            : '试试更换关键词、重置筛选条件，或者直接录入一道新菜谱吧。';
         els.emptyAddBtn.textContent = '+ 录入新菜谱';
       }
       els.emptyState.hidden = false;
@@ -5033,6 +6732,7 @@ window.INITIAL_RECIPES = [
   function renderAll() {
     renderCategorySelectOptions();
     renderCategoryTabs();
+    renderIngredientFinder();
     renderHero();
     renderCatalog();
   }
@@ -5043,9 +6743,15 @@ window.INITIAL_RECIPES = [
     if (!recipe) return;
 
     state.activeRecipeId = recipe.id;
+    state.currentMultiplier = 1;
+    state.kitchenMode = false;
+    state.kitchenDoneLines = new Set();
     state.currentServings = Number(recipe.servings) || 1;
     state.checkedIngredients = new Set();
+    state.pendingLogPhotoDataUrl = '';
+    state.pendingLogRating = 5;
 
+    els.detailPanel.classList.remove('kitchen-mode');
     renderDetailContent();
     els.detailModal.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -5053,17 +6759,77 @@ window.INITIAL_RECIPES = [
 
   function closeRecipeDetail() {
     els.detailModal.hidden = true;
+    els.detailPanel.classList.remove('kitchen-mode');
     state.activeRecipeId = null;
-    if (els.editorModal.hidden && els.categoryModal.hidden) {
+    state.kitchenMode = false;
+    releaseScreenWakeLock();
+    if (els.editorModal.hidden && els.categoryModal.hidden && els.basketModal.hidden && els.menuModal.hidden) {
       document.body.style.overflow = '';
     }
   }
 
-  function renderDetailContent() {
+  function renderJournalHtml(recipe) {
+    const entries = state.logs[recipe.id] || [];
+    const starsPickerHtml = [1, 2, 3, 4, 5]
+      .map(
+        (n) =>
+          `<button type="button" class="star-btn ${n <= state.pendingLogRating ? 'active' : ''}" data-log-star="${n}" aria-label="${n}星">★</button>`
+      )
+      .join('');
+
+    const entriesHtml =
+      entries.length === 0
+        ? '<p class="metric-label">还没有制作记录。下次烤完或蒸完，可以把自家烤箱实测温度、减糖心得和成品照片记在这里！</p>'
+        : entries
+            .map(
+              (entry) => `
+            <article class="journal-entry-card">
+              <div class="journal-entry-head">
+                <div>
+                  <span class="journal-stars">${'★'.repeat(entry.rating || 5)}${'☆'.repeat(5 - (entry.rating || 5))}</span>
+                  <span style="margin-left:8px;">${escapeHtml(entry.date)}</span>
+                </div>
+                <button type="button" class="text-action-btn" data-delete-log="${escapeHtml(entry.id)}">删除</button>
+              </div>
+              ${entry.note ? `<p class="journal-entry-text">${escapeHtml(entry.note)}</p>` : ''}
+              ${entry.photo ? `<img class="journal-entry-photo" src="${escapeHtml(entry.photo)}" alt="成品实拍" />` : ''}
+            </article>
+          `
+            )
+            .join('');
+
+    return `
+      <section class="journal-section" aria-label="制作心得与实拍相册">
+        <div class="raw-note-header">
+          <h3 class="detail-section-title">📝 我的制作心得 & 成品实拍（${entries.length}）</h3>
+        </div>
+        <div class="journal-form">
+          <div class="journal-form-top">
+            <span class="multiplier-label">本次成品满意度：</span>
+            <div class="star-picker">${starsPickerHtml}</div>
+          </div>
+          <textarea id="journalNoteInput" rows="2" placeholder="记下本次实战心得，例如：自家烤箱偏高 10℃，下次改 150℃ 烤 22 分钟，糖减 10 克刚刚好..."></textarea>
+          <div class="journal-form-bottom">
+            <label class="journal-photo-label">
+              📷 ${state.pendingLogPhotoDataUrl ? '已选成品图（点击更换）' : '上传成品实拍图（可选）'}
+              <input type="file" id="journalPhotoInput" accept="image/*" hidden />
+            </label>
+            <button type="button" class="btn btn-primary" data-save-log="${escapeHtml(recipe.id)}">保存制作记录</button>
+          </div>
+        </div>
+        <div class="journal-entries">${entriesHtml}</div>
+      </section>
+    `;
+  }
+
+  function renderDetailContent(preserveScroll = false) {
     const recipe = state.recipes.find((r) => r.id === state.activeRecipeId);
     if (!recipe) return;
 
+    const savedScrollTop = preserveScroll ? els.detailContent.scrollTop : 0;
+
     const isFav = state.favorites.has(recipe.id);
+    const inBasket = Boolean(state.basket[recipe.id]);
     const cat = getCategoryObj(recipe.category);
     const coverSrc = recipe.image || getCategoryDefaultImage(recipe.category);
     const hasRawContent = Boolean(recipe.rawContent && recipe.rawContent.trim());
@@ -5074,15 +6840,30 @@ window.INITIAL_RECIPES = [
       recipe.timers && recipe.timers.length > 0
         ? recipe.timers
         : extractTimersFromText(recipe.rawContent);
+    const ovenHighlights = extractOvenHighlights(recipe.rawContent);
+
+    els.detailPanel.classList.toggle('kitchen-mode', state.kitchenMode);
 
     let mainBodyHtml = '';
 
     if (hasRawContent) {
+      const ovenBarHtml =
+        ovenHighlights.length > 0
+          ? `
+            <div class="oven-temp-bar">
+              <span class="oven-bar-title">🔥 烤温 / 蒸煮火候速查（自动提炼自原文）：</span>
+              <div class="oven-chips-wrap">
+                ${ovenHighlights.map((h) => `<span class="oven-chip">${escapeHtml(h)}</span>`).join('')}
+              </div>
+            </div>
+          `
+          : '';
+
       const timersBarHtml =
         timers.length > 0
           ? `
             <div class="quick-timers-bar">
-              <span class="quick-timers-label">快捷倒计时（自动识别原文时长）：</span>
+              <span class="quick-timers-label">⏱ 快捷倒计时：</span>
               ${timers
                 .map(
                   (mins) =>
@@ -5093,14 +6874,73 @@ window.INITIAL_RECIPES = [
           `
           : '';
 
+      const multipliers = [
+        { val: 0.5, label: '×0.5 半份' },
+        { val: 1, label: '×1 原文' },
+        { val: 2, label: '×2 双份' },
+        { val: 3, label: '×3 三份' },
+        { val: 1.78, label: '6寸→8寸' },
+        { val: 0.56, label: '8寸→6寸' },
+      ];
+
+      const multBarHtml = `
+        <div class="multiplier-bar">
+          <span class="multiplier-label">⚖️ 一键倍量 / 模具换算：</span>
+          <div class="multiplier-pills">
+            ${multipliers
+              .map(
+                (m) =>
+                  `<button type="button" class="mult-btn ${state.currentMultiplier === m.val ? 'active' : ''}" data-set-mult="${m.val}">${m.label}</button>`
+              )
+              .join('')}
+          </div>
+        </div>
+        ${
+          state.currentMultiplier !== 1
+            ? `<div class="scaled-notice">当前已按 <strong>×${state.currentMultiplier}</strong> 自动换算原料数量（已智能避开烤温、时间、尺寸与定价）。点击「×1 原文」随时还原未删减原稿。</div>`
+            : ''
+        }
+      `;
+
+      let contentBoxHtml = '';
+      if (state.kitchenMode) {
+        const lines = recipe.rawContent
+          .split(/\n+/)
+          .map((l) => l.trim())
+          .filter(Boolean);
+        contentBoxHtml = `
+          <div class="kitchen-mode-banner">
+            <span>👨‍🍳 厨房大字模式已开启${wakeLockSentinel ? ' · 屏幕常亮已激活' : ' · 轻点每段文字可勾选完成'}</span>
+            <button type="button" class="timer-btn" data-toggle-kitchen>退出厨房模式</button>
+          </div>
+          <div class="kitchen-lines-list">
+            ${lines
+              .map((line, idx) => {
+                const done = state.kitchenDoneLines.has(idx);
+                return `
+                  <button type="button" class="kitchen-line-item ${done ? 'done' : ''}" data-kitchen-line="${idx}">
+                    <span class="kitchen-check-dot" aria-hidden="true">✓</span>
+                    <span>${scaleVerbatimText(line, state.currentMultiplier, true)}</span>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      } else {
+        contentBoxHtml = `<div class="raw-note-box">${scaleVerbatimText(recipe.rawContent, state.currentMultiplier, true)}</div>`;
+      }
+
       mainBodyHtml += `
         <section class="raw-note-section" aria-label="完整原文笔记">
           <div class="raw-note-header">
             <h3 class="detail-section-title">完整配方与做法原文</h3>
             <span class="raw-note-badge">✓ 完整保留原文 · 一字未删</span>
           </div>
+          ${ovenBarHtml}
           ${timersBarHtml}
-          <div class="raw-note-box">${escapeHtml(recipe.rawContent)}</div>
+          ${multBarHtml}
+          ${contentBoxHtml}
           ${
             recipe.sourceFile
               ? `<div class="source-meta-line"><span>原始笔记文件：</span><span class="source-file-pill">${escapeHtml(recipe.sourceFile)}</span></div>`
@@ -5193,6 +7033,8 @@ window.INITIAL_RECIPES = [
       `;
     }
 
+    mainBodyHtml += renderJournalHtml(recipe);
+
     els.detailContent.innerHTML = `
       <div class="detail-hero">
         <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(recipe.title)}" />
@@ -5208,11 +7050,17 @@ window.INITIAL_RECIPES = [
             }
           </div>
           <div class="detail-toolbar">
+            <button type="button" class="btn btn-outline ${state.kitchenMode ? 'btn-kitchen-active' : ''}" data-toggle-kitchen>
+              ${state.kitchenMode ? '👨‍🍳 退出厨房模式' : '👨‍🍳 厨房大字防息屏'}
+            </button>
+            <button type="button" class="btn btn-outline" data-detail-basket="${escapeHtml(recipe.id)}">
+              ${inBasket ? '✓ 已在备料篮' : '+ 加入备料篮'}
+            </button>
             <button type="button" class="btn btn-outline" data-detail-fav="${escapeHtml(recipe.id)}">
               ${isFav ? '已收藏 ★' : '收藏'}
             </button>
             <button type="button" class="btn btn-outline" data-copy-recipe="${escapeHtml(recipe.id)}">
-              复制全文
+              ${state.currentMultiplier === 1 ? '复制全文' : `复制 ×${state.currentMultiplier} 换算版`}
             </button>
             <button type="button" class="btn btn-outline" data-edit-recipe="${escapeHtml(recipe.id)}">
               编辑内容
@@ -5233,7 +7081,7 @@ window.INITIAL_RECIPES = [
             <span class="metric-value">${escapeHtml(recipe.priceTag || '见正文说明')}</span>
           </div>
           <div class="metric-item">
-            <span class="metric-label">关键关键词</span>
+            <span class="metric-label">核心食材</span>
             <span class="metric-value">${escapeHtml((recipe.tags || []).filter((t) => t !== recipe.priceTag).slice(0, 3).join(' · ') || '—')}</span>
           </div>
           <div class="metric-item">
@@ -5245,6 +7093,12 @@ window.INITIAL_RECIPES = [
         ${mainBodyHtml}
       </div>
     `;
+
+    if (preserveScroll) {
+      els.detailContent.scrollTop = savedScrollTop;
+    } else {
+      els.detailContent.scrollTop = 0;
+    }
   }
 
   function copyRecipeAsText(recipeId) {
@@ -5253,7 +7107,11 @@ window.INITIAL_RECIPES = [
 
     let text = '';
     if (recipe.rawContent && recipe.rawContent.trim()) {
-      text = recipe.rawContent;
+      text =
+        state.currentMultiplier === 1
+          ? recipe.rawContent
+          : `【${recipe.title}（×${state.currentMultiplier} 换算版）】\n` +
+            scaleVerbatimText(recipe.rawContent, state.currentMultiplier, false);
     } else {
       const lines = [
         `【${recipe.title}】`,
@@ -5267,14 +7125,271 @@ window.INITIAL_RECIPES = [
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard
         .writeText(text)
-        .then(() => showToast('完整配方原文已复制到剪贴板'))
+        .then(() => showToast('配方内容已复制到剪贴板'))
         .catch(() => showToast('复制失败，请检查浏览器权限'));
     } else {
       showToast('当前环境不支持一键复制');
     }
   }
 
-  // ==================== 添加 / 编辑菜谱弹窗 ====================
+  // ==================== 5. 备料篮弹窗 ====================
+  function openBasketModal() {
+    renderBasketModal();
+    els.basketModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeBasketModal() {
+    els.basketModal.hidden = true;
+    if (els.detailModal.hidden && els.editorModal.hidden && els.categoryModal.hidden && els.menuModal.hidden) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function syncBasketBadgesInPlace(recipeId) {
+    const inBasket = Boolean(state.basket[recipeId]);
+    els.basketCount.textContent = String(Object.keys(state.basket).length);
+    document.querySelectorAll(`[data-toggle-basket="${CSS.escape(recipeId)}"]`).forEach((btn) => {
+      btn.classList.toggle('in-basket', inBasket);
+      btn.textContent = inBasket ? '✓ 已入篮' : '+ 备料篮';
+      btn.title = inBasket ? '移出今日备料篮' : '加入今日备料篮';
+    });
+    document.querySelectorAll(`[data-detail-basket="${CSS.escape(recipeId)}"]`).forEach((btn) => {
+      btn.textContent = inBasket ? '✓ 已在备料篮' : '+ 加入备料篮';
+    });
+  }
+
+  function toggleBasket(recipeId) {
+    if (state.basket[recipeId]) {
+      delete state.basket[recipeId];
+      showToast('已移出今日备料篮');
+    } else {
+      state.basket[recipeId] = 1;
+      showToast('已加入今日备料篮 🛒');
+    }
+    saveBasket();
+    syncBasketBadgesInPlace(recipeId);
+  }
+
+  function renderBasketModal() {
+    const ids = Object.keys(state.basket).filter((id) => state.recipes.some((r) => r.id === id));
+    if (ids.length === 0) {
+      els.basketContent.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-illustration" aria-hidden="true">🛒</div>
+          <h3>今日备料篮还是空的</h3>
+          <p>在菜谱卡片或详情页点击「+ 备料篮」，可以把今天要做的几道甜点/面点自动合并成一份称重采购清单。</p>
+        </div>
+      `;
+      return;
+    }
+
+    const selectedHtml = ids
+      .map((id) => {
+        const r = state.recipes.find((x) => x.id === id);
+        const mult = state.basket[id] || 1;
+        return `
+          <div class="basket-recipe-row">
+            <div class="basket-recipe-info">
+              <img class="basket-recipe-thumb" src="${escapeHtml(r.image || getCategoryDefaultImage(r.category))}" alt="" />
+              <div>
+                <strong>${escapeHtml(r.title)}</strong>
+                <div class="metric-label">${escapeHtml(getCategoryLabel(r.category))}${r.priceTag ? ` · ${escapeHtml(r.priceTag)}` : ''}</div>
+              </div>
+            </div>
+            <div class="basket-recipe-controls">
+              <button type="button" class="mult-btn ${mult === 0.5 ? 'active' : ''}" data-basket-mult="${escapeHtml(id)}" data-val="0.5">×0.5</button>
+              <button type="button" class="mult-btn ${mult === 1 ? 'active' : ''}" data-basket-mult="${escapeHtml(id)}" data-val="1">×1</button>
+              <button type="button" class="mult-btn ${mult === 2 ? 'active' : ''}" data-basket-mult="${escapeHtml(id)}" data-val="2">×2</button>
+              <button type="button" class="text-action-btn" data-remove-basket="${escapeHtml(id)}">移除</button>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    const merged = buildMergedBasketList();
+    const mergedHtml =
+      merged.length === 0
+        ? '<p class="metric-label">所选菜谱暂未识别到带克数的原料，请直接点开菜谱查看原文。</p>'
+        : `
+          <ul class="merged-ing-list">
+            ${merged
+              .map((item) => {
+                const checked = state.basketChecked.has(item.key);
+                const amtText =
+                  item.total !== null
+                    ? `${formatNumber(item.total)} ${item.unit}`
+                    : item.unit;
+                return `
+                  <li class="merged-ing-row ${checked ? 'checked' : ''}">
+                    <label>
+                      <span class="merged-ing-left">
+                        <input type="checkbox" data-basket-check="${escapeHtml(item.key)}" ${checked ? 'checked' : ''} />
+                        <span>${escapeHtml(item.name)}</span>
+                      </span>
+                      <span class="merged-ing-amt">${escapeHtml(amtText)}</span>
+                    </label>
+                  </li>
+                `;
+              })
+              .join('')}
+          </ul>
+        `;
+
+    els.basketContent.innerHTML = `
+      <div class="basket-selected-list">${selectedHtml}</div>
+      <div class="basket-merged-box">
+        <div class="raw-note-header">
+          <h3 class="detail-section-title">合并后的采购 / 称重清单（共 ${merged.length} 项）</h3>
+          <span class="metric-label">同类原料克数已自动相加</span>
+        </div>
+        ${mergedHtml}
+      </div>
+      <div class="basket-toolbar">
+        <button type="button" class="btn btn-outline" id="clearBasketBtn">清空备料篮</button>
+        <button type="button" class="btn btn-primary" id="copyBasketListBtn">复制采购清单（发微信）</button>
+      </div>
+    `;
+  }
+
+  function copyBasketShoppingList() {
+    const ids = Object.keys(state.basket);
+    const titles = ids
+      .map((id) => {
+        const r = state.recipes.find((x) => x.id === id);
+        if (!r) return '';
+        const mult = state.basket[id] || 1;
+        return mult === 1 ? r.title : `${r.title} (×${mult})`;
+      })
+      .filter(Boolean);
+    const merged = buildMergedBasketList();
+    const lines = [
+      '🛒 今日烘焙备料清单',
+      `计划制作：${titles.join('、')}`,
+      '',
+      ...merged.map((item) => {
+        const amt = item.total !== null ? `${formatNumber(item.total)}${item.unit}` : item.unit;
+        return `□ ${item.name}：${amt}`;
+      }),
+    ];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(lines.join('\n'))
+        .then(() => showToast('备料清单已复制，可直接粘贴到微信'))
+        .catch(() => showToast('复制失败，请检查浏览器权限'));
+    }
+  }
+
+  // ==================== 6. 私房价目表 / 客户菜单模式 ====================
+  function openMenuModal() {
+    renderMenuModal();
+    els.menuModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenuModal() {
+    els.menuModal.hidden = true;
+    if (els.detailModal.hidden && els.editorModal.hidden && els.categoryModal.hidden && els.basketModal.hidden) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function extractPriceSummaryForMenu(recipe) {
+    if (recipe.priceTag) return recipe.priceTag;
+    const raw = recipe.rawContent || '';
+    const m = raw.match(/\d+(?:\.\d+)?\s*元[^\n，,。]*/);
+    return m ? m[0].trim() : '私房现做 · 详询';
+  }
+
+  function renderMenuModal() {
+    const { shopTitle, tagline, footerNote, onlyPriced } = state.menuSettings;
+    const foodCategories = state.categories.filter((c) => c.id !== 'all');
+
+    const blocksHtml = foodCategories
+      .map((cat) => {
+        const items = state.recipes.filter(
+          (r) => r.category === cat.id && (!onlyPriced || Boolean(r.priceTag))
+        );
+        if (items.length === 0) return '';
+        return `
+          <div class="menu-cat-block">
+            <h3 class="menu-cat-heading">${escapeHtml(cat.icon || '')} ${escapeHtml(cat.label)}</h3>
+            <div class="menu-items-grid">
+              ${items
+                .map((r) => {
+                  const cleanName = r.title.replace(/（[^）]*元[^）]*）|\([^)]*元[^)]*\)/g, '').trim() || r.title;
+                  return `
+                    <div class="menu-item-card">
+                      <img class="menu-item-img" src="${escapeHtml(r.image || getCategoryDefaultImage(r.category))}" alt="${escapeHtml(cleanName)}" />
+                      <div class="menu-item-info">
+                        <p class="menu-item-name">${escapeHtml(cleanName)}</p>
+                        <span class="menu-item-price">${escapeHtml(extractPriceSummaryForMenu(r))}</span>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+      })
+      .filter(Boolean)
+      .join('');
+
+    els.menuContent.innerHTML = `
+      <div class="menu-controls">
+        <div class="menu-edit-inputs">
+          <input type="text" id="menuShopTitleInput" value="${escapeHtml(shopTitle)}" placeholder="店名 / 菜单主标题" />
+          <input type="text" id="menuTaglineInput" value="${escapeHtml(tagline)}" placeholder="副标题 / 接单说明" />
+        </div>
+        <div class="card-footer-actions">
+          <button type="button" class="chip-btn" id="toggleMenuOnlyPriced" aria-pressed="${onlyPriced}">
+            ${onlyPriced ? '✓ 仅显示含定价' : '显示全部66道'}
+          </button>
+          <button type="button" class="btn btn-primary" id="copyMenuTextBtn">复制文字菜单</button>
+        </div>
+      </div>
+
+      <div class="menu-poster-surface">
+        <div class="menu-poster-head">
+          <h2 class="menu-poster-title">${escapeHtml(shopTitle)}</h2>
+          <p class="menu-poster-tagline">${escapeHtml(tagline)}</p>
+        </div>
+        ${blocksHtml || '<p class="metric-label" style="text-align:center;">暂无符合条件的菜单项。</p>'}
+        <div class="menu-poster-footer">${escapeHtml(footerNote)}</div>
+      </div>
+    `;
+  }
+
+  function copyMenuAsWechatText() {
+    const { shopTitle, tagline, footerNote, onlyPriced } = state.menuSettings;
+    const foodCategories = state.categories.filter((c) => c.id !== 'all');
+    const lines = [`✨ ${shopTitle}`, tagline, ''];
+
+    foodCategories.forEach((cat) => {
+      const items = state.recipes.filter(
+        (r) => r.category === cat.id && (!onlyPriced || Boolean(r.priceTag))
+      );
+      if (items.length === 0) return;
+      lines.push(`${cat.icon || ''}【${cat.label}】`);
+      items.forEach((r) => {
+        const cleanName = r.title.replace(/（[^）]*元[^）]*）|\([^)]*元[^)]*\)/g, '').trim() || r.title;
+        lines.push(`  · ${cleanName} —— ${extractPriceSummaryForMenu(r)}`);
+      });
+      lines.push('');
+    });
+    lines.push(footerNote);
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(lines.join('\n'))
+        .then(() => showToast('文字版私房价目表已复制（不含秘方克数）'))
+        .catch(() => showToast('复制失败，请检查浏览器权限'));
+    }
+  }
+
+  // ==================== 7. 添加 / 编辑菜谱弹窗 ====================
   function openEditorModal(recipeToEdit = null, presetCategoryId = null) {
     state.pendingImageDataUrl = '';
     els.recipeForm.reset();
@@ -5287,6 +7402,7 @@ window.INITIAL_RECIPES = [
       els.recipeTitle.value = recipeToEdit.title || '';
       els.recipeSubtitle.value = recipeToEdit.subtitle || '';
       els.recipeCategory.value = recipeToEdit.category || 'cake';
+      els.recipePriceTag.value = recipeToEdit.priceTag || '';
       els.recipeDifficulty.value = recipeToEdit.difficulty || 'medium';
       els.recipePrep.value = recipeToEdit.prepMinutes ?? 0;
       els.recipeCook.value = recipeToEdit.cookMinutes ?? 20;
@@ -5307,7 +7423,7 @@ window.INITIAL_RECIPES = [
       state.pendingImageDataUrl = recipeToEdit.image || '';
       els.uploadHint.textContent = recipeToEdit.image
         ? '当前已有封面图；重新选择文件可替换'
-        : '未上传时将使用分类默认封面插画';
+        : '未上传时将使用分类默认卡通插画';
     } else {
       const targetCat =
         presetCategoryId && presetCategoryId !== 'all'
@@ -5318,7 +7434,7 @@ window.INITIAL_RECIPES = [
       els.editorModalTitle.textContent = '录入新菜谱';
       els.editRecipeId.value = '';
       els.recipeCategory.value = targetCat;
-      els.uploadHint.textContent = '未上传时将使用分类默认封面插画';
+      els.uploadHint.textContent = '未上传时将使用分类默认卡通插画';
     }
 
     els.editorModal.hidden = false;
@@ -5328,7 +7444,7 @@ window.INITIAL_RECIPES = [
 
   function closeEditorModal() {
     els.editorModal.hidden = true;
-    if (els.detailModal.hidden && els.categoryModal.hidden) {
+    if (els.detailModal.hidden && els.categoryModal.hidden && els.basketModal.hidden && els.menuModal.hidden) {
       document.body.style.overflow = '';
     }
   }
@@ -5347,7 +7463,7 @@ window.INITIAL_RECIPES = [
 
   function closeCategoryModal() {
     els.categoryModal.hidden = true;
-    if (els.detailModal.hidden && els.editorModal.hidden) {
+    if (els.detailModal.hidden && els.editorModal.hidden && els.basketModal.hidden && els.menuModal.hidden) {
       document.body.style.overflow = '';
     }
   }
@@ -5407,12 +7523,7 @@ window.INITIAL_RECIPES = [
               note,
             };
           }
-          return {
-            name: parts[0],
-            amount: '',
-            unit: parts.slice(1).join(' '),
-            note,
-          };
+          return { name: parts[0], amount: '', unit: parts.slice(1).join(' '), note };
         }
         return { name: cleaned, amount: '', unit: '适量', note };
       });
@@ -5441,21 +7552,19 @@ window.INITIAL_RECIPES = [
       });
   }
 
-  function handleImageUpload(file) {
+  function compressImageFile(file, maxWidth, quality, cb) {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
-        const maxWidth = 800;
         const scale = Math.min(1, maxWidth / img.width);
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(img.width * scale);
         canvas.height = Math.round(img.height * scale);
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        state.pendingImageDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-        els.uploadHint.textContent = `已选择图片：${file.name}`;
+        cb(canvas.toDataURL('image/jpeg', quality));
       };
       img.src = e.target.result;
     };
@@ -5493,7 +7602,7 @@ window.INITIAL_RECIPES = [
       id: editId || `custom-${Date.now()}`,
       noteIndex: existing ? existing.noteIndex : undefined,
       sourceFile: existing ? existing.sourceFile : undefined,
-      priceTag: existing ? existing.priceTag : '',
+      priceTag: els.recipePriceTag.value.trim(),
       title,
       subtitle: els.recipeSubtitle.value.trim() || autoSnippet || '点击查看完整配方与做法。',
       category,
@@ -5517,9 +7626,7 @@ window.INITIAL_RECIPES = [
 
     if (editId) {
       const idx = state.recipes.findIndex((r) => r.id === editId);
-      if (idx !== -1) {
-        state.recipes[idx] = payload;
-      }
+      if (idx !== -1) state.recipes[idx] = payload;
       showToast(`已更新「${title}」`);
     } else {
       state.recipes.unshift(payload);
@@ -5535,7 +7642,7 @@ window.INITIAL_RECIPES = [
     }
   }
 
-  // ==================== 倒计时器 ====================
+  // ==================== 8. 倒计时器 ====================
   function formatClock(totalSeconds) {
     const mins = Math.floor(totalSeconds / 60);
     const secs = totalSeconds % 60;
@@ -5577,12 +7684,26 @@ window.INITIAL_RECIPES = [
       timerState.intervalId = null;
     }
     els.floatingTimer.hidden = true;
-    if (!silent) {
-      showToast('已结束倒计时');
-    }
+    if (!silent) showToast('已结束倒计时');
   }
 
-  // ==================== 收藏、随机与导出 ====================
+  // ==================== 收藏、JSON 完整导出 & 导入恢复 ====================
+  function syncFavoriteBadgesInPlace(recipeId) {
+    const isFav = state.favorites.has(recipeId);
+    els.favoritesCount.textContent = String(state.favorites.size);
+    document.querySelectorAll(`.fav-icon-btn[data-toggle-fav="${CSS.escape(recipeId)}"]`).forEach((btn) => {
+      btn.classList.toggle('is-fav', isFav);
+      btn.setAttribute('aria-label', isFav ? '取消收藏' : '收藏菜谱');
+      btn.title = isFav ? '取消收藏' : '收藏菜谱';
+    });
+    document.querySelectorAll(`.hero-cta-row [data-toggle-fav="${CSS.escape(recipeId)}"]`).forEach((btn) => {
+      btn.textContent = isFav ? '已收藏 ★' : '加入收藏夹';
+    });
+    document.querySelectorAll(`[data-detail-fav="${CSS.escape(recipeId)}"]`).forEach((btn) => {
+      btn.textContent = isFav ? '已收藏 ★' : '收藏';
+    });
+  }
+
   function toggleFavorite(recipeId) {
     if (state.favorites.has(recipeId)) {
       state.favorites.delete(recipeId);
@@ -5592,18 +7713,24 @@ window.INITIAL_RECIPES = [
       showToast('已加入收藏夹 ★');
     }
     saveFavorites();
-    renderHero();
-    renderCatalog();
-    if (state.activeRecipeId === recipeId) {
-      renderDetailContent();
+    if (state.onlyFavorites) {
+      renderHero();
+      renderCatalog();
+    } else {
+      syncFavoriteBadgesInPlace(recipeId);
     }
   }
 
   function exportRecipesJson() {
     const exportBundle = {
+      version: 4,
       exportedAt: new Date().toISOString(),
       categories: state.categories,
       recipes: state.recipes,
+      favorites: [...state.favorites],
+      basket: state.basket,
+      logs: state.logs,
+      menuSettings: state.menuSettings,
     };
     const blob = new Blob([JSON.stringify(exportBundle, null, 2)], {
       type: 'application/json;charset=utf-8',
@@ -5611,12 +7738,69 @@ window.INITIAL_RECIPES = [
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `shiguang-recipes-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `shiguang-backup-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast('已导出全部分类与 66 道菜谱 JSON 数据');
+    showToast('已导出完整备份 JSON（含菜谱、收藏、备料篮与制作心得）');
+  }
+
+  function handleImportJsonFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        const importedRecipes = Array.isArray(parsed)
+          ? parsed
+          : Array.isArray(parsed.recipes)
+            ? parsed.recipes
+            : null;
+        if (!importedRecipes || importedRecipes.length === 0) {
+          showToast('备份文件格式无效：未找到菜谱列表');
+          return;
+        }
+        if (
+          !window.confirm(
+            `检测到备份包含 ${importedRecipes.length} 道菜谱${parsed.logs ? '及制作心得' : ''}，确定导入并覆盖当前本地数据吗？`
+          )
+        ) {
+          return;
+        }
+
+        state.recipes = importedRecipes;
+        if (Array.isArray(parsed.categories) && parsed.categories.length > 0) {
+          state.categories = parsed.categories;
+        }
+        if (Array.isArray(parsed.favorites)) {
+          state.favorites = new Set(parsed.favorites);
+        }
+        if (parsed.basket && typeof parsed.basket === 'object') {
+          state.basket = parsed.basket;
+        }
+        if (parsed.logs && typeof parsed.logs === 'object') {
+          state.logs = parsed.logs;
+        }
+        if (parsed.menuSettings && typeof parsed.menuSettings === 'object') {
+          state.menuSettings = { ...state.menuSettings, ...parsed.menuSettings };
+        }
+
+        saveRecipes();
+        saveCategories();
+        saveFavorites();
+        saveBasket();
+        saveLogs();
+        saveMenuSettings();
+        resetAllFilters();
+        showToast(`✓ 成功恢复 ${state.recipes.length} 道菜谱与全部个人记录！`);
+      } catch {
+        showToast('JSON 解析失败，请确认选择的是正确的备份文件');
+      } finally {
+        els.importJsonInput.value = '';
+      }
+    };
+    reader.readAsText(file, 'utf-8');
   }
 
   function resetAllFilters() {
@@ -5624,6 +7808,7 @@ window.INITIAL_RECIPES = [
     state.search = '';
     state.onlyFavorites = false;
     state.quickFilters.clear();
+    state.selectedIngredients.clear();
     state.sortBy = 'default';
 
     els.searchInput.value = '';
@@ -5665,6 +7850,110 @@ window.INITIAL_RECIPES = [
       renderCatalog();
     });
 
+    // 食材反查面板交互
+    els.toggleIngredientFinderBtn.addEventListener('click', () => {
+      state.finderOpen = !state.finderOpen;
+      renderIngredientFinder();
+    });
+
+    els.ingredientFinderChips.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-finder-ing]');
+      if (!btn) return;
+      const id = btn.dataset.finderIng;
+      if (state.selectedIngredients.has(id)) {
+        state.selectedIngredients.delete(id);
+      } else {
+        state.selectedIngredients.add(id);
+      }
+      renderIngredientFinder();
+      renderCatalog();
+    });
+
+    els.clearIngredientsBtn.addEventListener('click', () => {
+      state.selectedIngredients.clear();
+      renderIngredientFinder();
+      renderCatalog();
+    });
+
+    // 备料篮与私房价目表弹窗
+    els.openBasketModalBtn.addEventListener('click', openBasketModal);
+    els.closeBasketBtn.addEventListener('click', closeBasketModal);
+    els.basketModal.addEventListener('click', (e) => {
+      if (e.target === els.basketModal) closeBasketModal();
+    });
+
+    els.basketContent.addEventListener('click', (e) => {
+      const multBtn = e.target.closest('[data-basket-mult]');
+      if (multBtn) {
+        state.basket[multBtn.dataset.basketMult] = Number(multBtn.dataset.val);
+        saveBasket();
+        renderBasketModal();
+        return;
+      }
+      const removeBtn = e.target.closest('[data-remove-basket]');
+      if (removeBtn) {
+        delete state.basket[removeBtn.dataset.removeBasket];
+        saveBasket();
+        renderBasketModal();
+        renderCatalog();
+        return;
+      }
+      if (e.target.id === 'clearBasketBtn') {
+        state.basket = {};
+        state.basketChecked.clear();
+        saveBasket();
+        renderBasketModal();
+        renderCatalog();
+        showToast('已清空备料篮');
+        return;
+      }
+      if (e.target.id === 'copyBasketListBtn') {
+        copyBasketShoppingList();
+      }
+    });
+
+    els.basketContent.addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-basket-check]');
+      if (!cb) return;
+      const key = cb.dataset.basketCheck;
+      if (cb.checked) state.basketChecked.add(key);
+      else state.basketChecked.delete(key);
+      cb.closest('.merged-ing-row').classList.toggle('checked', cb.checked);
+    });
+
+    els.openMenuModalBtn.addEventListener('click', openMenuModal);
+    els.closeMenuBtn.addEventListener('click', closeMenuModal);
+    els.menuModal.addEventListener('click', (e) => {
+      if (e.target === els.menuModal) closeMenuModal();
+    });
+
+    els.menuContent.addEventListener('click', (e) => {
+      if (e.target.id === 'toggleMenuOnlyPriced') {
+        state.menuSettings.onlyPriced = !state.menuSettings.onlyPriced;
+        saveMenuSettings();
+        renderMenuModal();
+        return;
+      }
+      if (e.target.id === 'copyMenuTextBtn') {
+        copyMenuAsWechatText();
+      }
+    });
+
+    els.menuContent.addEventListener('input', (e) => {
+      if (e.target.id === 'menuShopTitleInput') {
+        state.menuSettings.shopTitle = e.target.value;
+        saveMenuSettings();
+        const titleEl = els.menuContent.querySelector('.menu-poster-title');
+        if (titleEl) titleEl.textContent = e.target.value;
+      } else if (e.target.id === 'menuTaglineInput') {
+        state.menuSettings.tagline = e.target.value;
+        saveMenuSettings();
+        const tagEl = els.menuContent.querySelector('.menu-poster-tagline');
+        if (tagEl) tagEl.textContent = e.target.value;
+      }
+    });
+
+    // 自定义分类弹窗
     els.openCategoryModalBtn.addEventListener('click', openCategoryModal);
     els.closeCategoryModalBtn.addEventListener('click', closeCategoryModal);
     els.cancelCategoryBtn.addEventListener('click', closeCategoryModal);
@@ -5731,17 +8020,30 @@ window.INITIAL_RECIPES = [
 
     els.exportJsonBtn.addEventListener('click', exportRecipesJson);
     els.footerExportBtn.addEventListener('click', exportRecipesJson);
+    els.importJsonBtn.addEventListener('click', () => els.importJsonInput.click());
+    els.footerImportBtn.addEventListener('click', () => els.importJsonInput.click());
+    els.importJsonInput.addEventListener('change', (e) => {
+      handleImportJsonFile(e.target.files[0]);
+    });
 
     els.resetSampleBtn.addEventListener('click', () => {
-      if (!window.confirm('确定恢复到初始导入的 50 份笔记（66 道美食）吗？您在网页里手动修改的内容会被重置。')) {
+      if (
+        !window.confirm(
+          '确定恢复到初始导入的 50 份笔记（66 道美食）吗？您在网页里手动修改的内容会被重置（建议先导出 JSON 备份）。'
+        )
+      ) {
         return;
       }
       state.categories = structuredClone(window.RECIPE_CATEGORIES || []);
       state.recipes = structuredClone(window.INITIAL_RECIPES || []);
       state.favorites.clear();
+      state.basket = {};
+      state.logs = {};
       saveCategories();
       saveRecipes();
       saveFavorites();
+      saveBasket();
+      saveLogs();
       resetAllFilters();
       showToast('已恢复初始导入的 66 道完整美食配方');
     });
@@ -5749,6 +8051,12 @@ window.INITIAL_RECIPES = [
     // Hero 与菜谱目录事件委托
     [els.heroCard, els.recipeCatalog].forEach((container) => {
       container.addEventListener('click', (e) => {
+        const basketBtn = e.target.closest('[data-toggle-basket]');
+        if (basketBtn) {
+          e.stopPropagation();
+          toggleBasket(basketBtn.dataset.toggleBasket);
+          return;
+        }
         const addInCatBtn = e.target.closest('[data-add-in-category]');
         if (addInCatBtn) {
           e.stopPropagation();
@@ -5778,13 +8086,102 @@ window.INITIAL_RECIPES = [
       });
     });
 
-    // 详情弹窗内交互
-    els.detailContent.addEventListener('click', (e) => {
+    // 详情弹窗内交互（烤温、倍量、厨房常亮、打卡、心得相册、备料篮）
+    els.detailContent.addEventListener('click', async (e) => {
+      const multBtn = e.target.closest('[data-set-mult]');
+      if (multBtn) {
+        state.currentMultiplier = Number(multBtn.dataset.setMult);
+        renderDetailContent(true);
+        return;
+      }
+
+      if (e.target.closest('[data-toggle-kitchen]')) {
+        state.kitchenMode = !state.kitchenMode;
+        if (state.kitchenMode) {
+          const locked = await requestScreenWakeLock();
+          showToast(
+            locked
+              ? '👨‍🍳 厨房大字模式已开启，手机屏幕保持常亮'
+              : '👨‍🍳 厨房大字打卡模式已开启，点击文字可逐行标记完成'
+          );
+        } else {
+          await releaseScreenWakeLock();
+          showToast('已退出厨房大字模式');
+        }
+        renderDetailContent(true);
+        return;
+      }
+
+      const kitchenLine = e.target.closest('[data-kitchen-line]');
+      if (kitchenLine) {
+        const idx = Number(kitchenLine.dataset.kitchenLine);
+        if (state.kitchenDoneLines.has(idx)) state.kitchenDoneLines.delete(idx);
+        else state.kitchenDoneLines.add(idx);
+        kitchenLine.classList.toggle('done', state.kitchenDoneLines.has(idx));
+        return;
+      }
+
+      const detailBasketBtn = e.target.closest('[data-detail-basket]');
+      if (detailBasketBtn) {
+        toggleBasket(detailBasketBtn.dataset.detailBasket);
+        return;
+      }
+
+      const starBtn = e.target.closest('[data-log-star]');
+      if (starBtn) {
+        state.pendingLogRating = Number(starBtn.dataset.logStar);
+        els.detailContent.querySelectorAll('[data-log-star]').forEach((b) => {
+          b.classList.toggle('active', Number(b.dataset.logStar) <= state.pendingLogRating);
+        });
+        return;
+      }
+
+      const saveLogBtn = e.target.closest('[data-save-log]');
+      if (saveLogBtn) {
+        const recipeId = saveLogBtn.dataset.saveLog;
+        const noteEl = document.getElementById('journalNoteInput');
+        const noteText = noteEl ? noteEl.value.trim() : '';
+        if (!noteText && !state.pendingLogPhotoDataUrl) {
+          showToast('请先写点制作心得或上传一张成品图');
+          return;
+        }
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        if (!state.logs[recipeId]) state.logs[recipeId] = [];
+        state.logs[recipeId].unshift({
+          id: `log-${Date.now()}`,
+          date: dateStr,
+          rating: state.pendingLogRating,
+          note: noteText,
+          photo: state.pendingLogPhotoDataUrl,
+        });
+        state.pendingLogPhotoDataUrl = '';
+        state.pendingLogRating = 5;
+        saveLogs();
+        renderDetailContent(true);
+        renderCatalog();
+        showToast('✓ 已保存本次制作心得与实拍记录');
+        return;
+      }
+
+      const delLogBtn = e.target.closest('[data-delete-log]');
+      if (delLogBtn && state.activeRecipeId) {
+        const logId = delLogBtn.dataset.deleteLog;
+        state.logs[state.activeRecipeId] = (state.logs[state.activeRecipeId] || []).filter(
+          (l) => l.id !== logId
+        );
+        saveLogs();
+        renderDetailContent(true);
+        renderCatalog();
+        showToast('已删除该条制作记录');
+        return;
+      }
+
       const servingsBtn = e.target.closest('[data-servings-delta]');
       if (servingsBtn) {
         const delta = Number(servingsBtn.dataset.servingsDelta);
         state.currentServings = Math.max(1, Math.min(20, state.currentServings + delta));
-        renderDetailContent();
+        renderDetailContent(true);
         return;
       }
 
@@ -5819,8 +8216,10 @@ window.INITIAL_RECIPES = [
         if (!window.confirm('确定删除这道菜谱吗？')) return;
         state.recipes = state.recipes.filter((r) => r.id !== targetId);
         state.favorites.delete(targetId);
+        delete state.basket[targetId];
         saveRecipes();
         saveFavorites();
+        saveBasket();
         closeRecipeDetail();
         renderAll();
         showToast('菜谱已删除');
@@ -5828,14 +8227,24 @@ window.INITIAL_RECIPES = [
     });
 
     els.detailContent.addEventListener('change', (e) => {
+      if (e.target.id === 'journalPhotoInput') {
+        const file = e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, 720, 0.78, (dataUrl) => {
+          state.pendingLogPhotoDataUrl = dataUrl;
+          const label = els.detailContent.querySelector('.journal-photo-label');
+          if (label && label.firstChild) {
+            label.firstChild.textContent = `📷 已选成品图：${file.name} `;
+          }
+          showToast('已选择成品实拍图');
+        });
+        return;
+      }
       const checkbox = e.target.closest('input[type="checkbox"][data-ing-index]');
       if (!checkbox) return;
       const idx = Number(checkbox.dataset.ingIndex);
-      if (checkbox.checked) {
-        state.checkedIngredients.add(idx);
-      } else {
-        state.checkedIngredients.delete(idx);
-      }
+      if (checkbox.checked) state.checkedIngredients.add(idx);
+      else state.checkedIngredients.delete(idx);
       checkbox.closest('.ingredient-item').classList.toggle('checked', checkbox.checked);
     });
 
@@ -5851,7 +8260,12 @@ window.INITIAL_RECIPES = [
       if (e.target === els.editorModal) closeEditorModal();
     });
     els.recipeImageInput.addEventListener('change', (e) => {
-      handleImageUpload(e.target.files[0]);
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 800, 0.82, (dataUrl) => {
+        state.pendingImageDataUrl = dataUrl;
+        els.uploadHint.textContent = `已选择图片：${file.name}`;
+      });
     });
     els.recipeForm.addEventListener('submit', handleSaveRecipe);
 
@@ -5862,13 +8276,11 @@ window.INITIAL_RECIPES = [
     // Esc 关闭弹窗
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (!els.categoryModal.hidden) {
-          closeCategoryModal();
-        } else if (!els.editorModal.hidden) {
-          closeEditorModal();
-        } else if (!els.detailModal.hidden) {
-          closeRecipeDetail();
-        }
+        if (!els.categoryModal.hidden) closeCategoryModal();
+        else if (!els.editorModal.hidden) closeEditorModal();
+        else if (!els.basketModal.hidden) closeBasketModal();
+        else if (!els.menuModal.hidden) closeMenuModal();
+        else if (!els.detailModal.hidden) closeRecipeDetail();
       }
     });
   }
@@ -5880,6 +8292,1601 @@ window.INITIAL_RECIPES = [
   }
 
   init();
+})();
+
+</script>
+  <script>
+(() => {
+  const STORAGE_JL_CATALOG = 'shiguang_jielong_catalog_v2';
+  const STORAGE_JL_CURRENT = 'shiguang_jielong_current_v2';
+  const STORAGE_JL_HISTORY = 'shiguang_jielong_history_v1';
+
+  const DEFAULT_CATALOG = [
+    { id: 'sku-niurou', name: '牛肉大葱包', price: 4.5, unit: '个', kind: 'baozi', aliases: ['牛肉', '牛肉包', '牛肉大葱', '大葱牛肉包'] },
+    { id: 'sku-xianrou', name: '鲜肉包', price: 3, unit: '个', kind: 'baozi', aliases: ['鲜肉', '肉包', '大肉包', '鲜肉大包'] },
+    { id: 'sku-suancai', name: '酸菜辣包', price: 3, unit: '个', kind: 'baozi', aliases: ['酸菜', '酸菜包', '辣包', '酸菜辣'] },
+    { id: 'sku-susanxian', name: '素三鲜', price: 3, unit: '个', kind: 'baozi', aliases: ['素三鲜包', '三鲜', '三鲜包'] },
+    { id: 'sku-dousha', name: '豆沙包', price: 2, unit: '个', kind: 'baozi', aliases: ['豆沙', '红豆包'] },
+    { id: 'sku-mantou', name: '白馒头', price: 1, unit: '个', kind: 'mantou', aliases: ['馒头', '白面馒头', '大馒头'] },
+  ];
+
+  const SAMPLE_JIELONG_TEXT = `#接龙
+@所有人
+接龙
+明天周二做好吃的大肉包了，想吃的亲们可以准备接龙了。
+牛肉大葱包4.5
+鲜肉包3元，
+酸菜辣包3元
+素三鲜(西葫芦鸡蛋木耳胡萝卜)3元
+豆沙包2元
+白馒头一元
+
+1. 笑看人生 牛肉包6个。鲜肉包5个，素三鲜5个，馒头6个
+2. 佳年华羽毛球 馒头6个 鲜肉包 4个
+3. 橘子奶茶(수정) 牛肉大葱包2  鲜肉包4素三鲜4
+4. 小左妈 鲜肉10，酸菜辣包5
+5. 唐阿姨  鲜肉包10个
+6. 英 牛肉2  素三鲜4 白馒头4
+7. 牛肉四个酸菜辣包两个
+8. 菜园小乐农 鲜肉包4个
+9. 荣荣 素三鲜6个，酸菜6个
+10. 周协平 鲜肉包4个
+11. ✨晚安 酸菜辣包2    素三鲜 3`;
+
+  const jlState = {
+    activeTab: 'parse', // 'parse' | 'summary' | 'packing' | 'ledger'
+    catalog: [],
+    rawText: '',
+    orders: [], // [{ id, seq, customer, rawLine, items: [{ skuId, name, qty, price, unit }], packed, paid, needsReview, note }]
+    history: [], // [{ id, date, orderCount, itemCount, revenue, paidRevenue, totals }]
+    packingFilter: 'all', // 'all' | 'unpacked' | 'unpaid' | 'review'
+    bunsPerJin: 10,
+    mantouPerBatch: 5,
+    openTitle: '明天做好吃的鲜肉大包和手工馒头啦，想吃的亲们直接接龙～',
+    openNote: '接龙格式参考：昵称 鲜肉包4个 白馒头6个（明早出锅通知自提）',
+  };
+
+  const els = {
+    openBtn: document.getElementById('openJielongModalBtn'),
+    badge: document.getElementById('jielongOrderCount'),
+    modal: document.getElementById('jielongModal'),
+    closeBtn: document.getElementById('closeJielongBtn'),
+    tabs: document.getElementById('jielongTabs'),
+    content: document.getElementById('jielongContent'),
+    toast: document.getElementById('toast'),
+  };
+
+  if (!els.openBtn || !els.modal) return;
+
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!els.toast) return;
+    els.toast.textContent = msg;
+    els.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      els.toast.hidden = true;
+    }, 2600);
+  }
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function fmtMoney(n) {
+    const r = Math.round((Number(n) || 0) * 100) / 100;
+    return Number.isInteger(r) ? String(r) : r.toFixed(1);
+  }
+
+  function loadData() {
+    try {
+      const c = localStorage.getItem(STORAGE_JL_CATALOG);
+      jlState.catalog = c ? JSON.parse(c) : structuredClone(DEFAULT_CATALOG);
+      if (!Array.isArray(jlState.catalog) || jlState.catalog.length === 0) {
+        jlState.catalog = structuredClone(DEFAULT_CATALOG);
+      }
+    } catch {
+      jlState.catalog = structuredClone(DEFAULT_CATALOG);
+    }
+
+    try {
+      const cur = localStorage.getItem(STORAGE_JL_CURRENT);
+      if (cur) {
+        const parsed = JSON.parse(cur);
+        jlState.rawText = parsed.rawText || '';
+        jlState.orders = Array.isArray(parsed.orders) ? parsed.orders : [];
+        if (parsed.bunsPerJin) jlState.bunsPerJin = Number(parsed.bunsPerJin) || 10;
+      }
+    } catch {}
+
+    try {
+      const hist = localStorage.getItem(STORAGE_JL_HISTORY);
+      jlState.history = hist ? JSON.parse(hist) : [];
+      if (!Array.isArray(jlState.history)) jlState.history = [];
+    } catch {
+      jlState.history = [];
+    }
+    updateHeaderBadge();
+  }
+
+  function saveCatalog() {
+    try {
+      localStorage.setItem(STORAGE_JL_CATALOG, JSON.stringify(jlState.catalog));
+    } catch {}
+  }
+
+  function saveCurrent() {
+    try {
+      localStorage.setItem(
+        STORAGE_JL_CURRENT,
+        JSON.stringify({
+          rawText: jlState.rawText,
+          orders: jlState.orders,
+          bunsPerJin: jlState.bunsPerJin,
+        })
+      );
+    } catch {}
+    updateHeaderBadge();
+  }
+
+  function saveHistory() {
+    try {
+      localStorage.setItem(STORAGE_JL_HISTORY, JSON.stringify(jlState.history));
+    } catch {}
+  }
+
+  function updateHeaderBadge() {
+    const cnt = jlState.orders.length;
+    if (els.badge) {
+      els.badge.textContent = String(cnt);
+      els.badge.hidden = cnt === 0;
+    }
+  }
+
+  // ==================== 中文数字转阿拉伯数字 ====================
+  function chineseToNumber(str) {
+    if (!str) return NaN;
+    if (/^\d+(?:\.\d+)?$/.test(str)) return parseFloat(str);
+    if (str === '半打') return 6;
+    if (str === '一打') return 12;
+    const map = { 零: 0, 一: 1, 二: 2, 两: 2, 俩: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+    if (str === '十') return 10;
+    if (str.includes('十')) {
+      const [left, right] = str.split('十');
+      const tens = left ? (map[left] ?? 1) : 1;
+      const ones = right ? (map[right] ?? 0) : 0;
+      return tens * 10 + ones;
+    }
+    if (str.length === 1 && map[str] !== undefined) return map[str];
+    return NaN;
+  }
+
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  // ==================== 常见错别字/异体词自动兼容 & 智能简写生成 ====================
+  const HOMOPHONE_PAIRS = [
+    ['混沌', '馄饨'],
+    ['馄钝', '馄饨'],
+    ['麻署', '麻薯'],
+    ['耗油', '蚝油'],
+    ['提拉米酥', '提拉米苏'],
+    ['奶酪', '芝士'],
+    ['酸辣肉包', '酸菜辣包'],
+    ['酸辣包', '酸菜辣包'],
+    ['白馒头', '馒头'],
+  ];
+
+  // 常见饮食备注词（自动提取为醒目备注，而不是当成错乱商品）
+  const DIETARY_REMARK_RE = /(?:低糖|少糖|无糖|微辣|不辣|不要辣|多辣|不要葱|不放葱|免葱|少葱|不要香菜|不放香菜|切块|切片|分装|单装|分开装|早上拿|下午拿|明天拿|自提)/g;
+
+  function expandHomophones(term) {
+    const set = new Set([term]);
+    HOMOPHONE_PAIRS.forEach(([a, b]) => {
+      [...set].forEach((s) => {
+        if (s.includes(a)) set.add(s.replaceAll(a, b));
+        if (s.includes(b)) set.add(s.replaceAll(b, a));
+      });
+    });
+    return [...set];
+  }
+
+  function generateCandidateAliases(name) {
+    const out = new Set();
+    const baseVariants = expandHomophones(name);
+    baseVariants.forEach((v) => {
+      out.add(v);
+      // 1) 去掉中间的“肉”（玉米肉大馄饨 -> 玉米大馄饨）
+      if (/.+肉.+/.test(v)) {
+        out.add(v.replace('肉', ''));
+      }
+      // 2) 去掉开头的“鲜肉”（手工水饺：鲜肉荠菜 -> 荠菜，鲜肉白菜 -> 白菜，鲜肉香菇 -> 香菇，鲜肉酸菜 -> 酸菜）
+      const xianrouM = v.match(/^鲜肉([\u4e00-\u9fa5]{2,5})$/);
+      if (xianrouM) {
+        out.add(xianrouM[1]);
+      }
+      // 3) 牛肉胡萝卜 / 猪肉大葱 -> 牛肉 / 猪肉
+      const meatPrefixM = v.match(/^(牛肉|猪肉|羊肉|鸡肉)[\u4e00-\u9fa5]{2,5}$/);
+      if (meatPrefixM) {
+        out.add(meatPrefixM[1]);
+      }
+      // 4) 瑞士卷原味 / 瑞士卷巧克力味 / 瑞士卷伯爵红茶 -> 原味瑞士卷, 原味, 巧克力瑞士卷, 巧克力, 伯爵红茶瑞士卷, 伯爵红茶
+      const rollM = v.match(/^(瑞士卷|蛋糕卷|冰皮月饼|戚风蛋糕)([\u4e00-\u9fa5]{2,5}?)(?:味)?$/);
+      if (rollM) {
+        out.add(rollM[2]);
+        out.add(`${rollM[2]}${rollM[1]}`);
+      }
+      // 5) 茄子青椒包 -> 茄子包、茄子；圆白菜粉丝鸡蛋包 -> 粉丝鸡蛋包、粉丝鸡蛋
+      if (v.endsWith('包') && v.length >= 5) {
+        out.add(`${v.slice(0, 2)}包`);
+        out.add(v.slice(0, 2));
+        out.add(v.slice(-5));
+        out.add(v.slice(-5, -1));
+      }
+      // 6) 去掉尾部大类名词，提取口味前缀（非贪婪匹配）
+      const flavorMatch = v.match(
+        /^([\u4e00-\u9fa5]{2,4}?)(?:肉大馄饨|肉小馄饨|大馄饨|小馄饨|肉大混沌|肉小混沌|大混沌|小混沌|大葱包|肉包|辣包|奶酪冰皮月饼|冰皮月饼|软欧包|欧包|纸杯马芬蛋糕|戚风蛋糕|慕斯蛋糕|吐司|面包|蛋糕|月饼|馒头|包)$/
+      );
+      if (flavorMatch && flavorMatch[1].length >= 2) {
+        out.add(flavorMatch[1]);
+      }
+      // 7) 尾部核心品名（焦糖海盐太妃糖 -> 太妃糖，鲜肉小馄饨 -> 小馄饨，拇指生煎 -> 生煎）
+      if (v.length >= 4) {
+        out.add(v.slice(-3));
+      }
+      if (v.length >= 4 && /(?:生煎|月饼|蛋糕|吐司|曲奇|泡芙|蛋挞|凉皮|青团|粽子|花卷|馒头)$/.test(v)) {
+        out.add(v.slice(-2));
+      }
+    });
+    out.delete(name);
+    return [...out].filter((a) => a.length >= 2);
+  }
+
+  // ==================== 通用模糊匹配：把群友各种简称/漏字精准对齐到今日商品 ====================
+  function normalizeForFuzzy(str) {
+    let s = String(str || '').trim();
+    HOMOPHONE_PAIRS.forEach(([a, b]) => {
+      s = s.replaceAll(a, b);
+    });
+    return s;
+  }
+
+  function fuzzyMatchTodaySku(rawTerm, candidateSkus) {
+    const cleanTerm = normalizeForFuzzy(rawTerm).replace(/[的儿小大]/g, '');
+    if (cleanTerm.length < 2 || !candidateSkus || candidateSkus.length === 0) return null;
+
+    let bestSku = null;
+    let bestScore = 0;
+    let tie = false;
+
+    for (const sku of candidateSkus) {
+      const target = normalizeForFuzzy(sku.name);
+      // 计算字符重合度与子序列顺序分
+      let matchedChars = 0;
+      let seqPos = 0;
+      let inOrder = 0;
+      for (const ch of cleanTerm) {
+        if (target.includes(ch)) matchedChars += 1;
+        const foundAt = target.indexOf(ch, seqPos);
+        if (foundAt !== -1) {
+          inOrder += 1;
+          seqPos = foundAt + 1;
+        }
+      }
+      const coverage = matchedChars / cleanTerm.length;
+      const orderRatio = inOrder / cleanTerm.length;
+      // 要求至少 75% 字符在目标商品名中出现且至少匹配 2 个字
+      if (matchedChars >= 2 && coverage >= 0.75) {
+        const score = coverage * 10 + orderRatio * 5 + matchedChars * 0.5 - Math.abs(target.length - cleanTerm.length) * 0.05;
+        if (Math.abs(score - bestScore) < 0.01) {
+          tie = true;
+        } else if (score > bestScore) {
+          bestScore = score;
+          bestSku = sku;
+          tie = false;
+        }
+      }
+    }
+    return tie ? null : bestSku;
+  }
+
+  // ==================== 从接龙头部公告自动同步今日品名与单价 ====================
+  function syncCatalogPricesFromHeader(headerLines) {
+    let syncedCount = 0;
+    const todaySkus = [];
+    const priceNumPat = '(?:\\d+(?:\\.\\d+)?|[一二两三四五六七八九十]+)';
+    // 支持：
+    // 焦糖海盐太妃糖25一盒 / 拇指生煎12一份 / 鲜肉小混沌12一份 / 牛肉大葱包4.5 / 鲜肉包3元 / 白馒头一元 / 麻薯包10元4个 / 提拉米苏60/个
+    const headerPriceRe = new RegExp(
+      `^(?:\\d+[\\.、\\s]*)?([\\u4e00-\\u9fa5A-Za-z0-9]{1,15}[\\u4e00-\\u9fa5A-Za-z])(?:[（(][^）)]+[）)])?\\s*[:：]?\\s*(${priceNumPat})\\s*(?:(元|块)?\\s*(?:(?:/|每|一|\\d+)(个|份|盒|袋|斤|条|块|粒))|(元|块))?(?:[（(][^）)]+[）)])?[，,。；;\\s]*$`
+    );
+
+    // 兼容单行写多个价格（例如：“蛋黄6元一个，豆沙3元”）
+    const expandedHeaderLines = [];
+    for (const rawLine of headerLines) {
+      const trimmed = rawLine.trim();
+      if (!trimmed) continue;
+      const parts = trimmed.split(/[，,；;]+/).map((p) => p.trim()).filter(Boolean);
+      if (parts.length >= 2 && parts.every((p) => headerPriceRe.test(p))) {
+        expandedHeaderLines.push(...parts);
+      } else {
+        expandedHeaderLines.push(trimmed);
+      }
+    }
+
+    const parsedHeaderEntries = [];
+    const headerSkipRe = /^#?接龙|^@所有人|^由\s+.+发起接龙|准备接龙|直接接龙|参与接龙|可以接龙|美食如下|手工合面|食材新鲜|喜欢吃的亲/;
+
+    // 1) 优先解析带价格的菜单行
+    for (const rawLine of expandedHeaderLines) {
+      const line = rawLine.trim();
+      if (!line || headerSkipRe.test(line)) continue;
+      const m = line.match(headerPriceRe);
+      if (!m) continue;
+
+      const rawName = m[1].trim();
+      const priceStr = m[2].trim();
+      const unitFromPer = m[4] || '';
+      const hasCurrency = Boolean(m[3] || m[5] || unitFromPer || priceStr.includes('.'));
+      const priceVal = chineseToNumber(priceStr);
+      if (Number.isNaN(priceVal) || priceVal <= 0 || priceVal > 999) continue;
+
+      const existing = jlState.catalog.find(
+        (s) =>
+          s.name === rawName ||
+          expandHomophones(s.name).includes(rawName) ||
+          (s.aliases || []).includes(rawName)
+      );
+      if (!existing && !hasCurrency) continue;
+
+      parsedHeaderEntries.push({
+        rawName,
+        priceVal,
+        unit: unitFromPer || (existing ? existing.unit : '个') || '个',
+        existing,
+      });
+    }
+
+    // 2) 如果头部没有竖排带价菜单，检查是否为「无价格竖排品名清单」（如手工水饺：鲜肉荠菜 / 鲜肉白菜 / 西葫芦鸡蛋）
+    if (parsedHeaderEntries.length === 0) {
+      const bareItemLines = [];
+      for (const rawLine of headerLines) {
+        const line = rawLine.trim().replace(/[，,。；;]+$/g, '');
+        if (!line || headerSkipRe.test(line)) continue;
+        // 2~8 个纯汉字短行，且不含“明天/亲们/欢迎/吃”等公告语
+        if (
+          /^[\u4e00-\u9fa5]{2,8}$/.test(line) &&
+          !/(?:明天|今天|周[一二三四五六日天]|亲们|喜欢|好吃|接龙|预定|手工|食材|冰箱|冷冻)/.test(line)
+        ) {
+          bareItemLines.push(line);
+        }
+      }
+      if (bareItemLines.length >= 2) {
+        const headerJoined = headerLines.join(' ');
+        const defaultUnit = /水饺|饺子|曲奇|蛋黄酥|瑞士卷|太妃糖/.test(headerJoined) ? '盒' : '份';
+        bareItemLines.forEach((rawName) => {
+          const existing = jlState.catalog.find((s) => s.name === rawName);
+          parsedHeaderEntries.push({
+            rawName,
+            priceVal: existing ? existing.price : 0,
+            unit: existing ? existing.unit : defaultUnit,
+            existing,
+          });
+        });
+      }
+    }
+
+    // 3) 如果仍然为空，检查是否为「单品文案接龙」（如：明天周二做好吃的牛肉酱，...，30元一瓶）
+    let singleFeaturedSku = null;
+    if (parsedHeaderEntries.length === 0 && headerLines.length > 0) {
+      const prose = headerLines.join(' ');
+      const prodM = prose.match(/(?:做好吃的|做纯手工|做手工|做好吃|做)([\u4e00-\u9fa5]{2,8}?)(?:[，,。！!了\s]|$)/);
+      const priceM = prose.match(/(\d+(?:\.\d+)?)\s*(?:元|块)\s*(?:一|每|\/)?(瓶|罐|盒|份|个|袋|斤|条)/);
+      if (prodM) {
+        const rawName = prodM[1].trim();
+        const priceVal = priceM ? parseFloat(priceM[1]) : 0;
+        const unit = priceM ? priceM[2] : '份';
+        const existing = jlState.catalog.find((s) => s.name === rawName);
+        parsedHeaderEntries.push({
+          rawName,
+          priceVal: priceVal || (existing ? existing.price : 0),
+          unit,
+          existing,
+        });
+      }
+    }
+
+    // 统计今日菜单中候选简写的出现次数：只在今日菜单中“无歧义唯一指向某商品”的简写才自动加入！
+    const aliasOwnerCounts = new Map();
+    const candidateMap = new Map();
+    parsedHeaderEntries.forEach((entry) => {
+      const cands = generateCandidateAliases(entry.rawName);
+      candidateMap.set(entry.rawName, cands);
+      cands.forEach((c) => {
+        aliasOwnerCounts.set(c, (aliasOwnerCounts.get(c) || 0) + 1);
+      });
+    });
+
+    parsedHeaderEntries.forEach((entry, idx) => {
+      const uniqueAutoAliases = (candidateMap.get(entry.rawName) || []).filter(
+        (c) => aliasOwnerCounts.get(c) === 1
+      );
+      // 同时确保同音字变体（如 鲜肉小混沌 -> 鲜肉小馄饨）始终加入
+      const homoAliases = expandHomophones(entry.rawName).filter((h) => h !== entry.rawName);
+      const mergedAuto = [...new Set([...homoAliases, ...uniqueAutoAliases])];
+
+      if (entry.existing) {
+        let changed = false;
+        if (entry.existing.price !== entry.priceVal) {
+          entry.existing.price = entry.priceVal;
+          changed = true;
+        }
+        if (entry.unit && entry.existing.unit !== entry.unit) {
+          entry.existing.unit = entry.unit;
+          changed = true;
+        }
+        const curAliases = new Set(entry.existing.aliases || []);
+        mergedAuto.forEach((a) => {
+          if (a !== entry.existing.name && !curAliases.has(a)) {
+            curAliases.add(a);
+            changed = true;
+          }
+        });
+        entry.existing.aliases = [...curAliases];
+        if (changed) syncedCount += 1;
+        todaySkus.push(entry.existing);
+      } else {
+        const kind = /馒头/.test(entry.rawName)
+          ? 'mantou'
+          : /包|素三鲜|酸菜/.test(entry.rawName)
+            ? 'baozi'
+            : 'other';
+        const newSku = {
+          id: `sku-${Date.now()}-${idx}`,
+          name: entry.rawName,
+          price: entry.priceVal,
+          unit: entry.unit,
+          kind,
+          aliases: mergedAuto,
+        };
+        jlState.catalog.push(newSku);
+        todaySkus.push(newSku);
+        syncedCount += 1;
+      }
+    });
+
+    if (syncedCount > 0) {
+      saveCatalog();
+    }
+    return { syncedCount, todaySkus };
+  }
+
+  // ==================== 核心：智能微信 #接龙 解析引擎 ====================
+  function parseJielongText(raw) {
+    const lines = raw
+      .replace(/\r\n/g, '\n')
+      .replace(/[\xa0\u2005\u2006\u3000]/g, ' ')
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    // 关键：找到第一条带编号的接龙行（如 "1. xxx"），它之前全部是「开团公告 / 价目表」，绝不误算成订单！
+    const numberedLineRe = /^(\d{1,3})\s*[\.、\)）]\s*(.+)$/;
+    const firstOrderIdx = lines.findIndex((l) => numberedLineRe.test(l));
+
+    let headerLines = [];
+    let rawOrderLines = lines;
+    if (firstOrderIdx !== -1) {
+      headerLines = lines.slice(0, firstOrderIdx);
+      rawOrderLines = lines.slice(firstOrderIdx);
+    }
+
+    // 合并「单条接龙跨多行」的情况（例：1. 笑看人生 肉松卷4个，\n 原味瑞士卷一盒，巧克力一盒，）
+    const orderLines = [];
+    if (firstOrderIdx !== -1) {
+      for (const l of rawOrderLines) {
+        if (numberedLineRe.test(l)) {
+          orderLines.push(l);
+        } else if (
+          orderLines.length > 0 &&
+          !/^#?接龙|^@所有人|^由\s+.+发起接龙/.test(l)
+        ) {
+          orderLines[orderLines.length - 1] += ' ' + l;
+        }
+      }
+    } else {
+      orderLines.push(...rawOrderLines);
+    }
+
+    // 自动从头部价目表同步今日最新品名、单价、单位与无歧义简写
+    const { syncedCount: syncedPrices, todaySkus } = syncCatalogPricesFromHeader(headerLines);
+
+    // 关键隔离：如果接龙头部明确列出了今日菜单，仅在今日菜单内匹配，彻底杜绝跨天商品串台（如水饺日不误匹配昨天的鲜肉包/牛肉大葱包）！
+    const activeCatalog = todaySkus.length > 0 ? todaySkus : jlState.catalog;
+
+    const aliasEntries = [];
+    const seenTerms = new Set();
+    activeCatalog.forEach((sku) => {
+      const terms = [sku.name, ...(sku.aliases || [])]
+        .flatMap((t) => expandHomophones(t.trim()))
+        .filter(Boolean);
+      terms.forEach((term) => {
+        if (!seenTerms.has(term)) {
+          seenTerms.add(term);
+          aliasEntries.push({ term, sku });
+        }
+      });
+    });
+    // 最长优先匹配（避免“鲜肉小馄饨”被拆成“鲜肉”）
+    aliasEntries.sort((a, b) => b.term.length - a.term.length);
+
+    const aliasAlt = aliasEntries.map((e) => escapeRegex(e.term)).join('|');
+    const numPat = '(?:\\d+(?:\\.\\d+)?|半打|一打|[一二两俩兩三四五六七八九]?十[一二三四五六七八九]?|[一二两俩兩三四五六七八九])';
+    const unitPat = '(?:个|份|盒|袋|斤|块|粒|条|只|根|笼|抽|组|瓶|罐)?';
+
+    // 预处理 “A和B各一份” / “A、B、C各2个” 句式，自动展开为 “A一份 B一份”
+    const sharedEachRegex = aliasAlt
+      ? new RegExp(
+          `((?:${aliasAlt})(?:\\s*(?:和|与|跟|、|，|,|\\+|＋)\\s*(?:${aliasAlt}))+)\\s*各(?:来|要)?\\s*(${numPat})\\s*(${unitPat})`,
+          'g'
+        )
+      : null;
+
+    const itemRegex = aliasAlt
+      ? new RegExp(
+          `(${aliasAlt})\\s*[:：×xX*]?\\s*(${numPat})\\s*${unitPat}|(${numPat})\\s*(?:个|份|盒|袋|斤|块|粒|条|只|根|瓶|罐)\\s*(${aliasAlt})`,
+          'g'
+        )
+      : null;
+
+    const orders = [];
+    let autoSeq = 0;
+
+    // 兜底：识别 “未知商品名 + 数量 + 明确单位” 或 “数量 + 明确单位 + 未知商品名”
+    const genericItemRegex = new RegExp(
+      `([\\u4e00-\\u9fa5]{2,8})\\s*[:：×xX*]?\\s*(${numPat})\\s*(个|份|盒|袋|斤|块|粒|条|只|根|笼|瓶|罐)|(${numPat})\\s*(个|份|盒|袋|斤|块|粒|条|只|根|笼|瓶|罐)\\s*([\\u4e00-\\u9fa5]{2,8})`,
+      'g'
+    );
+    // 单品接龙兜底（如：1. 笑看人生 3瓶 / 2. Grace 2瓶）
+    const bareQtyUnitRegex = new RegExp(
+      `(?:^|\\s)(${numPat})\\s*(瓶|罐|盒|份|个|袋|斤|条|块)(?:\\s|$|[，,。！!])`
+    );
+    const allEachRegex = new RegExp(
+      `(?:每样|全都要|全部|每种|每款|所有|都|各)(?:都|来|要)?(?:各)?(?:来|要)?\\s*(${numPat})\\s*(${unitPat})`
+    );
+    const sameAsPrevRegex = /(?:同上|跟楼上一样|和楼上一样|楼上一样|跟上面一样|\+1|加1|加一)/;
+
+    for (const line of orderLines) {
+      if (
+        /^#?接龙/.test(line) ||
+        /^@所有人/.test(line) ||
+        /^由\s+.+发起接龙/.test(line) ||
+        /准备接龙了|直接接龙|接龙格式|参与接龙/.test(line)
+      ) {
+        continue;
+      }
+
+      let seq = '';
+      let body = line;
+      const seqMatch = line.match(numberedLineRe);
+      if (seqMatch) {
+        seq = seqMatch[1];
+        body = seqMatch[2].trim();
+      } else if (firstOrderIdx !== -1) {
+        continue;
+      } else {
+        if (/(?:元|块|一[个份盒袋斤])\s*[，,。]?$/.test(line)) continue;
+        if (!itemRegex) continue;
+        itemRegex.lastIndex = 0;
+        if (!itemRegex.test(body)) continue;
+      }
+
+      // 展开 “荠菜和香菇各一份” -> “荠菜一份 香菇一份”
+      const expandedBody = sharedEachRegex
+        ? body.replace(sharedEachRegex, (_, namesGroup, qtyStr, unitStr) => {
+            const parts = namesGroup
+              .split(/\s*(?:和|与|跟|、|，|,|\+|＋)\s*/)
+              .map((p) => p.trim())
+              .filter(Boolean);
+            return parts.map((p) => `${p}${qtyStr}${unitStr || ''}`).join(' ');
+          })
+        : body;
+
+      autoSeq += 1;
+      const effectiveSeq = seq || String(autoSeq);
+
+      const matchedItemsMap = new Map();
+      const matchedSpans = [];
+      let firstMatchIndex = expandedBody.length;
+      let autoNote = '';
+
+      function addSkuItem(sku, qty) {
+        if (!matchedItemsMap.has(sku.id)) {
+          matchedItemsMap.set(sku.id, {
+            skuId: sku.id,
+            name: sku.name,
+            qty,
+            price: Number(sku.price) || 0,
+            unit: sku.unit || '个',
+          });
+        } else {
+          matchedItemsMap.get(sku.id).qty += qty;
+        }
+      }
+
+      // 1) 精确 + 同音 + 自动简写匹配
+      if (itemRegex) {
+        itemRegex.lastIndex = 0;
+        let m;
+        while ((m = itemRegex.exec(expandedBody)) !== null) {
+          const term = m[1] || m[4];
+          const qtyStr = m[2] || m[3];
+          const qty = chineseToNumber(qtyStr);
+          if (!term || Number.isNaN(qty) || qty <= 0) continue;
+
+          if (m.index < firstMatchIndex) firstMatchIndex = m.index;
+          matchedSpans.push([m.index, m.index + m[0].length]);
+
+          const entry = aliasEntries.find((e) => e.term === term);
+          if (entry) addSkuItem(entry.sku, qty);
+        }
+      }
+
+      // 2) 单品接龙优先兜底（如：牛肉酱接龙里顾客只写 “1. 笑看人生 3瓶” / “2. Grace 2瓶”，防止把中文昵称误当成新品名！）
+      if (matchedItemsMap.size === 0 && todaySkus.length === 1) {
+        const bareM = expandedBody.match(bareQtyUnitRegex);
+        if (bareM) {
+          const qty = chineseToNumber(bareM[1]);
+          if (!Number.isNaN(qty) && qty > 0) {
+            const absStart = bareM.index + (bareM[0].startsWith(' ') ? 1 : 0);
+            if (absStart < firstMatchIndex) firstMatchIndex = absStart;
+            matchedSpans.push([bareM.index, bareM.index + bareM[0].length]);
+            addSkuItem(todaySkus[0], qty);
+          }
+        }
+      }
+
+      // 计算尚未匹配到的残余区间，做两级智能兜底（模糊匹配今日商品 / 自动捕获未知新品）
+      function getResidualSegments() {
+        const segs = [];
+        const sortedSpans = [...matchedSpans].sort((a, b) => a[0] - b[0]);
+        let cursor = 0;
+        sortedSpans.forEach(([s, e]) => {
+          if (s > cursor) segs.push({ start: cursor, text: expandedBody.slice(cursor, s) });
+          cursor = Math.max(cursor, e);
+        });
+        if (cursor < expandedBody.length) {
+          segs.push({ start: cursor, text: expandedBody.slice(cursor) });
+        }
+        return segs;
+      }
+
+      // 3) 模糊匹配今日菜单 + 兜底捕获带明确单位的未知新品（例如“奥利奥冰皮2个”“蛋糕卷两盒”）
+      const fuzzyTargets = todaySkus.length > 0 ? todaySkus : jlState.catalog;
+      const residualSegs = getResidualSegments();
+      residualSegs.forEach((seg) => {
+        genericItemRegex.lastIndex = 0;
+        let gm;
+        while ((gm = genericItemRegex.exec(seg.text)) !== null) {
+          const candName = (gm[1] || gm[6] || '').trim();
+          const qtyStr = gm[2] || gm[4];
+          const unitStr = gm[3] || gm[5] || '个';
+          const qty = chineseToNumber(qtyStr);
+          if (!candName || Number.isNaN(qty) || qty <= 0) continue;
+          if (/^(?:每样|全部|每种|每款|所有|今天|明天|一共|总共|不要|少放|多放)/.test(candName)) continue;
+
+          const absStart = seg.start + gm.index;
+          const absEnd = absStart + gm[0].length;
+          if (absStart < firstMatchIndex) firstMatchIndex = absStart;
+          matchedSpans.push([absStart, absEnd]);
+
+          const fuzzySku = fuzzyMatchTodaySku(candName, fuzzyTargets);
+          if (fuzzySku) {
+            addSkuItem(fuzzySku, qty);
+          } else {
+            // 未知新品也自动统计，不丢数量！
+            let unknownSku = jlState.catalog.find((s) => s.name === candName);
+            if (!unknownSku) {
+              unknownSku = {
+                id: `sku-unk-${candName}`,
+                name: candName,
+                price: 0,
+                unit: unitStr,
+                kind: 'other',
+                aliases: [],
+              };
+            }
+            addSkuItem(unknownSku, qty);
+            autoNote = autoNote ? `${autoNote}；新商品「${candName}」暂按0元计` : `新商品「${candName}」暂按0元计，可补单价`;
+          }
+        }
+      });
+
+      // 4) 特殊口语句式兜底：“每样各一份 / 全都要2个”
+      if (matchedItemsMap.size === 0 && todaySkus.length > 0) {
+        const allM = expandedBody.match(allEachRegex);
+        if (allM) {
+          const qty = chineseToNumber(allM[1]);
+          if (!Number.isNaN(qty) && qty > 0) {
+            if (allM.index < firstMatchIndex) firstMatchIndex = allM.index;
+            matchedSpans.push([allM.index, allM.index + allM[0].length]);
+            todaySkus.forEach((sku) => addSkuItem(sku, qty));
+          }
+        }
+      }
+
+      // 5) 特殊口语句式兜底：“同上 / 跟楼上一样 / +1”
+      if (matchedItemsMap.size === 0 && orders.length > 0) {
+        const sameM = expandedBody.match(sameAsPrevRegex);
+        if (sameM) {
+          const prevOrder = orders[orders.length - 1];
+          if (prevOrder && prevOrder.items.length > 0) {
+            if (sameM.index < firstMatchIndex) firstMatchIndex = sameM.index;
+            matchedSpans.push([sameM.index, sameM.index + sameM[0].length]);
+            prevOrder.items.forEach((it) => {
+              matchedItemsMap.set(it.skuId, { ...it });
+            });
+            autoNote = `按「同上」已复制第 ${prevOrder.seq} 位订单，请核对`;
+          }
+        }
+      }
+
+      // 顾客姓名 = 第一个匹配到的商品之前的文本
+      let customer = expandedBody
+        .slice(0, firstMatchIndex)
+        .replace(/[\s,，:：\-—]+$/g, '')
+        .trim();
+      if (!customer) {
+        customer = `接龙第 ${effectiveSeq} 位`;
+      }
+
+      // 检查第一个商品之后是否还有未识别的残余内容（同时自动识别“低糖/不要葱/微辣”等口味备注！）
+      let tailText = expandedBody.slice(firstMatchIndex);
+      let dietaryRemarks = [];
+      if (matchedSpans.length > 0) {
+        const sortedSpans = [...matchedSpans].sort((a, b) => a[0] - b[0]);
+        let residual = '';
+        let cursor = firstMatchIndex;
+        sortedSpans.forEach(([s, e]) => {
+          if (s > cursor) residual += expandedBody.slice(cursor, s) + ' ';
+          cursor = Math.max(cursor, e);
+        });
+        if (cursor < expandedBody.length) residual += expandedBody.slice(cursor);
+        const remarkHits = residual.match(DIETARY_REMARK_RE);
+        if (remarkHits) {
+          dietaryRemarks = [...new Set(remarkHits)];
+          residual = residual.replace(DIETARY_REMARK_RE, ' ');
+        }
+        tailText = residual.replace(/[\s,，、。.;；!！+＋和与各要来再个份盒袋瓶罐]+/g, '').trim();
+      }
+
+      const items = [...matchedItemsMap.values()];
+      const remarkStr = dietaryRemarks.length > 0 ? `口味备注：${dietaryRemarks.join('、')}` : '';
+      const finalNote = [remarkStr, autoNote, tailText].filter(Boolean).join(' · ');
+      // 纯口味备注（如“低糖”）不算错误，但仍会在打包卡上醒目显示！
+      const needsReview = items.length === 0 || tailText.length > 0 || Boolean(autoNote);
+
+      orders.push({
+        id: `ord-${Date.now()}-${autoSeq}`,
+        seq: effectiveSeq,
+        customer,
+        rawLine: line,
+        items,
+        packed: false,
+        paid: false,
+        needsReview,
+        note: finalNote,
+        dietaryRemark: remarkStr,
+      });
+    }
+
+    return { orders, syncedPrices };
+  }
+
+  function calcOrderTotal(order) {
+    return order.items.reduce((sum, item) => sum + (Number(item.qty) || 0) * (Number(item.price) || 0), 0);
+  }
+
+  function calcSummaryStats() {
+    const totalsMap = new Map();
+    let totalQty = 0;
+    let totalRevenue = 0;
+    let paidRevenue = 0;
+    let packedCount = 0;
+    let paidCount = 0;
+    let reviewCount = 0;
+    let baoziTotal = 0;
+    let mantouTotal = 0;
+
+    jlState.orders.forEach((ord) => {
+      const ordRev = calcOrderTotal(ord);
+      totalRevenue += ordRev;
+      if (ord.packed) packedCount += 1;
+      if (ord.paid) {
+        paidCount += 1;
+        paidRevenue += ordRev;
+      }
+      if (ord.needsReview) reviewCount += 1;
+
+      ord.items.forEach((it) => {
+        totalQty += it.qty;
+        const sku = jlState.catalog.find((s) => s.id === it.skuId);
+        const kind = sku ? sku.kind : 'other';
+        if (kind === 'baozi') baoziTotal += it.qty;
+        else if (kind === 'mantou') mantouTotal += it.qty;
+
+        if (!totalsMap.has(it.skuId)) {
+          totalsMap.set(it.skuId, {
+            skuId: it.skuId,
+            name: it.name,
+            qty: it.qty,
+            unit: it.unit || '个',
+            price: it.price,
+            revenue: it.qty * it.price,
+          });
+        } else {
+          const t = totalsMap.get(it.skuId);
+          t.qty += it.qty;
+          t.revenue += it.qty * it.price;
+        }
+      });
+    });
+
+    return {
+      totals: [...totalsMap.values()].sort((a, b) => b.qty - a.qty),
+      orderCount: jlState.orders.length,
+      totalQty,
+      totalRevenue,
+      paidRevenue,
+      unpaidRevenue: Math.max(0, totalRevenue - paidRevenue),
+      packedCount,
+      paidCount,
+      reviewCount,
+      baoziTotal,
+      mantouTotal,
+    };
+  }
+
+  // ==================== 渲染 4 个标签页 ====================
+  function setTab(tabName) {
+    jlState.activeTab = tabName;
+    els.tabs.querySelectorAll('.jl-tab').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.jlTab === tabName);
+    });
+    renderTabContent();
+  }
+
+  function renderParseTab() {
+    const skuCards = jlState.catalog
+      .map(
+        (sku) => `
+        <div class="jl-sku-card">
+          <div class="jl-sku-top">
+            <span class="jl-sku-name">${esc(sku.name)}</span>
+            <div>
+              <span class="jl-sku-price">¥${fmtMoney(sku.price)}/${esc(sku.unit || '个')}</span>
+              <button type="button" class="text-action-btn" data-del-sku="${esc(sku.id)}" title="删除此商品">删</button>
+            </div>
+          </div>
+          <div class="jl-sku-aliases">可自动识别简写：${esc((sku.aliases || []).join('、') || '无（仅匹配全称）')}</div>
+        </div>
+      `
+      )
+      .join('');
+
+    // 从用户已有的 66 道带定价菜谱中提供一键加入下拉
+    const pricedRecipes = (window.INITIAL_RECIPES || []).filter((r) => r.priceTag);
+    const recipeOptions = pricedRecipes
+      .map((r) => `<option value="${esc(r.id)}">${esc(r.title)} (${esc(r.priceTag)})</option>`)
+      .join('');
+
+    els.content.innerHTML = `
+      <div class="jl-section">
+        <div class="jl-section-head">
+          <h3 class="jl-section-title">1. 今日售卖商品 &amp; 简写别名（已自动记住）</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="jlImportRecipeSelect" style="height:34px;border:1px solid var(--border-strong);border-radius:8px;padding:0 8px;font-size:12.5px;max-width:210px;">
+              <option value="">+ 从66道菜谱快速引入...</option>
+              ${recipeOptions}
+            </select>
+            <button type="button" class="text-action-btn" id="jlResetCatalogBtn">恢复默认包子商品</button>
+          </div>
+        </div>
+        <div class="jl-catalog-grid">${skuCards}</div>
+        <form id="jlAddSkuForm" class="jl-sku-form">
+          <input type="text" id="jlNewSkuName" placeholder="商品全称（如：蛋黄酥）" required />
+          <input type="number" id="jlNewSkuPrice" placeholder="单价(元)" step="0.5" min="0" required />
+          <input type="text" id="jlNewSkuAliases" placeholder="群友常写简写（空格隔开，如：肉松 豆沙）" />
+          <button type="submit" class="btn btn-outline" style="height:36px;">+ 添加商品</button>
+        </form>
+      </div>
+
+      <div class="jl-section">
+        <div class="jl-section-head">
+          <h3 class="jl-section-title">2. 粘贴微信群 #接龙 原文</h3>
+          <button type="button" class="text-action-btn" id="jlFillSampleBtn">一键填入截图示例体验</button>
+        </div>
+        <textarea id="jlPasteArea" class="jl-paste-area" placeholder="在微信群里长按整条 #接龙 点击「复制」，直接粘贴到这里即可...&#10;&#10;支持识别：鲜肉10、牛肉四个酸菜辣包两个、鲜肉包4素三鲜4 等各种口语写法！">${esc(jlState.rawText)}</textarea>
+        <div class="jl-action-bar">
+          <button type="button" class="btn btn-outline" id="jlClearPasteBtn">清空内容</button>
+          <button type="button" class="btn btn-primary" id="jlRunParseBtn">⚡ 一键智能解析并统计</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSummaryTab() {
+    if (jlState.orders.length === 0) {
+      els.content.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-illustration">📋</div>
+          <h3>还没有解析接龙数据</h3>
+          <p>请先在「① 粘贴接龙」粘贴微信群接龙内容，或点一键体验示例。</p>
+          <button type="button" class="btn btn-primary" data-go-tab="parse">去粘贴微信接龙</button>
+        </div>
+      `;
+      return;
+    }
+
+    const s = calcSummaryStats();
+    const prodCards = s.totals
+      .map(
+        (t) => `
+        <div class="jl-prod-card">
+          <span class="jl-prod-name">${esc(t.name)}</span>
+          <span class="jl-prod-qty">${t.qty} <small style="font-size:14px;font-weight:500;">${esc(t.unit)}</small></span>
+          <span class="jl-prod-sub">单价 ¥${fmtMoney(t.price)} · 小计 ¥${fmtMoney(t.revenue)}</span>
+        </div>
+      `
+      )
+      .join('');
+
+    // 根据用户原笔记《包子面》一斤面(500g)：6g酵母、13g白糖、3g泡打粉、275g水
+    // 根据用户原笔记《白面馒头》5个：300g面粉、140g水、3g酵母、15g糖
+    const baoziJin = s.baoziTotal > 0 ? s.baoziTotal / Math.max(1, jlState.bunsPerJin) : 0;
+    const mantouBatches = s.mantouTotal > 0 ? s.mantouTotal / 5 : 0;
+
+    let doughHtml = '';
+    if (s.baoziTotal > 0 || s.mantouTotal > 0) {
+      doughHtml = `
+        <div class="jl-section">
+          <div class="jl-section-head">
+            <h3 class="jl-section-title">🥟 智能反推明天和面备料（按您原笔记《包子面 / 馒头》比例）</h3>
+          </div>
+          <div class="jl-dough-box">
+            ${
+              s.baoziTotal > 0
+                ? `
+              <div class="jl-dough-controls">
+                <span>今日包子总数 <strong>${s.baoziTotal} 个</strong>，按每斤面粉包</span>
+                <input type="number" id="jlBunsPerJinInput" value="${jlState.bunsPerJin}" min="4" max="30" />
+                <span>个计算：</span>
+              </div>
+              <div class="jl-dough-pills">
+                <span class="jl-dough-pill">面粉：${(baoziJin).toFixed(1)} 斤（${Math.round(baoziJin * 500)} 克）</span>
+                <span class="jl-dough-pill">温水：${Math.round(baoziJin * 275)} 克</span>
+                <span class="jl-dough-pill">酵母：${Math.round(baoziJin * 6)} 克</span>
+                <span class="jl-dough-pill">白糖：${Math.round(baoziJin * 13)} 克</span>
+                <span class="jl-dough-pill">泡打粉：${Math.round(baoziJin * 3)} 克</span>
+              </div>
+            `
+                : ''
+            }
+            ${
+              s.mantouTotal > 0
+                ? `
+              <div class="jl-dough-controls" style="margin-top:6px;">
+                <span>今日白馒头总数 <strong>${s.mantouTotal} 个</strong>（按 300g 面粉做 5 个算）：</span>
+              </div>
+              <div class="jl-dough-pills">
+                <span class="jl-dough-pill">面粉：${Math.round(mantouBatches * 300)} 克</span>
+                <span class="jl-dough-pill">水：${Math.round(mantouBatches * 140)} 克</span>
+                <span class="jl-dough-pill">酵母：${(mantouBatches * 3).toFixed(1)} 克</span>
+                <span class="jl-dough-pill">白糖：${Math.round(mantouBatches * 15)} 克</span>
+              </div>
+            `
+                : ''
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    els.content.innerHTML = `
+      <div class="jl-kpi-row">
+        <div class="jl-kpi-card">
+          <span class="jl-kpi-label">接龙总人数</span>
+          <span class="jl-kpi-val">${s.orderCount} 单</span>
+        </div>
+        <div class="jl-kpi-card">
+          <span class="jl-kpi-label">制作总件数</span>
+          <span class="jl-kpi-val accent">${s.totalQty} 个/份</span>
+        </div>
+        <div class="jl-kpi-card">
+          <span class="jl-kpi-label">预估总营业额</span>
+          <span class="jl-kpi-val accent">¥${fmtMoney(s.totalRevenue)}</span>
+        </div>
+        <div class="jl-kpi-card">
+          <span class="jl-kpi-label">待人工核对行</span>
+          <span class="jl-kpi-val ${s.reviewCount > 0 ? 'accent' : 'herb'}">${s.reviewCount} 条</span>
+        </div>
+      </div>
+
+      <div class="jl-section">
+        <div class="jl-section-head">
+          <h3 class="jl-section-title">🔥 明日生产总数汇总</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="jlCopyCheckBroadcastBtn">复制群内核对播报</button>
+            <button type="button" class="btn btn-primary" data-go-tab="packing">去逐人打包收款 →</button>
+          </div>
+        </div>
+        <div class="jl-prod-grid">${prodCards}</div>
+      </div>
+
+      ${doughHtml}
+    `;
+  }
+
+  function renderPackingTab() {
+    if (jlState.orders.length === 0) {
+      els.content.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-illustration">📦</div>
+          <h3>还没有待打包的订单</h3>
+          <p>先去「① 粘贴接龙」解析微信群接龙，这里就会自动生成每人一张大字打包收款卡。</p>
+          <button type="button" class="btn btn-primary" data-go-tab="parse">去粘贴微信接龙</button>
+        </div>
+      `;
+      return;
+    }
+
+    const s = calcSummaryStats();
+    const list = jlState.orders.filter((o) => {
+      if (jlState.packingFilter === 'unpacked') return !o.packed;
+      if (jlState.packingFilter === 'unpaid') return !o.paid;
+      if (jlState.packingFilter === 'review') return o.needsReview;
+      return true;
+    });
+
+    const cardsHtml = list
+      .map((ord) => {
+        const amt = calcOrderTotal(ord);
+        const allDone = ord.packed && ord.paid;
+        const itemsHtml =
+          ord.items.length > 0
+            ? ord.items
+                .map(
+                  (it, idx) => `
+                <span class="jl-item-chip">
+                  <span>${esc(it.name)}</span>
+                  <button type="button" class="jl-mini-step" data-ord-qty="${esc(ord.id)}" data-idx="${idx}" data-delta="-1" aria-label="减1">−</button>
+                  <strong style="color:var(--accent);">×${it.qty}</strong>
+                  <button type="button" class="jl-mini-step" data-ord-qty="${esc(ord.id)}" data-idx="${idx}" data-delta="1" aria-label="加1">+</button>
+                </span>
+              `
+                )
+                .join('')
+            : '<span class="jl-review-warn">未自动匹配到预设商品，请核对原文或补加商品</span>';
+
+        const skuSelectOptions = jlState.catalog
+          .map((s) => `<option value="${esc(s.id)}">+ 补加 ${esc(s.name)} (¥${fmtMoney(s.price)})</option>`)
+          .join('');
+
+        return `
+          <article class="jl-order-card ${allDone ? 'all-done' : ''} ${ord.needsReview ? 'needs-review' : ''}" data-order-card="${esc(ord.id)}">
+            <div class="jl-order-head">
+              <div class="jl-order-who">
+                <span class="jl-seq-badge">#${esc(ord.seq)}</span>
+                <span>${esc(ord.customer)}</span>
+              </div>
+              <span class="jl-order-amount">应收 ¥${fmtMoney(amt)}</span>
+            </div>
+            <div class="jl-order-items">
+              ${itemsHtml}
+              <select class="jl-quick-add-select" data-ord-add-sku="${esc(ord.id)}" aria-label="给该顾客补加商品" style="height:32px;border:1px dashed var(--border-strong);border-radius:8px;padding:0 8px;font-size:12.5px;background:#fff;color:var(--ink-secondary);">
+                <option value="">+ 补加商品</option>
+                ${skuSelectOptions}
+              </select>
+            </div>
+            ${
+              ord.dietaryRemark
+                ? `<div style="font-size:13px;font-weight:700;color:#2f573c;background:var(--herb-soft);padding:5px 10px;border-radius:6px;">📝 ${esc(ord.dietaryRemark)}</div>`
+                : ''
+            }
+            ${
+              ord.needsReview
+                ? `<div class="jl-review-warn">⚠ 提醒：${esc(ord.note || ord.rawLine)} <button type="button" class="text-action-btn" data-dismiss-review="${esc(ord.id)}">我已核对无误</button></div>`
+                : ''
+            }
+            <div class="jl-order-raw">原接龙：${esc(ord.rawLine)}</div>
+            <div class="jl-order-checks">
+              <button type="button" class="jl-check-btn ${ord.packed ? 'packed' : ''}" data-toggle-packed="${esc(ord.id)}">
+                ${ord.packed ? '✓ 已装袋打包' : '📦 标记已装袋'}
+              </button>
+              <button type="button" class="jl-check-btn ${ord.paid ? 'paid' : ''}" data-toggle-paid="${esc(ord.id)}">
+                ${ord.paid ? '✓ 已收款 ¥' + fmtMoney(amt) : '💰 标记已收款'}
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    els.content.innerHTML = `
+      <div class="jl-kpi-row">
+        <div class="jl-kpi-card">
+          <span class="jl-kpi-label">已装袋进度</span>
+          <span class="jl-kpi-val herb">${s.packedCount} / ${s.orderCount}</span>
+        </div>
+        <div class="jl-kpi-card">
+          <span class="jl-kpi-label">已收款人数</span>
+          <span class="jl-kpi-val herb">${s.paidCount} / ${s.orderCount}</span>
+        </div>
+        <div class="jl-kpi-card">
+          <span class="jl-kpi-label">实收金额</span>
+          <span class="jl-kpi-val herb">¥${fmtMoney(s.paidRevenue)}</span>
+        </div>
+        <div class="jl-kpi-card">
+          <span class="jl-kpi-label">待收尾款</span>
+          <span class="jl-kpi-val accent">¥${fmtMoney(s.unpaidRevenue)}</span>
+        </div>
+      </div>
+
+      <div class="jl-filter-row">
+        <button type="button" class="chip-btn" data-pack-filter="all" aria-pressed="${jlState.packingFilter === 'all'}">全部 (${s.orderCount})</button>
+        <button type="button" class="chip-btn" data-pack-filter="unpacked" aria-pressed="${jlState.packingFilter === 'unpacked'}">未装袋 (${s.orderCount - s.packedCount})</button>
+        <button type="button" class="chip-btn" data-pack-filter="unpaid" aria-pressed="${jlState.packingFilter === 'unpaid'}">未收款 (${s.orderCount - s.paidCount})</button>
+        ${s.reviewCount > 0 ? `<button type="button" class="chip-btn" data-pack-filter="review" aria-pressed="${jlState.packingFilter === 'review'}">⚠ 待核对 (${s.reviewCount})</button>` : ''}
+      </div>
+
+      <div class="jl-orders-list">
+        ${cardsHtml || '<p class="metric-label" style="text-align:center;padding:24px;">该筛选下没有订单啦！</p>'}
+      </div>
+
+      <div class="jl-action-bar" style="margin-top:18px;">
+        <button type="button" class="btn btn-outline" id="jlCopyUnpaidBtn">复制未收款名单</button>
+        <button type="button" class="btn btn-primary" id="jlArchiveTodayBtn">💾 归档今日账单到账本</button>
+      </div>
+    `;
+  }
+
+  function buildOpenGroupText() {
+    const priceLines = jlState.catalog.map(
+      (s) => `· ${s.name}：${fmtMoney(s.price)}元/${s.unit || '个'}`
+    );
+    return `#接龙\n${jlState.openTitle}\n\n【今日菜单与价格】\n${priceLines.join('\n')}\n\n${jlState.openNote}\n1. `;
+  }
+
+  function renderLedgerTab() {
+    const nowMonth = new Date().toISOString().slice(0, 7);
+    const monthRecords = jlState.history.filter((h) => (h.date || '').startsWith(nowMonth));
+    const monthRev = monthRecords.reduce((s, h) => s + (Number(h.revenue) || 0), 0);
+    const totalRev = jlState.history.reduce((s, h) => s + (Number(h.revenue) || 0), 0);
+
+    const historyHtml =
+      jlState.history.length === 0
+        ? '<p class="metric-label">还没有归档账单。每次收完摊在「③ 打包收款」点一下「归档今日账单到账本」，这里就会自动帮你记账。</p>'
+        : jlState.history
+            .map(
+              (h) => `
+            <div class="jl-ledger-card">
+              <div class="jl-ledger-head">
+                <span>📅 ${esc(h.date)} · ${h.orderCount}单 / ${h.itemCount}件</span>
+                <span style="color:var(--accent);">应收 ¥${fmtMoney(h.revenue)}（实收 ¥${fmtMoney(h.paidRevenue)}）</span>
+              </div>
+              <div class="jl-sku-aliases">${esc((h.totals || []).map((t) => `${t.name}×${t.qty}`).join('、'))}</div>
+              <div style="text-align:right;">
+                <button type="button" class="text-action-btn" data-del-history="${esc(h.id)}">删除记录</button>
+              </div>
+            </div>
+          `
+            )
+            .join('');
+
+    els.content.innerHTML = `
+      <div class="jl-section">
+        <div class="jl-section-head">
+          <h3 class="jl-section-title">📣 一键生成「微信群开团接龙文案」</h3>
+          <button type="button" class="btn btn-primary" id="jlCopyOpenTextBtn">复制发微信群</button>
+        </div>
+        <div class="form-grid" style="gap:10px;">
+          <div class="form-field span-2">
+            <input type="text" id="jlOpenTitleInput" value="${esc(jlState.openTitle)}" placeholder="开团招呼语" />
+          </div>
+          <div class="form-field span-2">
+            <input type="text" id="jlOpenNoteInput" value="${esc(jlState.openNote)}" placeholder="接龙格式提醒或自提说明" />
+          </div>
+        </div>
+        <div class="jl-open-preview" id="jlOpenPreview">${esc(buildOpenGroupText())}</div>
+      </div>
+
+      <div class="jl-section">
+        <div class="jl-section-head">
+          <h3 class="jl-section-title">📒 每日卖货账本（本月累计 ¥${fmtMoney(monthRev)} · 历史总计 ¥${fmtMoney(totalRev)}）</h3>
+          <button type="button" class="btn btn-outline" id="jlExportCsvBtn">导出 Excel (CSV)</button>
+        </div>
+        ${historyHtml}
+      </div>
+    `;
+  }
+
+  function renderTabContent() {
+    if (jlState.activeTab === 'parse') renderParseTab();
+    else if (jlState.activeTab === 'summary') renderSummaryTab();
+    else if (jlState.activeTab === 'packing') renderPackingTab();
+    else renderLedgerTab();
+  }
+
+  function openModal() {
+    renderTabContent();
+    els.modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    els.modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => showToast(successMsg))
+        .catch(() => showToast('复制失败，请检查浏览器权限'));
+    } else {
+      showToast('当前环境不支持一键复制');
+    }
+  }
+
+  function exportLedgerCsv() {
+    if (jlState.history.length === 0) {
+      showToast('账本还没有归档记录');
+      return;
+    }
+    const header = ['日期', '接龙人数', '总件数', '应收金额(元)', '实收金额(元)', '销售明细'];
+    const rows = jlState.history.map((h) => [
+      h.date,
+      h.orderCount,
+      h.itemCount,
+      fmtMoney(h.revenue),
+      fmtMoney(h.paidRevenue),
+      `"${(h.totals || []).map((t) => `${t.name}×${t.qty}`).join('、')}"`,
+    ]);
+    const csv = '\uFEFF' + [header.join(','), ...rows.map((r) => r.join(','))].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `食光卖货账本-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('已导出 Excel 可直接打开的 CSV 账本');
+  }
+
+  // ==================== 事件监听 ====================
+  els.openBtn.addEventListener('click', openModal);
+  els.closeBtn.addEventListener('click', closeModal);
+  els.modal.addEventListener('click', (e) => {
+    if (e.target === els.modal) closeModal();
+  });
+
+  els.tabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-jl-tab]');
+    if (btn) setTab(btn.dataset.jlTab);
+  });
+
+  els.content.addEventListener('click', (e) => {
+    const goTab = e.target.closest('[data-go-tab]');
+    if (goTab) {
+      setTab(goTab.dataset.goTab);
+      return;
+    }
+
+    // 删除商品 SKU
+    const delSku = e.target.closest('[data-del-sku]');
+    if (delSku) {
+      jlState.catalog = jlState.catalog.filter((s) => s.id !== delSku.dataset.delSku);
+      saveCatalog();
+      renderParseTab();
+      showToast('已移除商品');
+      return;
+    }
+
+    if (e.target.id === 'jlResetCatalogBtn') {
+      jlState.catalog = structuredClone(DEFAULT_CATALOG);
+      saveCatalog();
+      renderParseTab();
+      showToast('已恢复默认包子/馒头商品与别名');
+      return;
+    }
+
+    if (e.target.id === 'jlFillSampleBtn') {
+      jlState.rawText = SAMPLE_JIELONG_TEXT;
+      const area = document.getElementById('jlPasteArea');
+      if (area) area.value = SAMPLE_JIELONG_TEXT;
+      showToast('已填入微信群真实接龙示例，点下方「一键智能解析」试试看！');
+      return;
+    }
+
+    if (e.target.id === 'jlClearPasteBtn') {
+      jlState.rawText = '';
+      const area = document.getElementById('jlPasteArea');
+      if (area) area.value = '';
+      return;
+    }
+
+    if (e.target.id === 'jlRunParseBtn') {
+      const area = document.getElementById('jlPasteArea');
+      const text = area ? area.value.trim() : '';
+      if (!text) {
+        showToast('请先粘贴微信群接龙文字');
+        return;
+      }
+      jlState.rawText = text;
+      const parsedResult = parseJielongText(text);
+      jlState.orders = parsedResult.orders;
+      saveCurrent();
+      if (jlState.orders.length === 0) {
+        showToast('未识别到接龙订单，请确认上方已配置对应商品名称');
+        return;
+      }
+      setTab('summary');
+      const syncHint = parsedResult.syncedPrices > 0 ? `（已自动同步头部 ${parsedResult.syncedPrices} 项最新单价）` : '';
+      showToast(`✓ 成功解析 ${jlState.orders.length} 位顾客的接龙订单${syncHint}`);
+      return;
+    }
+
+    if (e.target.id === 'jlCopyCheckBroadcastBtn') {
+      const s = calcSummaryStats();
+      const totalLines = s.totals.map((t) => `· ${t.name}：${t.qty}${t.unit}`);
+      const personLines = jlState.orders.map(
+        (o) => `${o.seq}. ${o.customer}：${o.items.map((i) => `${i.name}×${i.qty}`).join('、')}（共${fmtMoney(calcOrderTotal(o))}元）`
+      );
+      const msg = [
+        '📋 明日接龙截单核对清单',
+        '———— 制作总计 ————',
+        ...totalLines,
+        `总计：${s.orderCount}位亲，共${s.totalQty}个`,
+        '',
+        '———— 个人明细 ————',
+        ...personLines,
+        '',
+        '请各位亲核对一下数量，有漏单或改动请私信告诉我哦～',
+      ].join('\n');
+      copyText(msg, '群内核对播报已复制，可直接发微信群');
+      return;
+    }
+
+    // 打包收款页筛选
+    const filterBtn = e.target.closest('[data-pack-filter]');
+    if (filterBtn) {
+      jlState.packingFilter = filterBtn.dataset.packFilter;
+      renderPackingTab();
+      return;
+    }
+
+    // 调整某单某商品数量
+    const qtyBtn = e.target.closest('[data-ord-qty]');
+    if (qtyBtn) {
+      const ord = jlState.orders.find((o) => o.id === qtyBtn.dataset.ordQty);
+      const idx = Number(qtyBtn.dataset.idx);
+      const delta = Number(qtyBtn.dataset.delta);
+      if (ord && ord.items[idx]) {
+        ord.items[idx].qty = Math.max(0, ord.items[idx].qty + delta);
+        if (ord.items[idx].qty === 0) ord.items.splice(idx, 1);
+        saveCurrent();
+        const prevScroll = els.content.scrollTop;
+        renderPackingTab();
+        els.content.scrollTop = prevScroll;
+      }
+      return;
+    }
+
+    // 标记已核对
+    const dismissBtn = e.target.closest('[data-dismiss-review]');
+    if (dismissBtn) {
+      const ord = jlState.orders.find((o) => o.id === dismissBtn.dataset.dismissReview);
+      if (ord) {
+        ord.needsReview = false;
+        saveCurrent();
+        const prevScroll = els.content.scrollTop;
+        renderPackingTab();
+        els.content.scrollTop = prevScroll;
+      }
+      return;
+    }
+
+    // 切换已装袋 / 已收款
+    const packBtn = e.target.closest('[data-toggle-packed]');
+    if (packBtn) {
+      const ord = jlState.orders.find((o) => o.id === packBtn.dataset.togglePacked);
+      if (ord) {
+        ord.packed = !ord.packed;
+        saveCurrent();
+        const prevScroll = els.content.scrollTop;
+        renderPackingTab();
+        els.content.scrollTop = prevScroll;
+      }
+      return;
+    }
+
+    const paidBtn = e.target.closest('[data-toggle-paid]');
+    if (paidBtn) {
+      const ord = jlState.orders.find((o) => o.id === paidBtn.dataset.togglePaid);
+      if (ord) {
+        ord.paid = !ord.paid;
+        saveCurrent();
+        const prevScroll = els.content.scrollTop;
+        renderPackingTab();
+        els.content.scrollTop = prevScroll;
+      }
+      return;
+    }
+
+    if (e.target.id === 'jlCopyUnpaidBtn') {
+      const unpaid = jlState.orders.filter((o) => !o.paid);
+      if (unpaid.length === 0) {
+        showToast('太棒了！全部顾客都已收款 🎉');
+        return;
+      }
+      const lines = [
+        `💰 待收款名单（共 ${unpaid.length} 位）`,
+        ...unpaid.map((o) => `${o.seq}. ${o.customer}：应收 ¥${fmtMoney(calcOrderTotal(o))}（${o.items.map((i) => `${i.name}×${i.qty}`).join('、')}）`),
+      ];
+      copyText(lines.join('\n'), '待收款名单已复制');
+      return;
+    }
+
+    if (e.target.id === 'jlArchiveTodayBtn') {
+      const s = calcSummaryStats();
+      const today = new Date().toISOString().slice(0, 10);
+      jlState.history.unshift({
+        id: `hist-${Date.now()}`,
+        date: today,
+        orderCount: s.orderCount,
+        itemCount: s.totalQty,
+        revenue: s.totalRevenue,
+        paidRevenue: s.paidRevenue,
+        totals: s.totals.map((t) => ({ name: t.name, qty: t.qty })),
+      });
+      saveHistory();
+      showToast(`✓ 已归档 ${today} 账单（¥${fmtMoney(s.totalRevenue)}）到账本`);
+      setTab('ledger');
+      return;
+    }
+
+    if (e.target.id === 'jlCopyOpenTextBtn') {
+      copyText(buildOpenGroupText(), '开团接龙文案已复制，快去微信群粘贴吧');
+      return;
+    }
+
+    if (e.target.id === 'jlExportCsvBtn') {
+      exportLedgerCsv();
+      return;
+    }
+
+    const delHist = e.target.closest('[data-del-history]');
+    if (delHist) {
+      jlState.history = jlState.history.filter((h) => h.id !== delHist.dataset.delHistory);
+      saveHistory();
+      renderLedgerTab();
+      showToast('已删除该条账本记录');
+    }
+  });
+
+  els.content.addEventListener('submit', (e) => {
+    if (e.target.id === 'jlAddSkuForm') {
+      e.preventDefault();
+      const name = document.getElementById('jlNewSkuName').value.trim();
+      const price = parseFloat(document.getElementById('jlNewSkuPrice').value);
+      const aliasRaw = document.getElementById('jlNewSkuAliases').value.trim();
+      if (!name || Number.isNaN(price)) return;
+      const aliases = aliasRaw
+        ? aliasRaw.split(/[\s,，、]+/).map((s) => s.trim()).filter(Boolean)
+        : [];
+      const kind = /馒头/.test(name) ? 'mantou' : /包|素三鲜|酸菜/.test(name) ? 'baozi' : 'other';
+      jlState.catalog.push({
+        id: `sku-${Date.now()}`,
+        name,
+        price,
+        unit: '个',
+        kind,
+        aliases,
+      });
+      saveCatalog();
+      renderParseTab();
+      showToast(`已添加商品「${name}」（¥${fmtMoney(price)}）`);
+    }
+  });
+
+  els.content.addEventListener('change', (e) => {
+    const addSkuSel = e.target.closest('[data-ord-add-sku]');
+    if (addSkuSel && addSkuSel.value) {
+      const ord = jlState.orders.find((o) => o.id === addSkuSel.dataset.ordAddSku);
+      const sku = jlState.catalog.find((s) => s.id === addSkuSel.value);
+      if (ord && sku) {
+        const existingItem = ord.items.find((i) => i.skuId === sku.id);
+        if (existingItem) existingItem.qty += 1;
+        else {
+          ord.items.push({
+            skuId: sku.id,
+            name: sku.name,
+            qty: 1,
+            price: Number(sku.price) || 0,
+            unit: sku.unit || '个',
+          });
+        }
+        saveCurrent();
+        const prevScroll = els.content.scrollTop;
+        renderPackingTab();
+        els.content.scrollTop = prevScroll;
+        showToast(`已给「${ord.customer}」补加 ${sku.name} ×1`);
+      }
+      return;
+    }
+
+    if (e.target.id === 'jlImportRecipeSelect' && e.target.value) {
+      const rec = (window.INITIAL_RECIPES || []).find((r) => r.id === e.target.value);
+      if (rec) {
+        const cleanName = rec.title.replace(/（[^）]*）|\([^)]*\)/g, '').trim() || rec.title;
+        const mPrice = (rec.priceTag || '').match(/(\d+(?:\.\d+)?)/);
+        const price = mPrice ? parseFloat(mPrice[1]) : 10;
+        const unit = /一盒|盒/.test(rec.priceTag || '') ? '盒' : /一份|份/.test(rec.priceTag || '') ? '份' : /一袋|袋/.test(rec.priceTag || '') ? '袋' : '个';
+        if (!jlState.catalog.some((s) => s.name === cleanName)) {
+          jlState.catalog.push({
+            id: `sku-${Date.now()}`,
+            name: cleanName,
+            price,
+            unit,
+            kind: /馒头/.test(cleanName) ? 'mantou' : /包/.test(cleanName) ? 'baozi' : 'other',
+            aliases: [],
+          });
+          saveCatalog();
+          renderParseTab();
+          showToast(`已从菜谱引入「${cleanName}」（¥${fmtMoney(price)}/${unit}）`);
+        } else {
+          showToast(`「${cleanName}」已在今日商品列表里`);
+        }
+      }
+      e.target.value = '';
+    }
+  });
+
+  els.content.addEventListener('input', (e) => {
+    if (e.target.id === 'jlBunsPerJinInput') {
+      const v = Number(e.target.value);
+      if (v >= 4 && v <= 30) {
+        jlState.bunsPerJin = v;
+        saveCurrent();
+        renderSummaryTab();
+      }
+    } else if (e.target.id === 'jlOpenTitleInput') {
+      jlState.openTitle = e.target.value;
+      const p = document.getElementById('jlOpenPreview');
+      if (p) p.textContent = buildOpenGroupText();
+    } else if (e.target.id === 'jlOpenNoteInput') {
+      jlState.openNote = e.target.value;
+      const p = document.getElementById('jlOpenPreview');
+      if (p) p.textContent = buildOpenGroupText();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !els.modal.hidden) {
+      closeModal();
+    }
+  });
+
+  loadData();
 })();
 
 </script>

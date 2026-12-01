@@ -34,6 +34,16 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" class="btn btn-jielong" id="openJielongModalBtn" title="微信群接龙一键统计与打包收款">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+            <path d="M9 12h6M9 16h4"></path>
+          </svg>
+          <span class="btn-label">接龙统计</span>
+          <span class="count-pill" id="jielongOrderCount" hidden>0</span>
+        </button>
+
         <button type="button" class="btn btn-ghost" id="randomDishBtn" title="随机推荐一道菜">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="4"></rect>
@@ -46,11 +56,29 @@
           <span class="btn-label">今天吃什么</span>
         </button>
 
-        <button type="button" class="btn btn-ghost" id="favoritesToggleBtn" aria-pressed="false">
+        <button type="button" class="btn btn-ghost" id="openMenuModalBtn" title="私房价目表 / 菜单模式">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10"></path>
+            <circle cx="19" cy="18" r="2.2"></circle>
+          </svg>
+          <span class="btn-label">价目表</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="openBasketModalBtn" title="今日烘焙备料篮">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="btn-label">备料篮</span>
+          <span class="count-pill" id="basketCount">0</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="favoritesToggleBtn" aria-pressed="false" title="收藏夹">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
-          <span class="btn-label">收藏夹</span>
+          <span class="btn-label">收藏</span>
           <span class="count-pill" id="favoritesCount">0</span>
         </button>
 
@@ -59,25 +87,26 @@
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
-          <span>添加菜谱</span>
+          <span>添加</span>
         </button>
       </div>
     </div>
   </header>
 
   <main class="main-content">
-    <!-- 顶部原型说明条 + 今日精选横幅 -->
+    <!-- 顶部说明条 + 今日精选横幅 -->
     <section class="hero-section">
       <div class="container">
         <div class="prototype-banner" id="prototypeBanner">
           <div class="prototype-banner-left">
             <span class="status-dot" aria-hidden="true"></span>
             <p>
-              <strong>已完整导入 50 份笔记（共 66 道美食配方）：</strong>所有文字、食材克数、烤温与定价均<strong>一字未删完整保留</strong>，并已按蛋糕、面包、月饼、甜品、糖果、包子面点等品类自动归类。
+              <strong>已完整导入 50 份笔记（共 66 道美食配方）：</strong>一字未删保留原文、克数、烤温与定价，支持<strong>烤温速查、倍量换算、厨房常亮模式、食材反查、备料篮、价目表与心得记录</strong>。
             </p>
           </div>
           <div class="prototype-banner-actions">
-            <button type="button" class="text-action-btn" id="exportJsonBtn">导出数据 JSON</button>
+            <button type="button" class="text-action-btn" id="importJsonBtn">导入备份</button>
+            <button type="button" class="text-action-btn" id="exportJsonBtn">导出 JSON</button>
           </div>
         </div>
 
@@ -101,8 +130,12 @@
 
         <div class="sub-filters">
           <div class="quick-chips" role="group" aria-label="快捷筛选">
+            <button type="button" class="chip-btn ingredient-toggle-chip" id="toggleIngredientFinderBtn" aria-expanded="false">
+              🧈 按手头食材反查 <span class="mini-badge" id="selectedIngBadge" hidden>0</span>
+            </button>
             <button type="button" class="chip-btn" data-quick-filter="priced" aria-pressed="false">含定价/份量标注</button>
             <button type="button" class="chip-btn" data-quick-filter="fast" aria-pressed="false">30分钟内快手</button>
+            <button type="button" class="chip-btn" data-quick-filter="logged" aria-pressed="false">有制作心得</button>
             <button type="button" class="chip-btn" data-quick-filter="custom" aria-pressed="false">我新增的菜谱</button>
           </div>
 
@@ -123,6 +156,20 @@
             </label>
           </div>
         </div>
+
+        <!-- 按手头食材反查展开面板 -->
+        <div class="ingredient-finder-panel" id="ingredientFinderPanel" hidden>
+          <div class="finder-header">
+            <div>
+              <strong>🧈 冰箱 / 橱柜里有什么？</strong>
+              <span class="finder-hint">点选 1~3 种手头剩余食材，立刻筛选出能消耗掉它们的配方</span>
+            </div>
+            <button type="button" class="text-action-btn" id="clearIngredientsBtn">清空所选</button>
+          </div>
+          <div class="finder-chips" id="ingredientFinderChips">
+            <!-- 动态渲染高频食材标签 -->
+          </div>
+        </div>
       </div>
     </section>
 
@@ -135,7 +182,7 @@
 
         <div class="empty-state" id="emptyState" hidden>
           <div class="empty-illustration" id="emptyIllustration" aria-hidden="true">🍲</div>
-          <h3 id="emptyTitle">没有找到符合条件的菜谱</h3>
+          <h3 id="emptyTitle">没有找到符合条件的美食</h3>
           <p id="emptyDesc">试试更换关键词、重置筛选条件，或者直接录入一道新菜谱吧。</p>
           <div class="empty-actions">
             <button type="button" class="btn btn-outline" id="resetFiltersBtn">查看全部美食</button>
@@ -150,18 +197,22 @@
     <div class="container footer-inner">
       <div>
         <p class="footer-brand">食光手札 · 完整美食配方库</p>
-        <p class="footer-sub">已收录 50 份笔记（66 道美食），完整原文存于 <code>data/recipes.js</code>，在线新增/编辑自动保存于浏览器本地。</p>
+        <p class="footer-sub">已收录 50 份笔记（66 道美食），完整原文存于 <code>data/recipes.js</code>，在线编辑、制作心得与备料篮自动保存于本地。</p>
       </div>
       <div class="footer-links">
-        <button type="button" class="text-action-btn" id="footerExportBtn">导出菜谱 JSON</button>
+        <button type="button" class="text-action-btn" id="footerImportBtn">导入 JSON 恢复</button>
+        <button type="button" class="text-action-btn" id="footerExportBtn">导出完整备份</button>
         <button type="button" class="text-action-btn" id="resetSampleBtn">恢复初始导入数据</button>
       </div>
     </div>
   </footer>
 
-  <!-- 菜谱详情弹窗 -->
+  <!-- 隐藏的 JSON 导入选择器 -->
+  <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+
+  <!-- 菜谱详情弹窗（含烤温速查、倍量换算、厨房常亮模式、制作心得） -->
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
-    <div class="modal-panel detail-panel">
+    <div class="modal-panel detail-panel" id="detailPanel">
       <button type="button" class="modal-close-btn" id="closeDetailBtn" aria-label="关闭菜谱详情">&times;</button>
       <div class="detail-scroll" id="detailContent">
         <!-- 动态渲染菜谱详情 -->
@@ -169,13 +220,45 @@
     </div>
   </div>
 
-  <!-- 添加 / 编辑菜谱草稿弹窗 -->
+  <!-- 今日烘焙备料篮弹窗 -->
+  <div class="modal-backdrop" id="basketModal" role="dialog" aria-modal="true" aria-labelledby="basketModalTitle" hidden>
+    <div class="modal-panel basket-panel">
+      <div class="editor-header">
+        <div>
+          <h2 id="basketModalTitle">🛒 今日烘焙备料篮</h2>
+          <p class="editor-subtitle">自动合并多道配方的原料克数，方便一次性称重或采购勾选</p>
+        </div>
+        <button type="button" class="modal-close-btn static-close" id="closeBasketBtn" aria-label="关闭备料篮">&times;</button>
+      </div>
+      <div class="basket-scroll" id="basketContent">
+        <!-- 动态渲染备料篮 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 私房价目表 / 菜单模式弹窗 -->
+  <div class="modal-backdrop" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle" hidden>
+    <div class="modal-panel menu-panel">
+      <div class="editor-header">
+        <div>
+          <h2 id="menuModalTitle">🏷️ 私房价目表 / 客户菜单模式</h2>
+          <p class="editor-subtitle">仅展示卡通图、菜名与售价，自动隐藏秘方与克数，适合截图发朋友圈或接单</p>
+        </div>
+        <button type="button" class="modal-close-btn static-close" id="closeMenuBtn" aria-label="关闭价目表">&times;</button>
+      </div>
+      <div class="menu-scroll" id="menuContent">
+        <!-- 动态渲染价目表 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 添加 / 编辑菜谱弹窗 -->
   <div class="modal-backdrop" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle" hidden>
     <div class="modal-panel editor-panel">
       <div class="editor-header">
         <div>
-          <h2 id="editorModalTitle">录入新菜谱草稿</h2>
-          <p class="editor-subtitle">先快速记录框架，后续随时可以回来补充细节与实拍图</p>
+          <h2 id="editorModalTitle">录入新菜谱</h2>
+          <p class="editor-subtitle">支持直接粘贴完整原文笔记，或上传成品封面图</p>
         </div>
         <button type="button" class="modal-close-btn static-close" id="closeEditorBtn" aria-label="关闭编辑窗口">&times;</button>
       </div>
@@ -186,12 +269,12 @@
         <div class="form-grid">
           <div class="form-field span-2">
             <label for="recipeTitle">美食名称 <span class="required">*</span></label>
-            <input type="text" id="recipeTitle" required placeholder="例如：家常麻婆豆腐、清蒸鲈鱼..." />
+            <input type="text" id="recipeTitle" required placeholder="例如：家常麻婆豆腐、草莓奶油蛋糕..." />
           </div>
 
           <div class="form-field span-2">
             <label for="recipeSubtitle">一句话简介</label>
-            <input type="text" id="recipeSubtitle" placeholder="描述风味特点或适用场景，如：麻辣鲜香，一碗米饭根本不够" />
+            <input type="text" id="recipeSubtitle" placeholder="描述风味特点或适用场景" />
           </div>
 
           <div class="form-field">
@@ -202,39 +285,44 @@
           </div>
 
           <div class="form-field">
+            <label for="recipePriceTag">定价 / 出品份量标注（可选）</label>
+            <input type="text" id="recipePriceTag" placeholder="例如：15元一盒、10元4个、可做8个" />
+          </div>
+
+          <div class="form-field">
             <label for="recipeDifficulty">制作难度</label>
             <select id="recipeDifficulty">
-              <option value="easy">新手友好</option>
-              <option value="medium">进阶家常</option>
-              <option value="hard">功夫好菜</option>
+              <option value="easy">快捷制作</option>
+              <option value="medium">常规烘焙/制作</option>
+              <option value="hard">耗时精做</option>
             </select>
           </div>
 
           <div class="form-field">
+            <label for="recipeCook">参考总用时（分钟）</label>
+            <input type="number" id="recipeCook" min="1" max="600" value="25" />
+          </div>
+
+          <div class="form-field">
             <label for="recipePrep">准备时间（分钟）</label>
-            <input type="number" id="recipePrep" min="0" max="600" value="10" />
+            <input type="number" id="recipePrep" min="0" max="600" value="0" />
           </div>
 
           <div class="form-field">
-            <label for="recipeCook">烹饪时间（分钟）</label>
-            <input type="number" id="recipeCook" min="1" max="600" value="15" />
-          </div>
-
-          <div class="form-field">
-            <label for="recipeServings">默认份量（人份）</label>
-            <input type="number" id="recipeServings" min="1" max="20" value="2" />
-          </div>
-
-          <div class="form-field">
-            <label for="recipeTags">标签（用空格或逗号分隔）</label>
-            <input type="text" id="recipeTags" placeholder="例如：下饭菜 快手 微辣" />
+            <label for="recipeServings">默认份量</label>
+            <input type="number" id="recipeServings" min="1" max="50" value="1" />
           </div>
 
           <div class="form-field span-2">
-            <label for="recipeImageInput">封面图片（可选，支持本地上传）</label>
+            <label for="recipeTags">标签（用空格或逗号分隔）</label>
+            <input type="text" id="recipeTags" placeholder="例如：黄油 淡奶油 下午茶" />
+          </div>
+
+          <div class="form-field span-2">
+            <label for="recipeImageInput">封面图片（可选，支持本地上传实拍图）</label>
             <div class="image-upload-row">
               <input type="file" id="recipeImageInput" accept="image/*" />
-              <span class="upload-hint" id="uploadHint">未上传时将使用分类默认封面插画</span>
+              <span class="upload-hint" id="uploadHint">未上传时将使用分类默认卡通插画</span>
             </div>
           </div>
 
@@ -245,12 +333,12 @@
 
           <div class="form-field span-2">
             <label for="recipeIngredients">结构化食材清单（可选，每行一项：食材名 数量 单位）</label>
-            <textarea id="recipeIngredients" rows="4" placeholder="高筋面粉 250 克&#10;牛奶 120 克&#10;黄油 30 克"></textarea>
+            <textarea id="recipeIngredients" rows="3" placeholder="高筋面粉 250 克&#10;牛奶 120 克&#10;黄油 30 克"></textarea>
           </div>
 
           <div class="form-field span-2">
             <label for="recipeSteps">结构化制作步骤（可选，每行一步）</label>
-            <textarea id="recipeSteps" rows="4" placeholder="揉面发酵：所有材料混合揉匀发酵至两倍大。&#10;烘烤出炉：烤箱 160 度烤 25 分钟。"></textarea>
+            <textarea id="recipeSteps" rows="3" placeholder="揉面发酵：所有材料混合揉匀发酵至两倍大。&#10;烘烤出炉：烤箱 160 度烤 25 分钟。"></textarea>
           </div>
 
           <div class="form-field span-2">
@@ -325,10 +413,33 @@
     </div>
   </div>
 
+  <!-- 微信群接龙统计 & 打包收款台弹窗 -->
+  <div class="modal-backdrop" id="jielongModal" role="dialog" aria-modal="true" aria-labelledby="jielongModalTitle" hidden>
+    <div class="modal-panel jielong-panel">
+      <div class="editor-header">
+        <div>
+          <h2 id="jielongModalTitle">📋 微信接龙统计 &amp; 打包收款台</h2>
+          <p class="editor-subtitle">复制微信群 #接龙 粘贴进来，1秒汇总总数、反推和面备料、逐人打包收款防漏单</p>
+        </div>
+        <button type="button" class="modal-close-btn static-close" id="closeJielongBtn" aria-label="关闭接龙统计">&times;</button>
+      </div>
+      <div class="jielong-tabs" id="jielongTabs" role="tablist">
+        <button type="button" class="jl-tab active" data-jl-tab="parse">① 粘贴接龙</button>
+        <button type="button" class="jl-tab" data-jl-tab="summary">② 生产汇总</button>
+        <button type="button" class="jl-tab" data-jl-tab="packing">③ 打包收款</button>
+        <button type="button" class="jl-tab" data-jl-tab="ledger">④ 开团 &amp; 账本</button>
+      </div>
+      <div class="jielong-scroll" id="jielongContent">
+        <!-- 动态渲染接龙助手内容 -->
+      </div>
+    </div>
+  </div>
+
   <!-- 轻量消息提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="data/recipes.js"></script>
   <script src="app.js"></script>
+  <script src="jielong.js"></script>
 </body>
 </html>

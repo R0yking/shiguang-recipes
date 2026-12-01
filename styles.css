@@ -98,8 +98,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 247, 242, 0.9);
-  backdrop-filter: blur(12px);
+  background: rgba(250, 247, 242, 0.97);
   border-bottom: 1px solid var(--border);
 }
 
@@ -397,11 +396,10 @@ button {
   left: 16px;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(35, 31, 28, 0.78);
+  background: rgba(35, 31, 28, 0.84);
   color: #fff;
   font-size: 12px;
   font-weight: 500;
-  backdrop-filter: blur(6px);
 }
 
 .hero-body {
@@ -768,8 +766,10 @@ button {
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-size: 320px 390px;
 }
 
 .recipe-card:hover {
@@ -809,16 +809,15 @@ button {
   border-radius: var(--radius-pill);
   font-size: 11.5px;
   font-weight: 500;
-  backdrop-filter: blur(8px);
 }
 
 .card-badge.category {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.94);
   color: var(--ink-primary);
 }
 
 .card-badge.sample {
-  background: rgba(35, 31, 28, 0.68);
+  background: rgba(35, 31, 28, 0.78);
   color: #fff;
 }
 
@@ -961,17 +960,17 @@ button {
   gap: 12px;
 }
 
-/* ==================== 弹窗基础 ==================== */
+/* ==================== 弹窗基础（无全屏模糊，确保手机与高分屏流畅滚动） ==================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(24, 20, 17, 0.56);
-  backdrop-filter: blur(4px);
+  background: rgba(24, 20, 17, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  overscroll-behavior: contain;
 }
 
 .modal-backdrop[hidden] {
@@ -984,21 +983,22 @@ button {
   max-height: 90vh;
   background: var(--bg-surface);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 14px 36px rgba(24, 19, 15, 0.22);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: modalRise 0.22s ease;
+  animation: modalRise 0.16s ease-out;
+  contain: layout style;
 }
 
 @keyframes modalRise {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
@@ -1043,6 +1043,9 @@ button {
 .detail-scroll {
   overflow-y: auto;
   max-height: 90vh;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  transform: translateZ(0);
 }
 
 .detail-hero {
@@ -1386,6 +1389,1168 @@ button {
   background: var(--bg-subtle);
   color: var(--ink-secondary);
   font-size: 12px;
+}
+
+/* ==================== 按手头食材反查面板 ==================== */
+.ingredient-toggle-chip {
+  border-color: #e4c4a8;
+  background: #fff9f2;
+  color: #9e481e;
+  font-weight: 500;
+}
+
+.ingredient-toggle-chip[aria-expanded="true"],
+.ingredient-toggle-chip.has-selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.mini-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.28);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ingredient-finder-panel {
+  margin-top: 14px;
+  padding: 16px 18px;
+  background: var(--bg-surface);
+  border: 1px solid #ecd5c3;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.finder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.finder-header strong {
+  font-size: 14px;
+  margin-right: 8px;
+}
+
+.finder-hint {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.finder-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.finder-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  transition: all 0.15s ease;
+}
+
+.finder-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.finder-chip.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.finder-chip .fc-count {
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+/* ==================== 卡片备料篮快捷按钮 ==================== */
+.card-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-basket-btn {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.card-basket-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.card-basket-btn.in-basket {
+  background: var(--herb-soft);
+  border-color: var(--herb);
+  color: var(--herb);
+  font-weight: 600;
+}
+
+/* ==================== 详情页：烤温速查、倍量换算、厨房模式 ==================== */
+.oven-temp-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 16px;
+  background: linear-gradient(135deg, #fff5ec 0%, #fdf0e2 100%);
+  border: 1px solid #f0cfb4;
+  border-radius: var(--radius-md);
+}
+
+.oven-bar-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #a6431e;
+}
+
+.oven-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oven-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  border: 1px solid #edd0b7;
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.multiplier-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.multiplier-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.multiplier-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mult-btn {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.mult-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mult-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.scaled-notice {
+  font-size: 12.5px;
+  color: #9e481e;
+  background: #fff4ea;
+  border: 1px solid #f0cfb4;
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+}
+
+.scaled-num {
+  background: #fde2d2;
+  color: #9c3410;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* 厨房常亮大字打卡模式 */
+.btn-kitchen-active {
+  background: #231f1c !important;
+  border-color: #231f1c !important;
+  color: #fff !important;
+}
+
+.detail-panel.kitchen-mode .detail-hero {
+  height: 120px;
+}
+
+.detail-panel.kitchen-mode .raw-note-box {
+  background: #fffdf7;
+  border-color: #d9b89c;
+  padding: 18px 20px;
+  font-size: 18.5px;
+  line-height: 2.05;
+}
+
+.kitchen-mode-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: #231f1c;
+  color: #fff;
+  font-size: 13px;
+}
+
+.kitchen-lines-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kitchen-line-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+  width: 100%;
+  font-size: 18px;
+  line-height: 1.85;
+}
+
+.kitchen-line-item:hover {
+  border-color: var(--accent);
+}
+
+.kitchen-line-item.done {
+  background: #f2f7f3;
+  border-color: #bdd4c2;
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+
+.kitchen-check-dot {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 4px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: transparent;
+}
+
+.kitchen-line-item.done .kitchen-check-dot {
+  background: var(--herb);
+  border-color: var(--herb);
+  color: #fff;
+}
+
+/* ==================== 制作心得与实拍相册 ==================== */
+.journal-section {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.journal-form {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.journal-form-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.star-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.star-btn {
+  border: none;
+  background: none;
+  font-size: 20px;
+  padding: 2px;
+  color: #d6c8b6;
+  transition: transform 0.12s ease, color 0.12s ease;
+}
+
+.star-btn.active {
+  color: #e89b24;
+}
+
+.star-btn:hover {
+  transform: scale(1.15);
+}
+
+.journal-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.journal-form-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.journal-photo-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--border-strong);
+  background: #fff;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.journal-photo-label:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.journal-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.journal-entry-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.journal-entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.journal-stars {
+  color: #e89b24;
+  letter-spacing: 1px;
+  font-size: 14px;
+}
+
+.journal-entry-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-primary);
+  white-space: pre-wrap;
+}
+
+.journal-entry-photo {
+  max-height: 220px;
+  width: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  object-fit: cover;
+  align-self: flex-start;
+}
+
+/* ==================== 备料篮弹窗 ==================== */
+.basket-panel {
+  max-width: 780px;
+}
+
+.basket-scroll,
+.menu-scroll {
+  overflow-y: auto;
+  padding: 20px 26px 26px;
+  max-height: calc(90vh - 86px);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  transform: translateZ(0);
+}
+
+.basket-selected-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.basket-recipe-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.basket-recipe-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.basket-recipe-thumb {
+  width: 44px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.basket-recipe-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.basket-merged-box {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.merged-ing-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.merged-ing-row label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  cursor: pointer;
+  font-size: 13.5px;
+}
+
+.merged-ing-row.checked label {
+  opacity: 0.52;
+  text-decoration: line-through;
+}
+
+.merged-ing-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.merged-ing-left input {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+}
+
+.merged-ing-amt {
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.basket-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ==================== 私房价目表 / 菜单模式 ==================== */
+.menu-panel {
+  max-width: 920px;
+}
+
+.menu-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.menu-edit-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+}
+
+.menu-edit-inputs input {
+  flex: 1;
+  min-width: 160px;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-size: 13.5px;
+}
+
+.menu-poster-surface {
+  background: linear-gradient(180deg, #fffaf2 0%, #faf2e6 100%);
+  border: 2px solid #e6d2b8;
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+}
+
+.menu-poster-head {
+  text-align: center;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px dashed #d8be9e;
+}
+
+.menu-poster-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  margin: 0 0 6px;
+  color: var(--ink-primary);
+}
+
+.menu-poster-tagline {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.menu-cat-block {
+  margin-bottom: 22px;
+}
+
+.menu-cat-block:last-child {
+  margin-bottom: 0;
+}
+
+.menu-cat-heading {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  margin: 0 0 12px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.menu-item-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #eadbc8;
+  border-radius: var(--radius-md);
+}
+
+.menu-item-img {
+  width: 68px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.menu-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-item-name {
+  font-weight: 700;
+  font-size: 14.5px;
+  margin: 0 0 2px;
+  color: var(--ink-primary);
+}
+
+.menu-item-price {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.menu-poster-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px dashed #d8be9e;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* ==================== 微信接龙统计 & 打包收款台 ==================== */
+.btn-jielong {
+  background: var(--herb-soft);
+  border: 1px solid #bfd7c6;
+  color: #2f573c;
+  font-weight: 600;
+  padding: 0 13px;
+}
+
+.btn-jielong:hover {
+  background: var(--herb);
+  border-color: var(--herb);
+  color: #fff;
+}
+
+.btn-jielong .count-pill {
+  background: var(--herb);
+  color: #fff;
+}
+
+.jielong-panel {
+  max-width: 920px;
+}
+
+.jielong-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 22px;
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border);
+}
+
+.jl-tab {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink-secondary);
+  padding: 9px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.jl-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.jl-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.jielong-scroll {
+  overflow-y: auto;
+  padding: 18px 24px 28px;
+  max-height: calc(90vh - 142px);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  transform: translateZ(0);
+}
+
+.jl-section {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.jl-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.jl-section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--ink-primary);
+}
+
+.jl-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.jl-sku-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+}
+
+.jl-sku-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jl-sku-name {
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.jl-sku-price {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.jl-sku-aliases {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.jl-sku-form {
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 1.6fr auto;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.jl-sku-form input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  background: #fff;
+}
+
+.jl-paste-area {
+  width: 100%;
+  min-height: 180px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  font-size: 14.5px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.jl-paste-area:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.14);
+}
+
+.jl-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.jl-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.jl-kpi-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.jl-kpi-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.jl-kpi-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.jl-kpi-val.accent {
+  color: var(--accent);
+}
+
+.jl-kpi-val.herb {
+  color: var(--herb);
+}
+
+.jl-prod-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.jl-prod-card {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-warm-tint);
+  border: 1px solid #f0cfb4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jl-prod-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.jl-prod-qty {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.jl-prod-sub {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.jl-dough-box {
+  background: var(--herb-soft);
+  border: 1px solid #c3dccb;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jl-dough-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.jl-dough-controls input[type="number"] {
+  width: 68px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid #9ec2aa;
+  background: #fff;
+  text-align: center;
+  font-weight: 700;
+}
+
+.jl-dough-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jl-dough-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  border: 1px solid #c8dfd0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #264731;
+}
+
+/* 打包收款卡片 */
+.jl-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.jl-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jl-order-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jl-order-card.all-done {
+  background: #f4faf5;
+  border-color: #b7d6bf;
+}
+
+.jl-order-card.needs-review {
+  border-color: #e6a23c;
+  background: #fffbf2;
+}
+
+.jl-order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jl-order-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.jl-seq-badge {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+
+.jl-order-amount {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.jl-order-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jl-item-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.jl-mini-step {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: var(--ink-primary);
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-grid;
+  place-items: center;
+}
+
+.jl-mini-step:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.jl-order-raw {
+  font-size: 12px;
+  color: var(--ink-muted);
+  background: var(--bg-page);
+  padding: 5px 9px;
+  border-radius: 6px;
+}
+
+.jl-review-warn {
+  font-size: 12.5px;
+  color: #b36b00;
+  font-weight: 600;
+}
+
+.jl-order-checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.jl-check-btn {
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: #fff;
+  color: var(--ink-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.14s ease;
+}
+
+.jl-check-btn.packed {
+  background: var(--herb);
+  border-color: var(--herb);
+  color: #fff;
+}
+
+.jl-check-btn.paid {
+  background: #d98218;
+  border-color: #d98218;
+  color: #fff;
+}
+
+.jl-ledger-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.jl-ledger-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.jl-open-preview {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  margin-top: 10px;
 }
 
 /* ==================== 菜谱录入表单 ==================== */
@@ -1993,5 +3158,57 @@ button {
 
   .site-footer {
     padding: 20px 0 28px;
+  }
+
+  .basket-scroll,
+  .menu-scroll {
+    padding: 16px;
+    max-height: calc(93dvh - 76px);
+  }
+
+  .merged-ing-list,
+  .menu-items-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-poster-surface {
+    padding: 18px 14px;
+  }
+
+  .menu-poster-title {
+    font-size: 21px;
+  }
+
+  .kitchen-line-item {
+    font-size: 17px;
+    padding: 11px 12px;
+  }
+
+  .jielong-tabs {
+    padding: 8px 12px;
+    gap: 4px;
+  }
+
+  .jl-tab {
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+
+  .jielong-scroll {
+    padding: 14px;
+    max-height: calc(93dvh - 132px);
+  }
+
+  .jl-catalog-grid,
+  .jl-prod-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jl-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jl-sku-form {
+    grid-template-columns: 1fr 1fr;
   }
 }
