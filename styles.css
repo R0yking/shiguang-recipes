@@ -104,11 +104,14 @@ button {
 
 .header-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  justify-content: space-between;
+  column-gap: 18px;
+  row-gap: 10px;
   min-height: 74px;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
 
 .brand {
@@ -155,15 +158,18 @@ button {
 
 .header-search {
   position: relative;
-  flex: 1;
-  max-width: 440px;
+  flex: 1 1 320px;
+  min-width: 240px;
+  max-width: 560px;
 }
 
 .header-search input {
   width: 100%;
+  min-width: 0;
   height: 42px;
-  padding: 0 36px 0 40px;
+  padding: 0 38px 0 40px;
   background: var(--bg-surface);
+  color: var(--ink-primary);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   font-size: 14px;
@@ -216,8 +222,25 @@ button {
 .header-actions {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 8px;
-  margin-left: auto;
+  flex-basis: 100%;
+  width: 100%;
+  margin-left: 0;
+  padding-top: 2px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.header-actions::-webkit-scrollbar {
+  display: none;
+}
+
+.header-actions .btn {
+  height: 36px;
+  padding: 0 13px;
+  font-size: 13.5px;
   flex-shrink: 0;
 }
 
@@ -2827,6 +2850,7 @@ button {
 
   .header-search {
     order: 2;
+    min-width: 0;
     max-width: none;
     flex-basis: 100%;
   }
